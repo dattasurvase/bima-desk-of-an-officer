@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BIMA: Desk of an Officer — Datta Survase</title>
+  <style>
+    :root {
+      --navy: #0b192e;
+      --navy-mid: #132847;
+      --navy-lt: #1e3a63;
+      --gold: #d99b26;
+      --gold-lt: #f7c966;
+      --cream: #f4ebd9;
+      --wood-dk: #3e2212;
+      --wood-md: #6e3d1e;
+      --wood-lt: #96572e;
+      --green: #16a34a;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --slate: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #070e1a;
+      color: #f8fafc;
+      user-select: none;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+    }
+
+    /* TOP CORPORATE & CAREER HUD */
+    header.hud {
+      background: linear-gradient(180deg, #091324, #10233f);
+      border-bottom: 2px solid var(--gold);
+      padding: 5px 10px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .hud-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .emblem-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, var(--gold));
+      border: 2px solid #fff3c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .officer-meta {
+      min-width: 0;
+    }
+
+    .co-strip {
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--gold-lt);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .off-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .off-rank {
+      font-size: 10px;
+      color: #93c5fd;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dpc-track {
+      width: 34px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .dpc-fill {
+      height: 100%;
+      width: 52%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      transition: width 0.3s;
+    }
+
+    .btn-hud {
+      border: none;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-hud:active {
+      transform: scale(0.97);
+    }
+
+    .bg-slate { background: #334155; }
+    .bg-indigo { background: #4f46e5; }
+    .bg-teal { background: #0d9488; }
+    .bg-emerald { background: #059669; }
+    .bg-blue { background: #2563eb; }
+    .bg-rose { background: #be123c; }
+    .bg-gold { background: linear-gradient(135deg, #d97706, #b45309); }
+
+    /* SUB-BANNER INSTRUCTION BAR */
+    .sub-bar {
+      background: #0d1b31;
+      border-bottom: 1px solid rgba(217, 155, 38, 0.35);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .sub-msg {
+      font-size: 11px;
+      color: #e2e8f0;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .sub-msg strong {
+      color: var(--gold-lt);
+    }
+
+    .sub-acts {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-act {
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-act:active {
+      transform: scale(0.97);
+    }
+
+    /* 2.5D ILLUSTRATED CABIN & EXECUTIVE BOARDROOM STAGE */
+    main.stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wall {
+      position: relative;
+      height: 66%;
+      background: linear-gradient(180deg, #efe3cc 0%, #e5d4b3 100%);
+      border-bottom: 5px solid #5c3317;
+      overflow: hidden;
+    }
+
+    .wall.hq-mode {
+      background: linear-gradient(180deg, #1b2d48 0%, #111f35 100%);
+      border-bottom-color: var(--gold);
+    }
+
+    .boardroom-badge {
+      display: none;
+      position: absolute;
+      top: 30px;
+      right: 3%;
+      background: linear-gradient(135deg, rgba(217, 155, 38, 0.25), rgba(15, 23, 42, 0.92));
+      border: 1.5px solid var(--gold-lt);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: clamp(7.5px, 1vw, 9.5px);
+      font-weight: 900;
+      color: var(--gold-lt);
+      z-index: 7;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .wall.hq-mode .boardroom-badge {
+      display: block;
+    }
+
+    /* Corporate Fascia Banner on Front Wall */
+    .wall-fascia {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #0b192e, #173156, #0b192e);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 3px 12px;
+      font-size: clamp(8.5px, 1.25vw, 11px);
+      font-weight: 900;
+      color: var(--gold-lt);
+      letter-spacing: 0.6px;
+      text-align: center;
+      white-space: nowrap;
+      z-index: 6;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      max-width: 95%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Wainscoting Wood Paneling */
+    .wainscot {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22%;
+      background: repeating-linear-gradient(90deg, #cbb389 0px, #cbb389 58px, #b09568 58px, #b09568 61px);
+      border-top: 4px solid #7c4722;
+      z-index: 1;
+    }
+
+    .wall.hq-mode .wainscot {
+      background: repeating-linear-gradient(90deg, #273e61 0px, #273e61 58px, #1a2c47 58px, #1a2c47 61px);
+      border-top-color: var(--gold);
+    }
+
+    /* Proportional Cabin Door on Left */
+    .cabin-door {
+      position: absolute;
+      left: 2.5%;
+      top: 14%;
+      bottom: 0;
+      width: clamp(64px, 13vw, 122px);
+      background: linear-gradient(180deg, #164e33, #0f3824);
+      border: 3px solid #4a2811;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 4px;
+      box-shadow: 3px 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .door-glass {
+      width: 76%;
+      height: 34%;
+      background: linear-gradient(135deg, rgba(186, 230, 253, 0.42), rgba(125, 211, 252, 0.18));
+      border: 2px solid #092417;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(6.5px, 1vw, 9px);
+      font-weight: 900;
+      color: #fef08a;
+      line-height: 1.2;
+      padding: 2px;
+    }
+
+    .door-knob {
+      align-self: flex-end;
+      margin: 10px 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #b45309);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .door-panel {
+      width: 76%;
+      flex: 1;
+      margin-bottom: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+    }
+
+    /* Front-Wall 4-Item Gallery (Aligned cleanly right of door) */
+    .wall-gallery {
+      position: absolute;
+      top: clamp(28px, 6.5vh, 38px);
+      left: 20%;
+      right: 2.5%;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: clamp(6px, 1.4vw, 14px);
+      z-index: 5;
+    }
+
+    .w-frame {
+      background: #fffdf8;
+      border: 2.5px solid #5c3317;
+      border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      color: #1e293b;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .charter-box {
+      flex: 1.05;
+      max-width: 195px;
+      padding: 4px 6px;
+    }
+
+    .charter-box h4 {
+      font-size: clamp(6.5px, 1vw, 8.5px);
+      font-weight: 900;
+      color: #7f1d1d;
+      text-align: center;
+      border-bottom: 1px solid #d6c5a9;
+      padding-bottom: 2px;
+      margin-bottom: 2px;
+    }
+
+    .charter-box p {
+      font-size: clamp(6px, 0.9vw, 7.8px);
+      line-height: 1.25;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .map-box {
+      flex: 1.35;
+      max-width: 245px;
+      background: #0c223f;
+      border-color: var(--gold);
+    }
+
+    .map-hdr {
+      background: #08172b;
+      color: var(--gold-lt);
+      font-size: clamp(6px, 0.95vw, 8px);
+      font-weight: 900;
+      text-align: center;
+      padding: 2px 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .map-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      flex: 1;
+    }
+
+    .cal-box {
+      flex: 1.05;
+      max-width: 185px;
+    }
+
+    .cal-hdr {
+      background: #991b1b;
+      color: #fef08a;
+      font-size: clamp(6.5px, 0.95vw, 8px);
+      font-weight: 900;
+      text-align: center;
+      padding: 2px 3px;
+      line-height: 1.15;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      padding: 2px 3px 3px;
+      font-size: clamp(5.8px, 0.85vw, 7.2px);
+      font-weight: 800;
+      text-align: center;
+      flex: 1;
+      align-items: center;
+    }
+
+    .cal-day-lbl {
+      color: #991b1b;
+      font-weight: 900;
+    }
+
+    .cal-today {
+      background: #dc2626;
+      color: #fff;
+      border-radius: 2px;
+    }
+
+    /* Live Analog Wall Watch */
+    .wall-clock-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wall-clock {
+      width: clamp(46px, 7.5vw, 68px);
+      height: clamp(46px, 7.5vw, 68px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 65%, #e2e8f0 100%);
+      border: 3.5px solid #4a2811;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .clk-brand {
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(5px, 0.8vw, 6.8px);
+      font-weight: 900;
+      color: #0b192e;
+    }
+
+    .clk-12 { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 6.5px; font-weight: 900; color: #1e293b; }
+    .clk-6 { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-size: 6.5px; font-weight: 900; color: #1e293b; }
+    .clk-3 { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); font-size: 6.5px; font-weight: 900; color: #1e293b; }
+    .clk-9 { position: absolute; left: 3px; top: 50%; transform: translateY(-50%); font-size: 6.5px; font-weight: 900; color: #1e293b; }
+
+    .clk-hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 2px;
+    }
+
+    .clk-hr { width: 2.5px; height: 24%; background: #0f172a; margin-left: -1.25px; }
+    .clk-min { width: 2px; height: 33%; background: #1e3a8a; margin-left: -1px; }
+    .clk-sec { width: 1px; height: 37%; background: #dc2626; margin-left: -0.5px; }
+
+    .clk-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Seated Visitor Across Desk */
+    .visitor-wrap {
+      position: absolute;
+      left: 26%;
+      bottom: 0;
+      width: clamp(92px, 14vw, 136px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 8;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .visitor-tag {
+      background: rgba(11, 25, 46, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-size: clamp(7.5px, 1vw, 9.5px);
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .visitor-avatar {
+      width: clamp(74px, 11vw, 102px);
+      height: auto;
+    }
+
+    /* Client Comic Speech Bubble */
+    .speech-bubble {
+      position: absolute;
+      left: calc(26% + clamp(98px, 14.5vw, 142px));
+      right: 3%;
+      bottom: clamp(8px, 2vh, 18px);
+      max-width: 440px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2.5px solid #0b192e;
+      border-radius: 14px;
+      padding: clamp(6px, 1.2vh, 10px) clamp(9px, 1.5vw, 13px);
+      z-index: 12;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      bottom: 16px;
+      border-width: 8px 12px 8px 0;
+      border-style: solid;
+      border-color: transparent #0b192e transparent transparent;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      bottom: 18px;
+      border-width: 6px 9px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    .sb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .sb-name {
+      font-size: clamp(8.5px, 1.1vw, 10px);
+      font-weight: 900;
+      color: #991b1b;
+      text-transform: uppercase;
+    }
+
+    .sb-code {
+      font-size: clamp(7.5px, 1vw, 9px);
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .sb-text {
+      font-size: clamp(9.5px, 1.25vw, 11.5px);
+      font-weight: 700;
+      line-height: 1.32;
+      color: #1e293b;
+    }
+
+    /* TEAK EXECUTIVE DESK FOREGROUND (4 NON-OVERLAPPING HORIZONTAL BANDS) */
+    .desk-area {
+      position: relative;
+      height: 34%;
+      background: linear-gradient(180deg, #9a5b30 0%, #7c441f 76%, #47240e 76%, #2d1608 100%);
+      z-index: 15;
+    }
+
+    .desk-edge {
+      position: absolute;
+      top: 76%;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: #b46d3c;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Band 1: Left Officer Nameplate */
+    .desk-nameplate {
+      position: absolute;
+      left: 2%;
+      bottom: 28%;
+      width: 22%;
+      min-width: 0;
+      max-width: 245px;
+      background: linear-gradient(180deg, #522810, #2e1406);
+      border: 2px solid var(--gold);
+      border-radius: 7px;
+      padding: clamp(4px, 0.8vh, 7px) 6px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+      z-index: 17;
+    }
+
+    .np-name {
+      font-size: clamp(8.5px, 1.3vw, 11.5px);
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-role {
+      font-size: clamp(6.2px, 0.95vw, 8px);
+      font-weight: 800;
+      color: #fde68a;
+      opacity: 0.92;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Band 2: Center-Left Manila Docket & Paperweights */
+    .desk-docket-zone {
+      position: absolute;
+      left: 27%;
+      bottom: 30%;
+      width: 21%;
+      max-width: 225px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 16;
+    }
+
+    .desk-docket {
+      flex: 1;
+      min-width: 0;
+      height: clamp(62px, 10vh, 84px);
+      background: linear-gradient(135deg, #f3d999, #dfb868);
+      border: 2px solid #926823;
+      border-radius: 4px 8px 6px 6px;
+      padding: 5px 7px;
+      cursor: pointer;
+      transform: rotate(-2deg);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .desk-docket:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .doc-tab {
+      position: absolute;
+      top: -9px;
+      left: 8px;
+      background: #d4a64a;
+      border: 1.5px solid #926823;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      padding: 1px 6px;
+      font-size: clamp(6px, 0.85vw, 7.5px);
+      font-weight: 900;
+      color: #451a03;
+    }
+
+    .doc-code {
+      font-size: clamp(7.5px, 1.1vw, 9px);
+      font-weight: 900;
+      color: #78350f;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-sub {
+      font-size: clamp(6.8px, 0.95vw, 8px);
+      font-weight: 700;
+      color: #451a03;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ink-stamp {
+      position: absolute;
+      right: 5px;
+      bottom: 4px;
+      border: 2px solid #16a34a;
+      color: #16a34a;
+      font-size: clamp(7.5px, 1vw, 9.5px);
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 3px;
+      transform: rotate(-11deg) scale(1.4);
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .ink-stamp.show {
+      opacity: 1;
+      transform: rotate(-11deg) scale(1);
+    }
+
+    /* Flying Stamp Arc Animation */
+    .flying-stamp {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      background: linear-gradient(135deg, #78350f, #451a03);
+      border: 2px solid var(--gold-lt);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 7px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease, opacity 0.2s ease;
+    }
+
+    .pw-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .pw-glass {
+      width: 26px;
+      height: 21px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e0f2fe, #0284c7);
+      border: 1.5px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.8px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .pw-brass {
+      width: 25px;
+      height: 19px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #fde047, #b45309);
+      border: 1.5px solid #78350f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.8px;
+      font-weight: 900;
+      color: #451a03;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Band 3: Center-Right Enlarged Desktop Monitor */
+    .desk-monitor {
+      position: absolute;
+      left: 52%;
+      bottom: 28%;
+      width: 26%;
+      max-width: 240px;
+      cursor: pointer;
+      z-index: 17;
+      transition: transform 0.2s;
+    }
+
+    .desk-monitor:hover {
+      transform: scale(1.03);
+    }
+
+    .mon-bezel {
+      background: #0f172a;
+      border: 3px solid #334155;
+      border-radius: 9px;
+      padding: clamp(4px, 0.8vh, 6px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .mon-screen {
+      height: clamp(64px, 11vh, 92px);
+      background: radial-gradient(circle at center, #132e57, #081428);
+      border: 1px solid #38bdf8;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .mon-title { font-size: clamp(8.5px, 1.3vw, 11px); font-weight: 900; color: #38bdf8; }
+    .mon-sub { font-size: clamp(6px, 0.9vw, 7.5px); font-weight: 700; color: #cbd5e1; margin: 2px 0 4px; }
+    .mon-btn { background: #0284c7; color: #fff; font-size: clamp(6.5px, 0.95vw, 8px); font-weight: 900; padding: 2px 7px; border-radius: 99px; border: 1px solid #7dd3fc; }
+    .mon-brand { text-align: center; font-size: clamp(5.8px, 0.85vw, 7px); font-weight: 900; color: var(--gold-lt); margin-top: 2px; letter-spacing: 0.3px; }
+    .mon-stand { width: 24%; height: 9px; background: #334155; margin: 0 auto; }
+    .mon-base { width: 46%; height: 4px; background: #475569; border-radius: 3px; margin: 0 auto; }
+
+    /* Band 4: Far-Right 4-Slot Wooden Rubber Stamp Tray */
+    .stamp-tray {
+      position: absolute;
+      left: 81%;
+      bottom: 28%;
+      width: 17%;
+      max-width: 145px;
+      background: linear-gradient(180deg, #4a2511, #2b1408);
+      border: 2px solid #7c4722;
+      border-radius: 7px;
+      padding: clamp(4px, 0.7vh, 6px) 5px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+      z-index: 17;
+    }
+
+    .tray-lbl {
+      font-size: clamp(5.8px, 0.85vw, 7.2px);
+      font-weight: 900;
+      color: var(--gold-lt);
+      text-align: center;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tray-slots {
+      display: flex;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .st-peg {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .st-knob {
+      width: clamp(10px, 1.5vw, 14px);
+      height: clamp(11px, 1.6vh, 15px);
+      border-radius: 6px 6px 2px 2px;
+      background: radial-gradient(circle at 35% 30%, #d97706, #78350f);
+      border: 1px solid #451a03;
+    }
+
+    .st-pad {
+      width: 100%;
+      height: 5px;
+      border-radius: 2px;
+      margin-top: 2px;
+    }
+
+    /* Permanent Owner / Creator Credit Plaque on Desk Front */
+    .creator-plaque {
+      position: absolute;
+      right: 2%;
+      bottom: 4px;
+      background: rgba(9, 19, 36, 0.95);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: clamp(7.5px, 1vw, 9px);
+      font-weight: 800;
+      color: var(--gold-lt);
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .creator-plaque span {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    /* MODALS & OVERLAYS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .card-box {
+      background: #0f1e36;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .wide-box {
+      max-width: 760px;
+    }
+
+    .win-head {
+      background: linear-gradient(90deg, #091324, #162e52);
+      border-bottom: 1.5px solid rgba(217, 155, 38, 0.5);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .win-head h2 {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-lt);
+    }
+
+    .win-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .btn-mini {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Intro Modal Specifics */
+    .intro-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #081222, #152c4f);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .intro-co-title { font-size: 12.5px; font-weight: 900; color: var(--gold-lt); line-height: 1.25; }
+    .intro-co-sub { font-size: 10px; font-weight: 700; color: #93c5fd; margin-top: 2px; }
+
+    .owner-card {
+      background: rgba(217, 155, 38, 0.13);
+      border: 1px solid rgba(217, 155, 38, 0.6);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-lt);
+    }
+
+    .owner-card small {
+      display: block;
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .crisis-alert {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #fecaca;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .name-row select, .name-row input {
+      background: #081222;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .name-row select { color: var(--gold-lt); flex: 0 0 auto; }
+    .name-row input { flex: 1; min-width: 0; }
+    .name-row select:focus, .name-row input:focus { border-color: var(--gold); }
+
+    .resume-card {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1.5px solid #4ade80;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .resume-card.show { display: flex; }
+
+    .btn-resume {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.4);
+    }
+
+    .save-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border: none;
+      border-radius: 9px;
+      padding: 11px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
+    }
+
+    /* BIMA Core Terminal & Stamp Grid */
+    .tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .t-btn { background: #1e293b; border: 1.5px solid #475569; border-radius: 8px; padding: 7px 6px; color: #cbd5e1; font-size: 10.5px; font-weight: 800; cursor: pointer; text-align: center; }
+    .t-btn.active { border-color: #38bdf8; background: #0c2d4d; color: #fff; }
+    .t-btn.done { border-color: #22c55e; color: #86efac; }
+    .term-panel { background: #081222; border: 1px solid #1e3a5f; border-radius: 9px; padding: 10px 12px; }
+    .ri-calc { background: #0c1d36; border: 1px dashed #38bdf8; border-radius: 8px; padding: 8px 10px; font-size: 11px; }
+    .ri-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .ri-row input[type=range] { flex: 1; min-width: 120px; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .st-btn { border: none; border-radius: 9px; padding: 10px 8px; font-size: 11.5px; font-weight: 900; color: #fff; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+    .st-app { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .st-adj { background: linear-gradient(135deg, #d97706, #b45309); }
+    .st-esc { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .st-rej { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+
+    /* Codex Highlight Links */
+    .codex-link { color: #38bdf8; text-decoration: underline dotted; font-weight: 800; cursor: pointer; }
+    .codex-card { background: #081222; border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; }
+
+    /* KPI & Comparison Tables */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .kpi-card { background: #081222; border: 1px solid #264069; border-radius: 8px; padding: 8px; text-align: center; }
+    .kpi-card small { display: block; font-size: 9.5px; color: #94a3b8; font-weight: 700; }
+    .kpi-card strong { font-size: 15px; font-weight: 900; color: #fff; }
+    table.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    table.cmp-tbl th, table.cmp-tbl td { border: 1px solid #264069; padding: 6px 7px; text-align: left; }
+    table.cmp-tbl th { background: #081222; color: var(--gold-lt); font-weight: 900; }
+
+    /* Quiz & Interview Options */
+    .opt-btn { width: 100%; text-align: left; background: #081222; border: 1.5px solid #334155; border-radius: 8px; padding: 8px 10px; color: #f8fafc; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-bottom: 6px; }
+    .opt-btn:hover { border-color: var(--gold); background: #132847; }
+    .panel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+    .panelist { background: #081222; border: 1px solid #334155; border-radius: 7px; padding: 6px 8px; font-size: 10px; }
+    .exp-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .exp-pill { background: #081222; border: 1px solid #334155; border-radius: 99px; padding: 3px 8px; font-size: 10px; font-weight: 800; }
+
+    /* RESPONSIVE PORTRAIT & SMALL SCREEN ADJUSTMENTS */
+    @media (max-width: 640px) {
+      .wall { height: 64%; }
+      .desk-area { height: 36%; }
+      .wall-gallery { top: 28px; left: 22%; gap: 4px; }
+      .charter-box { display: none; }
+      .map-box { flex: 1.3; min-width: 98px; }
+      .cal-box { flex: 1; min-width: 82px; }
+      .wall-clock { width: 46px; height: 46px; min-width: 46px; min-height: 46px; }
+      .visitor-wrap { left: 21%; }
+      .speech-bubble { left: calc(21% + clamp(82px, 14vw, 110px)); right: 2%; bottom: 8px; padding: 6px 9px; }
+      .pw-stack { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- TOP CORPORATE & CAREER HUD -->
+  <header class="hud">
+    <div class="hud-row1">
+      <div class="brand-box">
+        <div class="emblem-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L27 7V15C27 22.5 22.2 28.4 16 30C9.8 28.4 5 22.5 5 15V7L16 2Z" fill="#0b192e" stroke="#fef08a" stroke-width="2"/>
+            <path d="M16 7C13 11 11.5 13.5 11.5 16.5C11.5 19.2 13.5 21.5 16 21.5C18.5 21.5 20.5 19.2 20.5 16.5C20.5 13.5 19 11 16 7Z" fill="#f59e0b"/>
+            <circle cx="16" cy="16.5" r="2.2" fill="#fef08a"/>
+          </svg>
+        </div>
+        <div class="officer-meta">
+          <div class="co-strip">BHARATIYA INSURANCE &amp; MUTUAL ASSURANCE CORP. LTD. (BIMA)</div>
+          <div class="off-name" id="hud-officer">OFFICER ON DUTY</div>
+          <div class="off-rank" id="hud-rank">Administrative Officer (AO) • FY-1 • Auth: ₹25 Lakh</div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="pill">DPC: <strong id="hud-dpc">52</strong><div class="dpc-track"><div class="dpc-fill" id="hud-dpc-bar"></div></div></div>
+        <div class="pill">GWP: <strong id="hud-gwp" style="color:#fde047;">₹14,200 Cr</strong></div>
+        <div class="pill">ICR: <strong id="hud-icr" style="color:#f87171;">114.6%</strong></div>
+        <div class="pill">Solvency: <strong id="hud-solv" style="color:#f87171;">1.08x</strong></div>
+        <div class="pill" id="hud-fy">FY-1 • Q1/4</div>
+        <button class="btn-hud bg-slate" id="btn-save-mgr" type="button">💾 Save / Resume</button>
+        <button class="btn-hud bg-slate" id="btn-sound" type="button">🔊 Sound ON</button>
+        <button class="btn-hud bg-rose" id="btn-omb" type="button">⚖️ Ombudsman &amp; MACT (3)</button>
+        <button class="btn-hud bg-indigo" id="btn-res" type="button">📈 Reserves &amp; Float</button>
+        <button class="btn-hud bg-teal" id="btn-codex" type="button">📘 Codex</button>
+        <button class="btn-hud bg-emerald" id="btn-pos" type="button">📊 Company vs Industry</button>
+        <button class="btn-hud bg-blue" id="btn-bii" type="button">🎓 BII &amp; Promotion</button>
+        <button class="btn-hud bg-gold" id="btn-paper" type="button">📄 Inspect Paper</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUB-BANNER -->
+  <div class="sub-bar">
+    <div class="sub-msg" id="sub-banner"><strong>Cabin Ready:</strong> Enter your Officer Name to open the Mumbai Metro Branch Cabin.</div>
+    <div class="sub-acts">
+      <button class="btn-act bg-slate" id="btn-ask" type="button">💬 Question Visitor</button>
+      <button class="btn-act bg-blue" id="btn-open-pc" type="button">🖥️ Open Computer &amp; Stamps ▶</button>
+      <button class="btn-act bg-emerald" id="btn-next" type="button" style="display:none;">Next Docket / Quarter ▶</button>
+    </div>
+  </div>
+
+  <!-- 2.5D ILLUSTRATED CABIN & EXECUTIVE BOARDROOM STAGE -->
+  <main class="stage">
+    <section class="wall" id="cabin-wall">
+      <div class="wall-fascia" id="wall-fascia">BHARATIYA INSURANCE &amp; MUTUAL ASSURANCE CORP. LTD. (BIMA) • MUMBAI REGIONAL OFFICE-I</div>
+      <div class="boardroom-badge" id="boardroom-badge">🏛️ HEAD OFFICE EXECUTIVE BOARDROOM • MACRO STRATEGY &amp; TREATIES</div>
+
+      <!-- Left Proportional Cabin Door -->
+      <div class="cabin-door">
+        <div class="door-glass" id="door-sign">OFFICER<br/>CABIN</div>
+        <div class="door-knob"></div>
+        <div class="door-panel"></div>
+      </div>
+
+      <!-- Front-Wall Gallery: Citizen Charter, World Map, Dec 2026 Calendar, Analog Clock -->
+      <div class="wall-gallery">
+        <div class="w-frame charter-box">
+          <h4>BIMA 64VB &amp; CITIZEN CHARTER</h4>
+          <p>1. Zero risk assumed without realized premium (Sec. 64VB).<br/>2. Verify Vahan, IIB NCB &amp; Survey before approval.<br/>3. Escalate proposals beyond Scale Authority.</p>
+        </div>
+
+        <div class="w-frame map-box">
+          <div class="map-hdr">GLOBAL REINSURANCE &amp; MARINE NETWORK</div>
+          <svg viewBox="0 0 220 92" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="92" fill="#0a1d36"/>
+            <g stroke="#18365e" stroke-width="0.6">
+              <line x1="0" y1="23" x2="220" y2="23"/><line x1="0" y1="46" x2="220" y2="46"/><line x1="0" y1="69" x2="220" y2="69"/>
+              <line x1="55" y1="0" x2="55" y2="92"/><line x1="110" y1="0" x2="110" y2="92"/><line x1="165" y1="0" x2="165" y2="92"/>
+            </g>
+            <path d="M18 18 L52 16 L58 34 L42 44 L24 38 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M44 48 L62 52 L56 80 L42 76 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M92 16 L124 14 L128 32 L95 34 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M96 36 L122 38 L118 72 L98 68 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M126 16 L186 18 L192 44 L154 52 L134 44 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M168 58 L194 60 L190 78 L166 75 Z" fill="#2d5a4c" stroke="#6ee7b7" stroke-width="0.7"/>
+            <path d="M146 43 Q122 20 101 24" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+            <path d="M146 43 Q135 36 127 39" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+            <path d="M146 43 Q158 50 167 51" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="146" cy="43" r="3" fill="#ef4444" stroke="#fef08a" stroke-width="1"/>
+            <text x="131" y="53" fill="#fef08a" font-size="6.5" font-weight="bold">MUMBAI HQ</text>
+            <circle cx="101" cy="24" r="2.2" fill="#38bdf8"/>
+            <text x="86" y="13" fill="#bae6fd" font-size="6" font-weight="bold">LONDON</text>
+            <circle cx="127" cy="39" r="2" fill="#fbbf24"/>
+            <text x="115" y="34" fill="#fde68a" font-size="5.5" font-weight="bold">DUBAI</text>
+            <circle cx="167" cy="51" r="2.2" fill="#38bdf8"/>
+            <text x="163" y="47" fill="#bae6fd" font-size="5.8" font-weight="bold">S'PORE</text>
+          </svg>
+        </div>
+
+        <div class="w-frame cal-box">
+          <div class="cal-hdr">BIMA CORP. LTD.<br/>DECEMBER 2026</div>
+          <div class="cal-grid">
+            <div class="cal-day-lbl">S</div><div class="cal-day-lbl">M</div><div class="cal-day-lbl">T</div><div class="cal-day-lbl">W</div><div class="cal-day-lbl">T</div><div class="cal-day-lbl">F</div><div class="cal-day-lbl">S</div>
+            <div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div><div class="cal-today">5</div>
+            <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+            <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
+            <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+            <div>27</div><div>28</div><div>29</div><div>30</div><div>31</div><div></div><div></div>
+          </div>
+        </div>
+
+        <div class="wall-clock-wrap">
+          <div class="wall-clock" title="BIMA Office Wall Clock">
+            <span class="clk-12">12</span><span class="clk-3">3</span><span class="clk-6">6</span><span class="clk-9">9</span>
+            <span class="clk-brand">BIMA</span>
+            <div class="clk-hand clk-hr" id="clk-hr"></div>
+            <div class="clk-hand clk-min" id="clk-min"></div>
+            <div class="clk-hand clk-sec" id="clk-sec"></div>
+            <div class="clk-pin"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wainscot"></div>
+
+      <!-- Seated Visitor -->
+      <div class="visitor-wrap" id="visitor-wrap">
+        <div class="visitor-tag" id="visitor-tag">Smt. Meera Devi • Motor</div>
+        <svg class="visitor-avatar" id="visitor-svg" viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- Client Comic Speech Bubble -->
+      <div class="speech-bubble" id="speech-bubble">
+        <div class="sb-head">
+          <span class="sb-name" id="sb-visitor">SMT. MEERA DEVI</span>
+          <span class="sb-code" id="sb-code">BIMA/AO/UW/101</span>
+        </div>
+        <div class="sb-text" id="sb-text">Good morning Officer! Please renew my Honda City policy with 35% NCB—I paid via UPI just now.</div>
+      </div>
+    </section>
+
+    <!-- TEAK EXECUTIVE DESK FOREGROUND (4 NON-OVERLAPPING BANDS) -->
+    <section class="desk-area">
+      <!-- Band 1: Left Mahogany & Brass Nameplate -->
+      <div class="desk-nameplate">
+        <div class="np-name" id="np-name">OFFICER ON DUTY</div>
+        <div class="np-role" id="np-role">ADMINISTRATIVE OFFICER (AO)</div>
+      </div>
+
+      <!-- Band 2: Center-Left Manila Docket & Paperweights -->
+      <div class="desk-docket-zone">
+        <div class="desk-docket" id="desk-docket" title="Tap to inspect physical papers">
+          <div class="doc-tab">CONFIDENTIAL</div>
+          <div class="doc-code" id="doc-code">BIMA/AO/UW/101</div>
+          <div class="doc-sub" id="doc-sub">Tap to inspect physical papers</div>
+          <div class="ink-stamp" id="ink-stamp">APPROVED</div>
+        </div>
+        <div class="pw-stack">
+          <div class="pw-glass" title="BIMA Glass Dome Paperweight">BIMA</div>
+          <div class="pw-brass" title="Govt. Brass Paperweight">GOVT</div>
+        </div>
+      </div>
+
+      <!-- Band 3: Center-Right Enlarged Desktop Monitor -->
+      <div class="desk-monitor" id="desk-monitor" title="Tap to open BIMA Core v4.2">
+        <div class="mon-bezel">
+          <div class="mon-screen">
+            <div class="mon-title">BIMA CORE v4.2</div>
+            <div class="mon-sub">64VB • VAHAN • REINSURANCE</div>
+            <div class="mon-btn">CLICK TO VERIFY</div>
+          </div>
+          <div class="mon-brand">BIMA CORP. IT SYSTEMS</div>
+        </div>
+        <div class="mon-stand"></div>
+        <div class="mon-base"></div>
+      </div>
+
+      <!-- Band 4: Far-Right 4-Slot Wooden Rubber Stamp Tray -->
+      <div class="stamp-tray" id="desk-stamp-tray" title="Tap to stamp docket">
+        <div class="tray-lbl">RUBBER STAMP TRAY</div>
+        <div class="tray-slots">
+          <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#22c55e;"></div></div>
+          <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#f59e0b;"></div></div>
+          <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#3b82f6;"></div></div>
+          <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#ef4444;"></div></div>
+        </div>
+      </div>
+
+      <div class="desk-edge"></div>
+      <div class="creator-plaque">
+        © Conceptualized, Designed &amp; Owned by <strong>Datta Survase</strong> <span>• dattasurvase13@gmail.com</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 1. OPENING BRIEFING & CAREER RESUME MODAL -->
+<div class="modal open" id="modal-intro">
+  <div class="card-box">
+    <div class="win-head">
+      <h2>🏛️ BIMA: DESK OF AN OFFICER — EXECUTIVE TURNAROUND SIMULATION</h2>
+    </div>
+    <div class="win-body">
+      <div class="intro-banner">
+        <svg width="46" height="46" viewBox="0 0 32 32" fill="none" style="flex-shrink:0;">
+          <path d="M16 2L27 7V15C27 22.5 22.2 28.4 16 30C9.8 28.4 5 22.5 5 15V7L16 2Z" fill="#0b192e" stroke="#f7c966" stroke-width="2"/>
+          <path d="M16 7C13 11 11.5 13.5 11.5 16.5C11.5 19.2 13.5 21.5 16 21.5C18.5 21.5 20.5 19.2 20.5 16.5C20.5 13.5 19 11 16 7Z" fill="#f59e0b"/>
+          <circle cx="16" cy="16.5" r="2.2" fill="#fef08a"/>
+        </svg>
+        <div>
+          <div class="intro-co-title">BHARATIYA INSURANCE &amp; MUTUAL ASSURANCE CORP. LTD. (BIMA)</div>
+          <div class="intro-co-sub">Government of India Undertaking • General Insurance &amp; Reinsurance</div>
+        </div>
+      </div>
+
+      <div class="owner-card">
+        © Conceptualized, Designed &amp; Owned by <strong>Datta Survase</strong> • dattasurvase13@gmail.com
+        <small>End-to-End Indian General Insurance Operational, Reinsurance &amp; Executive Turnaround Simulation</small>
+      </div>
+
+      <!-- SAVED CAREER RESUME CARD -->
+      <div class="resume-card" id="resume-card">
+        <div style="font-size:11.5px; font-weight:900; color:#86efac;" id="resume-title">💾 SAVED CAREER DETECTED</div>
+        <div style="font-size:10.5px; color:#e2e8f0;" id="resume-meta">Continue directly from your saved designation, financial year, BII credentials, and company turnaround stats.</div>
+        <button class="btn-resume" id="btn-resume-career" type="button">▶ CONTINUE SAVED CAREER</button>
+      </div>
+
+      <div class="crisis-alert">
+        <strong>⚠️ BOARD TURNAROUND MANDATE:</strong> BIMA Corp. Ltd. is currently in severe financial distress — <strong>GDPI ₹14,200 Cr (-4.2%)</strong>, <strong>ICR 114.6%</strong>, <strong>Combined Ratio 136.2%</strong>, <strong>IRDAI Solvency 1.08x</strong> (below the 1.50x statutory floor), and Vigilance Rating <strong>'C - Watchlist'</strong>. Enact disciplined underwriting &amp; reinsurance across all 6 LOBs, clear <strong>LBII → ABII → FBII</strong> exams, pass the <strong>4-Panelist Interview</strong>, and rise from <strong>AO to CMD</strong> to restore BIMA to AAA market leadership.
+      </div>
+
+      <div style="font-size:10.5px; font-weight:800; color:var(--gold-lt);">START A NEW OFFICER CAREER (Enter Player Name Below):</div>
+      <div class="name-row">
+        <select id="salutation-select" aria-label="Salutation">
+          <option value="">None (Name Only)</option>
+          <option value="SHRI">Shri</option>
+          <option value="SMT.">Smt.</option>
+          <option value="MS.">Ms.</option>
+          <option value="MR.">Mr.</option>
+        </select>
+        <input type="text" id="officer-input" value="" placeholder="Enter Player / Officer Name..." maxlength="26" />
+      </div>
+
+      <button class="btn-primary" id="btn-start" type="button">START NEW OFFICER CAREER (AO) ▶</button>
+
+      <div class="save-tools">
+        <button class="btn-mini" id="btn-import-code" type="button" style="flex:1;">📥 Paste / Load Career Save Code</button>
+      </div>
+      <div id="import-box" style="display:none; flex-direction:column; gap:6px;">
+        <textarea id="import-text" rows="2" placeholder="Paste your exported BIMA Career Save Code here..." style="width:100%; background:#081222; color:#86efac; border:1px solid #334155; border-radius:6px; padding:6px; font-size:10px; font-family:monospace;"></textarea>
+        <button class="btn-act bg-emerald" id="btn-apply-import" type="button">Apply Save Code &amp; Resume ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. INSPECT PAPER MODAL -->
+<div class="modal" id="modal-paper">
+  <div class="card-box">
+    <div class="win-head">
+      <h2 id="paper-title">📂 PHYSICAL DOCKET FILE</h2>
+      <button class="btn-mini" id="btn-cls-paper" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="paper-body"></div>
+  </div>
+</div>
+
+<!-- 3. BIMA CORE v4.2 TERMINAL & STAMPS -->
+<div class="modal" id="modal-pc">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2 id="pc-title">🖥️ BIMA CORE v4.2 — UNDERWRITING, CLAIMS &amp; REINSURANCE TERMINAL</h2>
+      <button class="btn-mini" id="btn-cls-pc" type="button">✕ Back to Cabin</button>
+    </div>
+    <div class="win-body">
+      <div class="tab-bar">
+        <button class="t-btn active" id="tab-0" type="button">1. 64VB / KYC</button>
+        <button class="t-btn" id="tab-1" type="button">2. VAHAN / SURVEY</button>
+        <button class="t-btn" id="tab-2" type="button">3. AUTHORITY / RI</button>
+      </div>
+
+      <div class="term-panel">
+        <div style="font-weight:900; color:#38bdf8; margin-bottom:4px;" id="pc-sec-title">SECTION 64VB VERIFICATION</div>
+        <div style="font-size:11px; color:#fde047; margin-bottom:6px;" id="pc-ref">Ref: UPI-994012</div>
+        <div id="pc-res" style="color:#e2e8f0; margin-bottom:8px;">Tap button below to query live BIMA Core servers.</div>
+        <button class="btn-act bg-blue" id="btn-verify" type="button">▶ RUN LIVE PORTAL VERIFICATION</button>
+      </div>
+
+      <!-- Interactive Reinsurance Treaty, PML & Co-Insurance Calculator -->
+      <div class="ri-calc" id="ri-box" style="display:none;">
+        <div style="font-weight:900; color:#7dd3fc;">🧮 REINSURANCE TREATY, PML &amp; CO-INSURANCE WORKSHEET</div>
+        <div id="ri-summary" style="margin-top:4px; color:#cbd5e1;"></div>
+        <div class="ri-row">
+          <label for="ri-slider" style="font-weight:800;">BIMA Net Retention Cap (₹ Cr):</label>
+          <input type="range" id="ri-slider" min="5" max="80" value="25" />
+          <strong id="ri-slider-val" style="color:#fde047;">₹25 Cr</strong>
+        </div>
+        <div id="ri-calc-out" style="margin-top:4px; font-weight:800; color:#86efac;"></div>
+      </div>
+
+      <div style="font-size:10.5px; font-weight:900; color:var(--gold-lt);">SELECT WOODEN STAMP DECISION (Requires at least 2 Server Checks):</div>
+      <div class="stamp-grid">
+        <button class="st-btn st-app" data-act="APPROVE" type="button">✅ APPROVE / PASS</button>
+        <button class="st-btn st-adj" data-act="ADJUST" type="button">⚖️ ADJUST (IMT / AVG)</button>
+        <button class="st-btn st-esc" data-act="ESCALATE" type="button">📤 ESCALATE TO RO / HO</button>
+        <button class="st-btn st-rej" data-act="REJECT" type="button">🚫 REJECT / REPUDIATE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. COMPANY VS INDUSTRY BENCHMARK DASHBOARD -->
+<div class="modal" id="modal-pos">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2>📊 BIMA CORP. LTD. — TURNAROUND &amp; INDUSTRY BENCHMARK DASHBOARD</h2>
+      <button class="btn-mini" id="btn-cls-pos" type="button">✕ Close</button>
+    </div>
+    <div class="win-body">
+      <div style="font-size:10px; font-weight:800; color:var(--gold-lt); background:rgba(217,155,38,0.12); border:1px solid rgba(217,155,38,0.45); border-radius:7px; padding:6px 10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <span>🏛️ BHARATIYA INSURANCE &amp; MUTUAL ASSURANCE CORP. LTD. (BIMA)</span>
+        <span>© Conceptualized, Designed &amp; Owned by Datta Survase • dattasurvase13@gmail.com</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>BIMA GDPI</small><strong id="pos-gwp" style="color:#fde047;">₹14,200 Cr</strong></div>
+        <div class="kpi-card"><small>INCURRED CLAIM RATIO</small><strong id="pos-icr" style="color:#f87171;">114.6%</strong></div>
+        <div class="kpi-card"><small>COMBINED RATIO</small><strong id="pos-comb" style="color:#f87171;">136.2%</strong></div>
+        <div class="kpi-card"><small>IRDAI SOLVENCY (Min 1.50x)</small><strong id="pos-solv" style="color:#f87171;">1.08x</strong></div>
+        <div class="kpi-card"><small>VIGILANCE &amp; STANDING</small><strong id="pos-rating" style="color:#fca5a5;">C - Watchlist</strong></div>
+      </div>
+
+      <table class="cmp-tbl">
+        <thead>
+          <tr><th>Metric / LOB</th><th>BIMA Corp. (Live)</th><th>PSU Peers Avg</th><th>Private Insurers</th><th>All-India Non-Life</th></tr>
+        </thead>
+        <tbody id="pos-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 5. BII EXAMS, PROMOTION LADDER & 4-PANELIST INTERVIEW -->
+<div class="modal" id="modal-bii">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2 id="bii-head">🎓 BII CERTIFICATIONS, PROMOTION ELIGIBILITY &amp; EXECUTIVE INTERVIEW</h2>
+      <button class="btn-mini" id="btn-cls-bii" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="bii-body"></div>
+  </div>
+</div>
+
+<!-- 6. ANNUAL STATUTORY, CAG & VIGILANCE AUDIT -->
+<div class="modal" id="modal-audit">
+  <div class="card-box">
+    <div class="win-head">
+      <h2 id="audit-head">🔍 ANNUAL STATUTORY, CAG &amp; VIGILANCE AUDIT</h2>
+      <button class="btn-mini" id="btn-cls-audit" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="audit-body"></div>
+  </div>
+</div>
+
+<!-- 7. BIMA BHAROSA, OMBUDSMAN & MACT LITIGATION DESK -->
+<div class="modal" id="modal-omb">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2>⚖️ BIMA BHAROSA GRIEVANCE, INSURANCE OMBUDSMAN &amp; MACT DESK</h2>
+      <button class="btn-mini" id="btn-cls-omb" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="omb-body"></div>
+  </div>
+</div>
+
+<!-- 8. TECHNICAL RESERVES (URR/IBNR) & INVESTMENT FLOAT CONSOLE -->
+<div class="modal" id="modal-res">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2>📈 ACTUARIAL RESERVES (URR / IBNR) &amp; TREASURY INVESTMENT FLOAT</h2>
+      <button class="btn-mini" id="btn-cls-res" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="res-body"></div>
+  </div>
+</div>
+
+<!-- 9. INTERACTIVE INSURANCE KNOWLEDGE CODEX -->
+<div class="modal" id="modal-codex">
+  <div class="card-box wide-box">
+    <div class="win-head">
+      <h2>📘 BIMA PRACTICAL GENERAL INSURANCE KNOWLEDGE CODEX</h2>
+      <button class="btn-mini" id="btn-cls-codex" type="button">✕ Close</button>
+    </div>
+    <div class="win-body" id="codex-body"></div>
+  </div>
+</div>
+
+<!-- 10. SAVE & PORTABLE BACKUP MANAGER MODAL -->
+<div class="modal" id="modal-save">
+  <div class="card-box">
+    <div class="win-head">
+      <h2>💾 CAREER SAVE &amp; PORTABLE BACKUP MANAGER</h2>
+      <button class="btn-mini" id="btn-cls-save" type="button">✕ Close</button>
+    </div>
+    <div class="win-body">
+      <div style="background:rgba(22, 163, 74, 0.16); border:1px solid #4ade80; border-radius:8px; padding:9px; font-size:11px; color:#bbf7d0;">
+        ✅ <strong>Auto-Save Active:</strong> Your career rank, Financial Year, BII exams, departmental experience, and BIMA company turnaround metrics are automatically saved on this device after every docket and promotion.
+      </div>
+      <div style="font-size:11px; font-weight:800; color:var(--gold-lt);">Portable Career Save Code (Copy to transfer progress across devices/browsers):</div>
+      <textarea id="export-code-box" rows="3" readonly style="width:100%; background:#081222; color:#fde047; border:1px solid #334155; border-radius:7px; padding:7px; font-size:10px; font-family:monospace;"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-act bg-blue" id="btn-copy-code" type="button" style="flex:1;">📋 Copy Save Code</button>
+        <button class="btn-act bg-rose" id="btn-reset-career" type="button">🗑️ Reset Career</button>
+      </div>
+      <div id="save-status-msg" style="font-size:10.5px; font-weight:800; color:#86efac;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+
+  /* 1. OFFLINE WEB AUDIO API SOUND ENGINE */
+  const SoundFX = {
+    ctx: null,
+    muted: false,
+    init() {
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+      } catch (e) {}
+    },
+    tone(freq, dur, type = "sine", vol = 0.08) {
+      if (this.muted) return;
+      try {
+        this.init();
+        if (!this.ctx) return;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, this.ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start();
+        o.stop(this.ctx.currentTime + dur);
+      } catch (e) {}
+    },
+    paper() { this.tone(520, 0.09, "triangle", 0.06); },
+    beep() { this.tone(880, 0.11, "sine", 0.07); },
+    stamp() {
+      this.tone(145, 0.18, "square", 0.12);
+      setTimeout(() => this.tone(110, 0.14, "triangle", 0.1), 60);
+    },
+    chime() {
+      this.tone(587, 0.14);
+      setTimeout(() => this.tone(784, 0.16), 110);
+      setTimeout(() => this.tone(1046, 0.25), 220);
+    }
+  };
+
+  /* 2. LIVE ANALOG WALL WATCH */
+  function updateClock() {
+    const now = new Date();
+    const s = now.getSeconds();
+    const m = now.getMinutes();
+    const h = now.getHours() % 12;
+    if ($("clk-sec")) $("clk-sec").style.transform = `rotate(${s * 6}deg)`;
+    if ($("clk-min")) $("clk-min").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+    if ($("clk-hr")) $("clk-hr").style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  /* 3. PRACTICAL KNOWLEDGE CODEX */
+  const CODEX = {
+    "Sec. 64VB": {
+      title: "Section 64VB — Insurance Act, 1938",
+      body: "No insurer shall assume any risk unless and until the premium is received in advance or guaranteed to be paid. Post-dated cheques violate Sec. 64VB because funds are not realized prior to risk inception."
+    },
+    "GR-27": {
+      title: "India Motor Tariff GR-27 — No Claim Bonus (NCB)",
+      body: "NCB slab rises 20% → 25% → 35% → 45% → 50% after 1 to 5 claim-free years. NCB belongs to the insured (not the vehicle) and must be verified via IIB / expiring policy within 90 days of expiry."
+    },
+    "IMT Depreciation": {
+      title: "IMT-23 / Standard Motor Parts Depreciation",
+      body: "Without a Zero-Depreciation add-on, rubber/tyres/tubes/batteries suffer 50% depreciation, fibre-glass components 30%, glass 0%, and metallic parts 0%–50% based on vehicle age, minus Compulsory Deductible."
+    },
+    "Condition of Average": {
+      title: "SFSP Condition of Average (Under-Insurance)",
+      body: "Formula: Payable Claim = Assessed Loss × (Sum Insured ÷ Market Value at Risk). If a ₹5 Cr warehouse is insured for only ₹3 Cr (60%), the insurer pays only 60% of a partial fire/flood loss."
+    },
+    "Sue & Labour": {
+      title: "Marine Hull Sue & Labour Clause (ITCH 1.10.83)",
+      body: "Expenses reasonably incurred by the Assured to avert or minimize an insured peril loss (e.g., emergency tug towage off a reef) are payable in addition to partial damage, subject to policy deductible."
+    },
+    "Facultative RI": {
+      title: "Facultative & Treaty Reinsurance + 4% GIC Re Obligatory",
+      body: "Insurers cede mandatory 4% obligatory share to GIC Re, retain up to their Net Retention / PML limit under Surplus/Quota treaties, and place excess mega-risk capacity via Facultative Reinsurance."
+    },
+    "Co-Insurance": {
+      title: "Inter-Company Co-Insurance Protocol",
+      body: "On large risks, the Lead Insurer collects 100% premium, appoints the surveyor, settles 100% of the claim, and recovers proportionate shares from Follower Co-Insurers via cash-call statements."
+    },
+    "Retroactive Date": {
+      title: "Claims-Made Liability Retroactive Date",
+      body: "Professional Indemnity / D&O / CGL Claims-Made policies cover claims made during the policy period ONLY if the wrongful act/incident occurred on or after the Retroactive Date."
+    }
+  };
+
+  function linkify(txt) {
+    let out = txt;
+    Object.keys(CODEX).forEach((k) => {
+      const re = new RegExp(`(${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "g");
+      out = out.replace(re, `<span class="codex-link" data-codex="$1">$1</span>`);
+    });
+    return out;
+  }
+
+  /* 4. 9-TIER PSU CADRE LADDER (AO -> CMD) */
+  const CADRES = [
+    { code: "AO", title: "Administrative Officer (AO)", auth: "₹25 Lakh", minDpc: 52, reqBii: null, reqFiles: 0, reqDept: {} },
+    { code: "AM", title: "Assistant Manager (AM)", auth: "₹60 Lakh", minDpc: 58, reqBii: "LBII", reqFiles: 3, reqDept: { Motor: 1, Health: 1 } },
+    { code: "DM", title: "Deputy Manager (DM)", auth: "₹1.50 Crore", minDpc: 64, reqBii: "LBII", reqFiles: 6, reqDept: { Motor: 2, Fire: 1 } },
+    { code: "MGR", title: "Manager (MGR)", auth: "₹4.00 Crore", minDpc: 70, reqBii: "ABII", reqFiles: 9, reqDept: { Fire: 2, Marine: 1 } },
+    { code: "CM", title: "Chief Manager (CM)", auth: "₹12.00 Crore", minDpc: 76, reqBii: "ABII", reqFiles: 12, reqDept: { Engineering: 1, Liability: 1 } },
+    { code: "DGM", title: "Deputy General Manager (DGM — Head Office)", auth: "₹40.00 Crore", minDpc: 82, reqBii: "FBII", reqFiles: 15, reqDept: { Engineering: 2, Marine: 2 } },
+    { code: "GM", title: "General Manager (GM — Corporate Board)", auth: "₹120.00 Crore", minDpc: 87, reqBii: "FBII", reqFiles: 18, reqDept: { Liability: 2, Fire: 3 } },
+    { code: "ED", title: "Executive Director (ED — Whole-Time Board)", auth: "₹350.00 Crore", minDpc: 92, reqBii: "FBII", reqFiles: 21, reqDept: { Motor: 3, Health: 3 } },
+    { code: "CMD", title: "Chairman-cum-Managing Director (CMD)", auth: "Unlimited Board Power", minDpc: 96, reqBii: "FBII", reqFiles: 24, reqDept: {} }
+  ];
+
+  /* 5. 12 AUTHENTIC GENERAL INSURANCE DOCKETS ACROSS ALL 6 LOBS & BOARDROOM */
+  const DOCKETS = [
+    {
+      id: "BIMA/AO/UW/101", tier: 1, lob: "Motor", visitor: "Smt. Meera Devi", coat: "#2563eb", hair: "#1e293b",
+      sub: "Private Car Renewal • 35% NCB",
+      open: "Good morning Officer! Please renew my Honda City package policy with 35% NCB—I paid via UPI just now.",
+      ask: "Zero claims in 3 straight years! My expiring policy from National Insurance and RC copy are inside.",
+      tabs: [
+        ["SECTION 64VB — BANK REALIZATION", "UPI-994012 • ₹14,800 Credited", "VERIFIED: Full ₹14,800 credited prior to risk inception under Sec. 64VB."],
+        ["IIB NCB & VAHAN REGISTRY", "MH-01-DK-4510 | Prior Claims: 0", "VERIFIED: 3 claim-free years confirmed on IIB. Eligible for 35% GR-27 NCB."],
+        ["BRANCH UNDERWRITING AUTHORITY", "IDV: ₹6.20L | Branch Limit: ₹25L", "WITHIN AO AUTHORITY: Clean private car renewal."]
+      ],
+      paper: "PROPOSAL & RC DOSSIER:\n• Proposer: Smt. Meera R. Devi (Matches Vahan RC Owner)\n• Payment: UPI Instant Credit ₹14,800 (Sec. 64VB Compliant)\n• Expiring Policy: 35% GR-27 NCB Confirmed • 0 Claims",
+      expected: "APPROVE", okLine: "Thank you Officer! Smooth renewal with 35% NCB.", badLine: "I will keep my acknowledgement receipt, Officer."
+    },
+    {
+      id: "BIMA/AO/CLM/102", tier: 1, lob: "Motor", visitor: "Shri Rajesh Kulkarni", coat: "#0d9488", hair: "#334155",
+      sub: "Two-Wheeler OD Claim • ₹18,500",
+      open: "A tempo hit my scooter! Garage bill is ₹18,500 (Tyre ₹4,000 + Fibre ₹6,000 + Metal ₹8,500). Pass full!",
+      ask: "I did not buy a Zero-Depreciation add-on, and my policy has a ₹100 compulsory deductible.",
+      tabs: [
+        ["POLICY ADD-ON & 64VB CHECK", "Policy 110400/31/26/01982 | Zero-Dep: NO", "ACTIVE POLICY: Standard Package without Zero-Dep add-on."],
+        ["SARATHI DL & SPOT SURVEY", "DL: MH01-2019004412 (MCWG Valid)", "VERIFIED: Valid MCWG licence & surveyor damage photos match."],
+        ["IMT DEPRECIATION WORKSHEET", "Tyre 50% (-₹2k) + Fibre 30% (-₹1.8k) - ₹100", "NET PAYABLE: ₹14,600 after IMT Depreciation & ₹100 Deductible."]
+      ],
+      paper: "SURVEYOR & GARAGE INVOICE:\n• Front Tyre: ₹4,000 (50% Rubber IMT Depreciation = -₹2,000)\n• Fibre Mudguard: ₹6,000 (30% Plastic IMT Depreciation = -₹1,800)\n• Metal Fork: ₹8,500 (0% Dep) • Compulsory Deductible: ₹100",
+      expected: "ADJUST", okLine: "Fair enough Officer! Paying ₹14,600 per IMT Depreciation rules makes total sense.", badLine: "Let me check the final settlement amount credited."
+    },
+    {
+      id: "BIMA/AO/UW/103", tier: 1, lob: "Motor", visitor: "Dev. Officer Suresh Nair", coat: "#7c3aed", hair: "#1e293b",
+      sub: "35-Ton Truck • Post-Dated Cheque",
+      open: "Urgent cover needed for my VIP client's 35-ton truck! He gave a post-dated cheque—issue cover note now!",
+      ask: "The cheque is dated next Monday, and his driver only holds an LMV car licence right now!",
+      tabs: [
+        ["SECTION 64VB — CHEQUE CLEARANCE", "Cheque #778120 | Date: Post-Dated (+4 Days)", "BREACH: Post-dated cheque violates Sec. 64VB. Zero premium realized!"],
+        ["VAHAN GVW & SARATHI DL", "GVW: 35,000 kg (HGV) | Driver DL: LMV-NT", "VIOLATION: Driver lacks Heavy Goods Vehicle (HGV) endorsement."],
+        ["BREAK-IN INSPECTION CHECK", "Prior Policy Expired 19 Days Ago", "ALERT: Break-in commercial truck without pre-inspection video."]
+      ],
+      paper: "CHEQUE & DRIVER LICENCE COPY:\n• Cheque Date: +4 Days Ahead — Direct Sec. 64VB Violation\n• Vehicle Class: 35,000 kg Heavy Goods Truck\n• Driver DL: LMV-NT Only (Invalid for Heavy Transport)",
+      expected: "REJECT", okLine: "Understood Officer. Under Sec. 64VB we cannot issue cover on a post-dated cheque.", badLine: "Er... I will tell the fleet owner what you decided."
+    },
+    {
+      id: "BIMA/AO/HLT/104", tier: 1, lob: "Health", visitor: "VP Priya Menon", coat: "#be123c", hair: "#0f172a",
+      sub: "1,200-Staff Corporate GMC • ₹48.50L",
+      open: "We cracked a 1,200-employee IT firm Group Mediclaim! Premium is ₹48.50 Lakh—sign the quote today!",
+      ask: "Their expiring Incurred Claim Ratio is 118%, and ₹48.50L exceeds your ₹25L branch underwriting authority.",
+      tabs: [
+        ["64VB & CORPORATE KYC", "TechNova Pvt Ltd | RTGS Ready ₹48.50L", "VERIFIED: Corporate PAN/GST & employee census clean."],
+        ["ACTUARIAL LOSS RATIO", "Expiring 3-Yr Incurred Claim Ratio: 118%", "HIGH LOSS PORTFOLIO: Requires Actuarial loading & co-pay terms."],
+        ["FINANCIAL AUTHORITY GATE", "Quote: ₹48.50L vs Branch Limit: ₹25.00L", "EXCEEDS BRANCH AUTHORITY: Mandatory Escalation to Regional Office!"]
+      ],
+      paper: "CORPORATE GMC RFP:\n• Quoted Premium: ₹48,50,000 (Exceeds ₹25.00L Branch Authority)\n• Expiring ICR: 118% (Loss-making group health portfolio)\n• Action Required: Refer to Regional Office Underwriting Committee",
+      expected: "ESCALATE", okLine: "Escalating to Regional Office with actuarial loading notes protects BIMA's Health ICR!", badLine: "Alright Officer, let us see what Regional Office says."
+    },
+    {
+      id: "BIMA/DM/FIR/201", tier: 2, lob: "Fire", visitor: "Proprietor Vikram Sethi", coat: "#b45309", hair: "#334155",
+      sub: "SFSP Warehouse Flood • ₹60L Loss",
+      open: "Monsoon flooding damaged ₹60 Lakh of textile stock in my insured warehouse! Pay the full ₹60 Lakh!",
+      ask: "Total stock inside was worth ₹5.00 Crore, though I only insured it for ₹3.00 Crore to save premium.",
+      tabs: [
+        ["SFSP POLICY & STFI PERIL", "Sum Insured: ₹3.00 Cr | STFI Cover: Active", "COVERED PERIL: Storm/Flood (STFI) active under Bharat Laghu/Sookshma SFSP."],
+        ["SURVEYOR VALUATION REPORT", "Market Value at Risk: ₹5.00 Cr vs SI ₹3.00 Cr", "40% UNDER-INSURANCE: Insured for only 60% of actual value at risk."],
+        ["CONDITION OF AVERAGE CALC", "₹60L × (₹3.00 Cr ÷ ₹5.00 Cr) = ₹36.00 Lakh", "NET PAYABLE: ₹36.00 Lakh (less 5% policy excess = ₹34.20L)."]
+      ],
+      paper: "FINAL SURVEY REPORT (SFSP):\n• Assessed Flood Stock Loss: ₹60,00,000\n• Sum Insured: ₹3.00 Crore | Actual Value at Risk: ₹5.00 Crore\n• Condition of Average applies: ₹60L × (3 Cr / 5 Cr) = ₹36.00L",
+      expected: "ADJUST", okLine: "Applying Condition of Average saved BIMA ₹24 Lakh in under-insured leakage!", badLine: "Okay Officer, I understand how Condition of Average works."
+    },
+    {
+      id: "BIMA/DM/MAR/202", tier: 2, lob: "Marine", visitor: "Logistics Head Ananya Rao", coat: "#0369a1", hair: "#1e293b",
+      sub: "Marine Cargo ICC(A) Export • ₹1.10 Cr",
+      open: "Our precision machinery container leaves Nhava Sheva for Rotterdam tomorrow morning—approve ICC(A) transit!",
+      ask: "RTGS premium of ₹1,42,000 cleared yesterday, and pre-dispatch SGS packing certificate is attached.",
+      tabs: [
+        ["SECTION 64VB & OPEN COVER", "RTGS ₹1,42,000 Realized | ICC(A) War/SRCC", "VERIFIED: Full premium realized prior to vessel sailing."],
+        ["BILL OF LADING & SGS SURVEY", "Container #MSKU-884120 | Nhava Sheva → Rotterdam", "VERIFIED: Seaworthy container packing & clean SGS survey."],
+        ["MARINE CARGO AUTHORITY", "CIF Value: ₹1.10 Cr | Treaty Capacity: OK", "APPROVED RISK: Well within automatic Marine Cargo treaty limits."]
+      ],
+      paper: "MARINE CARGO DECLARATION:\n• Voyage: Nhava Sheva (Mumbai) to Rotterdam — ICC(A) All Risks\n• CIF Sum Insured: ₹1.10 Crore | RTGS Realized: ₹1,42,000\n• SGS Pre-Shipment Inspection: Clean & Weatherproof",
+      expected: "APPROVE", okLine: "Marine Certificate issued! Zero-leakage profitable Marine Cargo premium booked.", badLine: "Thank you Officer, forwarding the Marine Certificate to customs."
+    },
+    {
+      id: "BIMA/MGR/MAR/203", tier: 2, lob: "Marine", visitor: "Capt. Arvind Deshmukh", coat: "#1e40af", hair: "#475569",
+      sub: "Marine Hull Sue & Labour • ₹95L",
+      open: "Our coastal vessel suffered engine failure off Ratnagiri; we paid ₹35L emergency tug towage + ₹60L repairs!",
+      ask: "Emergency towage saved the ₹28 Cr hull from grounding on rocks; policy has a ₹5L deductible.",
+      tabs: [
+        ["ITCH 1.10.83 HULL WARRANTY", "Vessel Class: IRS Active | Trading Warranty: OK", "VERIFIED: Vessel within coastal trading limits; 64VB paid."],
+        ["AVERAGE ADJUSTER REPORT", "Hull Repairs: ₹60L + Emergency Towage: ₹35L", "VERIFIED: Towage prevented Constructive Total Loss of ₹28 Cr vessel."],
+        ["SUE & LABOUR ADJUSTMENT", "₹60L + ₹35L - ₹5L Deductible = ₹90.00 Lakh", "PAYABLE: ₹90.00 Lakh under Sue & Labour & Partial Loss clauses."]
+      ],
+      paper: "AVERAGE ADJUSTER & IRS REPORT:\n• Hull Machinery Repair: ₹60,00,000\n• Emergency Tug Towage (Sue & Labour): ₹35,00,000\n• Less Policy Deductible: ₹5,00,000 → Net Payable: ₹90,00,000",
+      expected: "ADJUST", okLine: "Settling ₹90L after deductible under Sue & Labour honors maritime law accurately!", badLine: "Thank you Officer, we will submit the discharge voucher."
+    },
+    {
+      id: "BIMA/CM/LIA/204", tier: 2, lob: "Liability", visitor: "Adv. Kavita Subramanian", coat: "#4338ca", hair: "#0f172a",
+      sub: "Doctor Professional Indemnity • ₹45L",
+      open: "A patient sued Dr. Verma today for a surgery done in Jan 2023! His PI policy started in April 2024—pay ₹45L!",
+      ask: "His policy is a Claims-Made Professional Indemnity policy with a Retroactive Date of 01-Apr-2024.",
+      tabs: [
+        ["CLAIMS-MADE POLICY SCHEDULE", "Policy Period: 2026-27 | Retroactive Date: 01-Apr-2024", "RETROACTIVE BREACH: Surgery occurred in Jan 2023 (prior to Retroactive Date)."],
+        ["LEGAL NOTICE & HOSPITAL RECORD", "Date of Surgery: 14-Jan-2023 | Notice: 02-Dec-2026", "OUTSIDE COVERAGE: Pre-retroactive acts are strictly excluded."],
+        ["LIABILITY CLAIMS MANUAL", "Trigger: Act + Claim both after Retroactive Date", "REPUDIATION MANDATED: Act predates Retroactive Date by 15 months."]
+      ],
+      paper: "CLAIMS-MADE PI SCRUTINY:\n• Retroactive Date on Schedule: 01-Apr-2024\n• Alleged Surgical Negligence Date: 14-Jan-2023\n• Verdict: Outside Retroactive Coverage Window — Repudiate",
+      expected: "REJECT", okLine: "Spot on! Under Claims-Made policies, acts prior to the Retroactive Date are not covered.", badLine: "We will convey the repudiation letter to the insured."
+    },
+    {
+      id: "BIMA/CM/ENG/301", tier: 3, lob: "Engineering", visitor: "Chief Eng. Harishankar", coat: "#047857", hair: "#334155",
+      sub: "₹250 Cr Refinery Co-Insurance & RI",
+      open: "BIMA is 60% Lead Insurer on a ₹250 Cr Petrochemical Refinery IAR! Set Net Retention & Facultative RI!",
+      ask: "Total Sum Insured is ₹250 Cr (BIMA 60% = ₹150 Cr; Co-Insurers 40% = ₹100 Cr), with 40% PML (₹60 Cr).",
+      tabs: [
+        ["CO-INSURANCE & 64VB SHARE", "Total SI: ₹250 Cr | BIMA Lead Share: 60% (₹150 Cr)", "VERIFIED: Full ₹1.85 Cr premium collected by BIMA as Lead Insurer."],
+        ["PML & 4% GIC RE OBLIGATORY", "BIMA Share ₹150 Cr | PML (40%): ₹60 Cr | GIC Re: 4%", "PML EXPOSURE: ₹60 Cr probable maximum loss exceeds ₹25 Cr net cap."],
+        ["FACULTATIVE REINSURANCE PLACEMENT", "Use Worksheet Below: Keep Net Retention ≤ ₹25 Cr", "TREATY RULE: Cede excess above ₹25 Cr via Facultative RI before approval!"]
+      ],
+      paper: "MEGA IAR CO-INSURANCE & RI SLIP:\n• Total Risk SI: ₹250 Cr | BIMA Lead Share (60%): ₹150 Cr\n• Probable Maximum Loss (40% PML): ₹60 Cr\n• Mandatory: Cap BIMA Net Retention ≤ ₹25 Cr & cede balance to Facultative RI",
+      riConfig: { totalSi: 250, bimaPct: 60, pmlPct: 40, maxSafeNet: 25 },
+      expected: "APPROVE", okLine: "Capping Net Retention at ≤₹25 Cr and placing Facultative RI protected BIMA's solvency!", badLine: "Reinsurance slip logged."
+    },
+    {
+      id: "BIMA/DGM/HO/302", tier: 3, lob: "Engineering", visitor: "GM Reinsurance (Head Office)", coat: "#1e293b", hair: "#64748b",
+      sub: "BOARD POLICY: Catastrophe XoL Treaty",
+      open: "Head Office Board Agenda: Renew BIMA's Catastrophe Excess-of-Loss (Cat XoL) treaty before cyclone season?",
+      ask: "Buying ₹400 Cr Cat XoL protection above ₹50 Cr retention costs ₹18 Cr premium, but cuts RSM capital load.",
+      tabs: [
+        ["ACTUARIAL PML & CYCLONE MODEL", "Coastal Fire/Eng Exposure: ₹18,500 Cr", "HIGH CAT EXPOSURE: Single severe cyclone could hit ₹320 Cr net loss."],
+        ["IRDAI SOLVENCY IMPACT (RSM)", "Without Cat XoL: Solvency drops -0.18x in flood", "SOLVENCY SHIELD: Cat XoL stabilizes Solvency Ratio above 1.50x."],
+        ["BOARD REINSURANCE COMMITTEE", "GIC Re + Lloyd's Syndicates Quote Ready", "RECOMMENDED: Approve Cat XoL Treaty to protect balance sheet."]
+      ],
+      paper: "HEAD OFFICE BOARD NOTE — CAT XoL TREATY:\n• Layer: ₹400 Cr xs ₹50 Cr per catastrophic event\n• Effect: Caps single-cyclone net loss at ₹50 Cr and improves Solvency",
+      expected: "APPROVE", okLine: "Board Resolution passed! Cat XoL treaty shields BIMA from catastrophe solvency shocks.", badLine: "Board minutes recorded."
+    },
+    {
+      id: "BIMA/GM/HO/303", tier: 3, lob: "Health", visitor: "Chief Actuary (Head Office)", coat: "#312e81", hair: "#475569",
+      sub: "BOARD POLICY: Loss-Making GMC Re-Pricing",
+      open: "Corporate Group Health is bleeding at 119% ICR! Should we enforce a strict 15% underwriting margin floor?",
+      ask: "Dropping toxic 120%+ ICR corporate accounts trims top-line GWP slightly but slashes Combined Ratio by 9%.",
+      tabs: [
+        ["PORTFOLIO ICR DIAGNOSTIC", "Top 40 Loss-Making GMC Accounts = 124% ICR", "BLEEDING SEGMENT: Cash-flow underwriting destroying BIMA capital."],
+        ["ACTUARIAL PRICING MANDATE", "Minimum Burning Cost + 15% Expense/Margin Load", "PROFITABILITY TURNAROUND: Restores Health ICR toward 91%."],
+        ["IRDAI SOLVENCY PROJECTION", "Combined Ratio drops 9.2% | Solvency +0.14x", "BOARD MANDATE: Enforce strict actuarial re-pricing across all ROs."]
+      ],
+      paper: "BOARD STRATEGY NOTE — PORTFOLIO CLEANUP:\n• Stop cash-flow underwriting on >110% ICR Group Mediclaim renewals\n• Enforce Actuarial Burning Cost + 15% Margin across all zones",
+      expected: "APPROVE", okLine: "Disciplined re-pricing approved! BIMA's Combined Ratio and Solvency surge upward.", badLine: "Directive circulated to Regional Offices."
+    },
+    {
+      id: "BIMA/ED/HO/304", tier: 3, lob: "Liability", visitor: "Chief Risk Officer (Board)", coat: "#0f172a", hair: "#94a3b8",
+      sub: "BOARD POLICY: Unbacked Cyber Crypto Cover",
+      open: "A fintech wants BIMA to retain 100% of a ₹300 Cr Crypto-Exchange Hot-Wallet Theft policy with zero RI!",
+      ask: "We have no Cyber Reinsurance treaty for crypto hot-wallets and ₹300 Cr equals 25% of BIMA's net worth!",
+      tabs: [
+        ["CONCENTRATION & SOLVENCY RISK", "₹300 Cr Single Risk vs BIMA Net Worth ₹1,200 Cr", "CATASTROPHIC CONCENTRATION: Violates IRDAI single-risk exposure norms."],
+        ["REINSURANCE TREATY EXCLUSION", "Cyber Treaty Excludes Unregulated Crypto Wallets", "ZERO REINSURANCE BACKING: 100% net retention on unmodeled risk."],
+        ["ENTERPRISE RISK COMMITTEE", "High-Severity Moral Hazard & Ransom Exposure", "BOARD VETO: Reject unbacked ₹300 Cr net retention proposal."]
+      ],
+      paper: "BOARD RISK VETO DOSSIER:\n• Risk: ₹300 Cr Crypto Hot-Wallet Theft (100% Net Retention, No RI)\n• Impact: Single breach wipes out 25% of BIMA's solvency capital",
+      expected: "REJECT", okLine: "Prudent Board Veto! Protecting BIMA from unbacked ₹300 Cr catastrophe concentration.", badLine: "Risk Committee decision logged."
+    }
+  ];
+
+  /* 6. BII & PROMOTION QUESTION BANKS (5 QUESTIONS EACH) */
+  const EXAMS = {
+    LBII: [
+      { q: "Under Section 64VB of the Insurance Act, 1938, when can an insurer assume risk?", opts: ["After policy printing", "Only after premium is received in advance or guaranteed", "Within 30 days of cover note", "Upon verbal assurance"], ans: 1, exp: "Sec. 64VB strictly prohibits assuming risk before advance receipt/realization of premium." },
+      { q: "What is the maximum No Claim Bonus (NCB) under GR-27 of the India Motor Tariff?", opts: ["35%", "45%", "50%", "65%"], ans: 2, exp: "GR-27 caps NCB at 50% after 5 consecutive claim-free policy years." },
+      { q: "Which principle prevents an insured from profiting from multiple policies on the same loss?", opts: ["Subrogation", "Contribution", "Proximate Cause", "Warranties"], ans: 1, exp: "Principle of Contribution requires multiple insurers covering the same interest/peril to share loss proportionately." },
+      { q: "What is the standard depreciation on rubber tyres and tubes in a non-Zero-Dep Motor OD claim?", opts: ["0%", "30%", "50%", "40%"], ans: 2, exp: "Rubber tyres, tubes, and batteries carry a flat 50% depreciation rate under Motor Tariff." },
+      { q: "Up to what claim/dispute value can the Insurance Ombudsman pass an award in India?", opts: ["₹10 Lakh", "₹25 Lakh", "₹50 Lakh", "₹1 Crore"], ans: 2, exp: "Under Insurance Ombudsman Rules, the Ombudsman can adjudicate disputes up to ₹50 Lakh." }
+    ],
+    ABII: [
+      { q: "If a ₹4 Cr factory is insured for ₹3 Cr under SFSP and suffers a ₹80 Lakh fire loss, what is payable?", opts: ["₹80 Lakh", "₹60 Lakh", "₹50 Lakh", "₹30 Lakh"], ans: 1, exp: "Condition of Average: ₹80L × (₹3 Cr ÷ ₹4 Cr) = ₹60 Lakh." },
+      { q: "What is the mandatory Obligatory Cession percentage to GIC Re for Indian general insurers?", opts: ["2%", "4%", "10%", "15%"], ans: 1, exp: "IRDAI mandates a 4% obligatory cession on every general insurance policy to GIC Re." },
+      { q: "Which Marine Cargo Institute Clause provides the widest 'All Risks' coverage?", opts: ["ICC (C)", "ICC (B)", "ICC (A)", "Institute War Clause"], ans: 2, exp: "Institute Cargo Clauses (A) covers all risks of physical loss or damage except specific exclusions." },
+      { q: "In a Claims-Made Professional Indemnity policy, what defines the earliest date an act can occur to be covered?", opts: ["Expiry Date", "Retroactive Date", "Renewal Date", "Grace Date"], ans: 1, exp: "Both the wrongful act (on or after the Retroactive Date) and the claim (during policy period) must qualify." },
+      { q: "What is the minimum regulatory Solvency Ratio mandated by IRDAI for general insurers?", opts: ["1.00x", "1.25x", "1.50x", "2.00x"], ans: 2, exp: "IRDAI mandates a minimum control level Solvency Ratio of 1.50x." }
+    ],
+    FBII: [
+      { q: "Which reserve accounts for losses that have already occurred before the balance sheet date but are not yet reported?", opts: ["URR (Unexpired Risk Reserve)", "IBNR (Incurred But Not Reported)", "Catastrophe Reserve", "Free Reserve"], ans: 1, exp: "IBNR reserves are actuarially estimated for incurred accidents not yet intimated to the insurer." },
+      { q: "How is Combined Ratio defined in General Insurance?", opts: ["Incurred Claims Ratio + Expense Ratio", "Net Profit ÷ GWP", "Solvency × ICR", "URR ÷ Net Worth"], ans: 0, exp: "Combined Ratio = (Incurred Claims + Operating Expenses + Net Commission) ÷ Earned/Written Premium; <100% means underwriting profit." },
+      { q: "In a Surplus Reinsurance Treaty, what determines the amount ceded to reinsurers?", opts: ["Fixed % of every risk", "Multiples (lines) of the insurer's Net Retention", "Only losses above ₹10 Cr", "Motor TP pool"], ans: 1, exp: "Surplus treaties cede amounts exceeding the insurer's retention in multiples ('lines') of retention." },
+      { q: "Under IRDAI Investment Regulations, what is the maximum equity exposure cap generally permitted for general insurers?", opts: ["5%", "15%", "35%", "50%"], ans: 1, exp: "IRDAI caps equity/approved market investments at 15% of investment assets to safeguard policyholder solvency." },
+      { q: "What does PML stand for in Fire & Industrial All Risk (IAR) underwriting?", opts: ["Policy Maximum Limit", "Probable Maximum Loss", "Premium Minimum Liability", "Partial Marine Loss"], ans: 1, exp: "Probable Maximum Loss (PML) estimates the worst-case single-event loss used to structure treaty & facultative reinsurance." }
+    ],
+    PROMO: [
+      { q: "What happens if an insurer collects premium via a post-dated cheque and issues immediate risk cover?", opts: ["Valid if cleared in 7 days", "Void/Breach of Sec. 64VB — insurer faces IRDAI penalty & audit para", "Allowed for PSU fleets", "Covered under Motor TP pool"], ans: 1, exp: "Sec. 64VB mandates advance premium realization before assumption of risk." },
+      { q: "When an Insurance Ombudsman passes an award up to ₹50 Lakh and the complainant accepts it, within how many days must the insurer comply?", opts: ["15 days", "30 days", "60 days", "90 days"], ans: 1, exp: "Under Insurance Ombudsman Rules, the insurer must comply with an accepted award within 30 days." },
+      { q: "Why do general insurers pursue Lok Adalat compromises in old MACT Third-Party claims?", opts: ["To avoid paying any compensation", "To save compounding 9%–12% p.a. statutory interest and prolonged litigation cost", "To transfer liability to GIC Re", "Because MACT has no jurisdiction"], ans: 1, exp: "Lok Adalat settlements close long-tail TP claims swiftly, saving years of compounding statutory interest." },
+      { q: "Which metric best measures pure underwriting profitability before investment income?", opts: ["Gross Written Premium", "Combined Ratio (ICR + Expense Ratio < 100%)", "Solvency Margin", "Market Share"], ans: 1, exp: "A Combined Ratio below 100% signifies an underwriting profit before investment float income." },
+      { q: "In Co-Insurance business, who collects 100% premium, appoints the surveyor, and recovers shares from followers?", opts: ["IRDAI", "The Lead Insurer", "GIC Re", "The Broker"], ans: 1, exp: "The Lead Insurer administers the policy, settles 100% of admissible claims, and settles proportionate shares with Co-Insurers." }
+    ]
+  };
+
+  /* 7. 4-PANELIST EXECUTIVE INTERVIEW QUESTIONS */
+  const INTERVIEW_QS = [
+    {
+      q: "Chairman & GM Technical ask: BIMA's Health & Motor portfolios have high loss ratios while a large refinery seeks ₹250 Cr cover. How do you balance growth with solvency?",
+      opts: [
+        { txt: "Cut prices aggressively across all corporate accounts to maximize top-line GWP regardless of ICR.", score: 6 },
+        { txt: "Enforce burning-cost actuarial pricing, strict Sec. 64VB compliance, and cap Net Retention via Treaty & Facultative Reinsurance.", score: 20 },
+        { txt: "Stop underwriting commercial risks completely and keep 100% of funds in cash.", score: 11 }
+      ]
+    },
+    {
+      q: "Chief Vigilance Officer & IRDAI Nominee ask: How will you prevent audit paras, MACT interest leakage, and IBNR reserve shortfalls in your zone?",
+      opts: [
+        { txt: "Mandate pre-acceptance Vahan/IIB/64VB verification, settle clear MACT liability early via Lok Adalat, and maintain 100%+ actuarial IBNR adequacy.", score: 20 },
+        { txt: "Delay all claim settlements until Ombudsman or Court orders arrive so cash stays in the bank.", score: 7 },
+        { txt: "Reduce IBNR reserves artificially at year-end to show higher short-term accounting profit.", score: 5 }
+      ]
+    }
+  ];
+
+  /* 8. BIMA BHAROSA, OMBUDSMAN & MACT LITIGATION CASES */
+  const OMB_CASES = [
+    {
+      id: "OMB-2026-411",
+      title: "Insurance Ombudsman Notice — Health PED Moratorium (₹4.20 Lakh)",
+      desc: "Policyholder completed 36 continuous months of Health coverage; TPA rejected a cardiac claim citing an undisclosed pre-existing condition from 5 years ago. Ombudsman hearing tomorrow.",
+      opts: [
+        { label: "✅ Settle ₹4.20L Immediately (IRDAI 36-Month Moratorium Rule bars PED contestability)", ok: true, msg: "Compliant! After 36 continuous months (moratorium period), PED claims cannot be contested except for proven fraud." },
+        { label: "🚫 Contest at Ombudsman despite 36-month completion", ok: false, msg: "Ombudsman passed an adverse award + penalty! Moratorium period had already expired." }
+      ]
+    },
+    {
+      id: "MACT-2023-889",
+      title: "MACT Third-Party Fatal Accident — Lok Adalat Compromise (₹18.50 Lakh)",
+      desc: "3-year-old MACT tribunal case where insured truck driver had valid DL, permit, and fitness. Claimant agrees to ₹18.50L full & final at Lok Adalat vs ₹26L+ with 9% interest if contested.",
+      opts: [
+        { label: "⚖️ Approve ₹18.50L Lok Adalat Compromise Settlement (Saves ₹7.5L interest)", ok: true, msg: "Smart Claims Management! Closed long-tail MACT file and saved compounding 9% statutory interest." },
+        { label: "⏳ Drag litigation for 4 more years in High Court", ok: false, msg: "Compounding 9% statutory interest inflated BIMA's ultimate TP payout!" }
+      ]
+    },
+    {
+      id: "BB-2026-904",
+      title: "Bima Bharosa Escalation — Staged Car Theft Fraud (₹11.00 Lakh)",
+      desc: "Complainant filed a Bima Bharosa grievance demanding ₹11L for alleged car theft in Pune, but NHAI FASTag & CCTV logs show the vehicle crossing Gujarat toll plazas 3 days after alleged theft.",
+      opts: [
+        { label: "🚫 Maintain Repudiation & Submit NHAI FASTag Evidence to Ombudsman", ok: true, msg: "Fraud Defeated! Documentary FASTag evidence upheld BIMA's repudiation and saved ₹11 Lakh." },
+        { label: "💸 Pay 75% Non-Standard Settlement to close Bima Bharosa ticket", ok: false, msg: "Vigilance Audit Para! Paying a proven fraudulent claim violates anti-fraud controls." }
+      ]
+    }
+  ];
+
+  /* 9. GAME STATE & PERSISTENT CAREER STORAGE */
+  const SAVE_KEY = "bima_career_save_v1";
+  const state = {
+    officer: "",
+    salutation: "",
+    scale: 0,
+    fy: 1,
+    qtr: 0,
+    dpc: 52,
+    credits: 0,
+    earned: [],
+    gwp: 14200,
+    icr: 114.6,
+    expRatio: 21.6,
+    solv: 1.08,
+    totalCleared: 0,
+    deptExp: { Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 },
+    fyLog: [],
+    shiftQueue: [],
+    cur: null,
+    checks: [false, false, false],
+    activeTab: 0,
+    riNetCap: 25,
+    stamped: false,
+    ombDone: [],
+    equityAlloc: 12,
+    ibnrBuffer: 100
+  };
+
+  function encodeSaveCode() {
+    const payload = {
+      officer: state.officer,
+      salutation: state.salutation,
+      scale: state.scale,
+      fy: state.fy,
+      qtr: state.qtr,
+      dpc: state.dpc,
+      credits: state.credits,
+      earned: state.earned,
+      gwp: state.gwp,
+      icr: state.icr,
+      expRatio: state.expRatio,
+      solv: state.solv,
+      totalCleared: state.totalCleared,
+      deptExp: state.deptExp,
+      fyLog: state.fyLog,
+      ombDone: state.ombDone,
+      equityAlloc: state.equityAlloc,
+      ibnrBuffer: state.ibnrBuffer
+    };
+    const json = JSON.stringify(payload);
+    try {
+      return btoa(unescape(encodeURIComponent(json)));
+    } catch (e) {
+      return json;
+    }
+  }
+
+  function decodeSaveCode(raw) {
+    const trimmed = (raw || "").trim();
+    if (!trimmed) return null;
+    try {
+      if (trimmed.startsWith("{")) return JSON.parse(trimmed);
+      return JSON.parse(decodeURIComponent(escape(atob(trimmed))));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveCareer() {
+    if (!state.officer) return;
+    try {
+      localStorage.setItem(SAVE_KEY, encodeSaveCode());
+    } catch (e) {}
+  }
+
+  function applyCareerData(data) {
+    if (!data || !data.officer) return false;
+    state.officer = String(data.officer).toUpperCase();
+    state.salutation = data.salutation || "";
+    state.scale = Math.min(CADRES.length - 1, Math.max(0, Number(data.scale) || 0));
+    state.fy = Math.max(1, Number(data.fy) || 1);
+    state.qtr = Math.min(3, Math.max(0, Number(data.qtr) || 0));
+    state.dpc = Math.min(100, Math.max(30, Number(data.dpc) || 52));
+    state.credits = Number(data.credits) || 0;
+    state.earned = Array.isArray(data.earned) ? data.earned : [];
+    state.gwp = Number(data.gwp) || 14200;
+    state.icr = Number(data.icr) || 114.6;
+    state.expRatio = Number(data.expRatio) || 21.6;
+    state.solv = Number(data.solv) || 1.08;
+    state.totalCleared = Number(data.totalCleared) || 0;
+    state.deptExp = Object.assign({ Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 }, data.deptExp || {});
+    state.fyLog = Array.isArray(data.fyLog) ? data.fyLog : [];
+    state.ombDone = Array.isArray(data.ombDone) ? data.ombDone : [];
+    state.equityAlloc = Number(data.equityAlloc) || 12;
+    state.ibnrBuffer = Number(data.ibnrBuffer) || 100;
+    return true;
+  }
+
+  function checkSavedCareerOnBoot() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const parsed = decodeSaveCode(raw);
+      if (parsed && parsed.officer) {
+        const cad = CADRES[Math.min(CADRES.length - 1, Math.max(0, Number(parsed.scale) || 0))];
+        const fullName = parsed.salutation ? `${parsed.salutation} ${parsed.officer}` : parsed.officer;
+        $("resume-title").textContent = `▶ CONTINUE SAVED CAREER: ${cad.code} (${fullName}) • FY-${parsed.fy || 1} • DPC ${parsed.dpc || 52}`;
+        $("resume-meta").textContent = `${cad.title} • Solvency: ${(Number(parsed.solv) || 1.08).toFixed(2)}x • Dockets Cleared: ${parsed.totalCleared || 0}`;
+        $("btn-resume-career").textContent = `▶ CONTINUE SAVED CAREER: ${cad.code} (${fullName})`;
+        $("resume-card").classList.add("show");
+      }
+    } catch (e) {}
+  }
+
+  function officerDisplay() {
+    const s = (state.salutation || "").trim();
+    const n = (state.officer || "OFFICER ON DUTY").trim();
+    if (!s) return n;
+    const u = n.toUpperCase();
+    if (/^(SHRI|SMT\.?|MS\.?|MR\.?|DR\.?)\s/.test(u)) return n;
+    return `${s} ${n}`;
+  }
+
+  function buildShiftQueue() {
+    const maxTier = state.scale >= 5 ? 3 : (state.scale >= 2 ? 3 : 2);
+    const pool = DOCKETS.filter((d) => d.tier <= maxTier);
+    const prevId = state.cur ? state.cur.id : null;
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    if (shuffled.length > 1 && shuffled[0].id === prevId) {
+      const tmp = shuffled[0];
+      shuffled[0] = shuffled[1];
+      shuffled[1] = tmp;
+    }
+    state.shiftQueue = shuffled.slice(0, 4);
+    state.qtr = 0;
+  }
+
+  function renderVisitorSVG(d) {
+    const hair = d.hair || "#1e293b";
+    const coat = d.coat || "#2563eb";
+    return `<ellipse cx="55" cy="94" rx="36" ry="18" fill="#0f172a"/>
+      <path d="M24 94 C24 68, 86 68, 86 94 Z" fill="${coat}"/>
+      <path d="M47 68 L55 82 L63 68 Z" fill="#f8fafc"/>
+      <rect x="47" y="54" width="16" height="16" rx="6" fill="#eab68c"/>
+      <circle cx="55" cy="40" r="20" fill="#f1c29b"/>
+      <path d="M35 38 C35 18, 75 18, 75 38 C75 26, 35 26, 35 38 Z" fill="${hair}"/>
+      <circle cx="48" cy="39" r="2.2" fill="#0f172a"/><circle cx="62" cy="39" r="2.2" fill="#0f172a"/>
+      <path d="M49 47 Q55 52 61 47" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  }
+
+  function updateHUD() {
+    const cad = CADRES[state.scale];
+    const disp = officerDisplay();
+    $("hud-officer").textContent = disp;
+    $("hud-rank").textContent = `${cad.title} • FY-${state.fy} • Auth: ${cad.auth}`;
+    $("np-name").textContent = disp;
+    $("np-role").textContent = cad.title.toUpperCase();
+
+    $("hud-dpc").textContent = state.dpc;
+    $("hud-dpc-bar").style.width = `${state.dpc}%`;
+    $("hud-gwp").textContent = `₹${state.gwp.toLocaleString("en-IN")} Cr`;
+    $("hud-icr").textContent = `${state.icr.toFixed(1)}%`;
+    $("hud-icr").style.color = state.icr <= 92 ? "#4ade80" : (state.icr <= 104 ? "#fde047" : "#f87171");
+    $("hud-solv").textContent = `${state.solv.toFixed(2)}x`;
+    $("hud-solv").style.color = state.solv >= 1.50 ? "#4ade80" : (state.solv >= 1.28 ? "#fde047" : "#f87171");
+    $("hud-fy").textContent = `FY-${state.fy} • Q${state.qtr + 1}/4`;
+
+    if (state.scale >= 5) {
+      $("cabin-wall").classList.add("hq-mode");
+      $("wall-fascia").textContent = "BIMA CORP. LTD. — CORPORATE HEAD OFFICE EXECUTIVE BOARDROOM";
+      $("door-sign").innerHTML = "BOARD<br/>SUITE";
+    } else {
+      $("cabin-wall").classList.remove("hq-mode");
+      $("wall-fascia").textContent = "BHARATIYA INSURANCE & MUTUAL ASSURANCE CORP. LTD. (BIMA) • MUMBAI REGIONAL OFFICE-I";
+      $("door-sign").innerHTML = "OFFICER<br/>CABIN";
+    }
+  }
+
+  function loadCase(idx) {
+    if (!state.shiftQueue.length) buildShiftQueue();
+    const safeIdx = Math.min(state.shiftQueue.length - 1, Math.max(0, idx));
+    state.qtr = safeIdx;
+    const d = state.shiftQueue[safeIdx];
+    state.cur = d;
+    state.checks = [false, false, false];
+    state.activeTab = 0;
+    state.stamped = false;
+
+    const vw = $("visitor-wrap");
+    vw.style.opacity = "0";
+    vw.style.transform = "translateX(-24px)";
+    setTimeout(() => {
+      $("visitor-tag").textContent = `${d.visitor} • ${d.lob}`;
+      $("visitor-svg").innerHTML = renderVisitorSVG(d);
+      vw.style.opacity = "1";
+      vw.style.transform = "translateX(0)";
+    }, 150);
+
+    $("sb-visitor").textContent = d.visitor.toUpperCase();
+    $("sb-code").textContent = d.id;
+    $("sb-text").textContent = d.open;
+
+    $("doc-code").textContent = d.id;
+    $("doc-sub").textContent = d.sub;
+    $("ink-stamp").classList.remove("show");
+
+    $("btn-ask").style.display = "inline-flex";
+    $("btn-open-pc").style.display = "inline-flex";
+    $("btn-next").style.display = "none";
+    $("sub-banner").innerHTML = `<strong>FY-${state.fy} Q${safeIdx + 1}/4 (${d.lob}):</strong> Inspect the paper dossier or open <strong>BIMA Core v4.2</strong> to verify &amp; stamp.`;
+    updateHUD();
+    SoundFX.paper();
+  }
+
+  function refreshPC() {
+    const d = state.cur;
+    const names = ["1. 64VB / KYC", "2. VAHAN / SURVEY", "3. AUTHORITY / RI"];
+    for (let i = 0; i < 3; i++) {
+      const b = $("tab-" + i);
+      b.textContent = (state.checks[i] ? "✓ " : "") + names[i];
+      b.className = "t-btn" + (state.activeTab === i ? " active" : "") + (state.checks[i] ? " done" : "");
+    }
+    const t = d.tabs[state.activeTab];
+    $("pc-sec-title").innerHTML = linkify(t[0]);
+    $("pc-ref").innerHTML = "Ref: " + linkify(t[1]);
+    $("pc-res").innerHTML = state.checks[state.activeTab] ? linkify(t[2]) : "Tap button below to query live BIMA Core servers.";
+    $("btn-verify").textContent = state.checks[state.activeTab] ? "✓ VERIFIED ON BIMA CORE" : "▶ RUN LIVE PORTAL VERIFICATION";
+
+    if (d.riConfig && state.activeTab === 2) {
+      $("ri-box").style.display = "block";
+      updateRICalc();
+    } else {
+      $("ri-box").style.display = "none";
+    }
+  }
+
+  function updateRICalc() {
+    const cfg = state.cur.riConfig;
+    if (!cfg) return;
+    const bimaShare = (cfg.totalSi * cfg.bimaPct) / 100;
+    const pmlExp = (bimaShare * cfg.pmlPct) / 100;
+    const gicOblig = +(bimaShare * 0.04).toFixed(1);
+    const netRet = Number($("ri-slider").value);
+    state.riNetCap = netRet;
+    $("ri-slider-val").textContent = `₹${netRet} Cr`;
+    const facCede = Math.max(0, +(pmlExp - gicOblig - netRet).toFixed(1));
+    $("ri-summary").textContent = `Total Risk: ₹${cfg.totalSi} Cr | BIMA ${cfg.bimaPct}% Lead Share: ₹${bimaShare} Cr | ${cfg.pmlPct}% PML Exposure: ₹${pmlExp} Cr | 4% GIC Re Obligatory: ₹${gicOblig} Cr`;
+    if (netRet <= cfg.maxSafeNet) {
+      $("ri-calc-out").style.color = "#86efac";
+      $("ri-calc-out").textContent = `✅ SAFE TREATY STRUCTURE: Net Retention ₹${netRet} Cr (≤ ₹${cfg.maxSafeNet} Cr cap) + Facultative RI Cession ₹${facCede} Cr.`;
+    } else {
+      $("ri-calc-out").style.color = "#f87171";
+      $("ri-calc-out").textContent = `⚠️ EXCESS RETENTION ALERT: ₹${netRet} Cr exceeds BIMA's ₹${cfg.maxSafeNet} Cr PML Treaty Cap! Reduce slider to ≤ ₹${cfg.maxSafeNet} Cr.`;
+    }
+  }
+
+  function animateFlyingStamp(actionText, doneCallback) {
+    const trayRect = $("desk-stamp-tray").getBoundingClientRect();
+    const docRect = $("desk-docket").getBoundingClientRect();
+    const flyer = document.createElement("div");
+    flyer.className = "flying-stamp";
+    flyer.textContent = "STAMP: " + actionText;
+    flyer.style.left = `${trayRect.left + trayRect.width / 2 - 42}px`;
+    flyer.style.top = `${trayRect.top + 4}px`;
+    flyer.style.transform = "scale(1) rotate(0deg)";
+    document.body.appendChild(flyer);
+
+    requestAnimationFrame(() => {
+      flyer.style.left = `${docRect.left + docRect.width / 2 - 42}px`;
+      flyer.style.top = `${docRect.top + docRect.height / 2 - 14}px`;
+      flyer.style.transform = "scale(1.08) rotate(-11deg)";
+    });
+
+    setTimeout(() => {
+      flyer.style.opacity = "0";
+      setTimeout(() => {
+        if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
+        if (typeof doneCallback === "function") doneCallback();
+      }, 180);
+    }, 450);
+  }
+
+  function stampDocket(action) {
+    if (state.stamped) return;
+    const verifiedCount = state.checks.filter(Boolean).length;
+    if (verifiedCount < 2) {
+      $("pc-res").innerHTML = `<span style="color:#f87171; font-weight:900;">⚠️ Run at least 2 BIMA Core portal checks before stamping!</span>`;
+      SoundFX.beep();
+      return;
+    }
+    const d = state.cur;
+    if (d.riConfig && action === "APPROVE" && state.riNetCap > d.riConfig.maxSafeNet) {
+      $("pc-res").innerHTML = `<span style="color:#f87171; font-weight:900;">⚠️ Open Tab 3 (Authority / RI) and reduce BIMA Net Retention to ≤ ₹${d.riConfig.maxSafeNet} Cr before approving!</span>`;
+      SoundFX.beep();
+      return;
+    }
+
+    state.stamped = true;
+    const ok = (action === d.expected);
+    if (ok) {
+      state.dpc = Math.min(100, state.dpc + 5);
+      state.gwp += 320;
+      state.icr = Math.max(76.0, +(state.icr - 2.6).toFixed(1));
+      state.solv = Math.min(2.35, +(state.solv + 0.06).toFixed(2));
+      state.totalCleared++;
+      state.deptExp[d.lob] = (state.deptExp[d.lob] || 0) + 1;
+    } else {
+      state.dpc = Math.max(30, state.dpc - 4);
+      state.icr = Math.min(125.0, +(state.icr + 1.8).toFixed(1));
+      state.solv = Math.max(0.95, +(state.solv - 0.04).toFixed(2));
+    }
+
+    state.fyLog.push({ id: d.id, lob: d.lob, action, expected: d.expected, ok });
+
+    const labelMap = { APPROVE: "APPROVED", ADJUST: "ADJUSTED", ESCALATE: "ESCALATED", REJECT: "REJECTED" };
+    const colorMap = { APPROVE: "#16a34a", ADJUST: "#d97706", ESCALATE: "#2563eb", REJECT: "#dc2626" };
+    const stampLabel = labelMap[action];
+
+    $("modal-pc").classList.remove("open");
+    animateFlyingStamp(stampLabel, () => {
+      const st = $("ink-stamp");
+      st.textContent = stampLabel;
+      st.style.color = colorMap[action];
+      st.style.borderColor = colorMap[action];
+      st.classList.add("show");
+      if (ok) SoundFX.stamp();
+      else SoundFX.beep();
+    });
+
+    $("sb-text").textContent = (ok ? d.okLine : d.badLine) + (ok ? `  [✅ CLEARED — Solvency ${state.solv.toFixed(2)}x]` : `  [⚠️ AUDIT PARA: Expected ${d.expected}]`);
+    $("btn-ask").style.display = "none";
+    $("btn-open-pc").style.display = "none";
+    $("btn-next").style.display = "inline-flex";
+    $("btn-next").textContent = state.qtr < 3 ? "Next Quarter Docket ▶" : "Complete FY & Annual Audit ▶";
+    updateHUD();
+    saveCareer();
+  }
+
+  /* 10. ANNUAL STATUTORY AUDIT & POST-SHIFT BII EXAM */
+  function openAnnualAudit() {
+    const cleanCount = state.fyLog.filter((x) => x.ok).length;
+    const allClean = cleanCount === state.fyLog.length;
+    if (allClean) {
+      state.dpc = Math.min(100, state.dpc + 5);
+      state.solv = Math.min(2.35, +(state.solv + 0.04).toFixed(2));
+      SoundFX.chime();
+    }
+    $("audit-head").textContent = `🔍 FY-${state.fy} ANNUAL STATUTORY, CAG & VIGILANCE AUDIT`;
+    const rows = state.fyLog.map((f) => `<tr><td><strong>${f.id}</strong></td><td>${f.lob}</td><td>${f.action}</td><td>${f.ok ? '<span style="color:#4ade80;font-weight:900;">✅ CLEAN</span>' : `<span style="color:#f87171;font-weight:900;">⚠️ PARA (Exp: ${f.expected})</span>`}</td></tr>`).join("");
+    $("audit-body").innerHTML = `
+      <div style="background:${allClean ? "rgba(22, 163, 74, 0.18)" : "rgba(217, 119, 6, 0.18)"}; border:1px solid ${allClean ? "#4ade80" : "#fbbf24"}; border-radius:8px; padding:9px;">
+        <strong>${allClean ? "🏆 UNQUALIFIED CLEAN AUDIT CERTIFICATE (+5 DPC, +0.04x Solvency)" : `📋 STATUTORY AUDIT OBSERVATION: ${cleanCount}/4 Dockets Clean`}</strong>
+      </div>
+      <table class="cmp-tbl"><thead><tr><th>Docket</th><th>LOB</th><th>Your Stamp</th><th>Audit Finding</th></tr></thead><tbody>${rows}</tbody></table>
+      <button class="btn-primary" id="btn-post-audit-exam" type="button">Proceed to BII / Promotion Portal ▶</button>
+    `;
+    $("modal-audit").classList.add("open");
+    $("btn-post-audit-exam").onclick = () => {
+      $("modal-audit").classList.remove("open");
+      state.fy++;
+      state.fyLog = [];
+      buildShiftQueue();
+      loadCase(0);
+      saveCareer();
+      openBIIModal();
+    };
+  }
+
+  /* 11. BII EXAMS (LBII -> ABII -> FBII), ANSWER KEY, PROMOTION & 4-PANELIST INTERVIEW */
+  function nextBiiTier() {
+    if (!state.earned.includes("LBII")) return "LBII";
+    if (!state.earned.includes("ABII")) return "ABII";
+    if (!state.earned.includes("FBII")) return "FBII";
+    return null;
+  }
+
+  function openBIIModal() {
+    const nextBii = nextBiiTier();
+    const nextCad = CADRES[state.scale + 1];
+    const expHtml = Object.keys(state.deptExp).map((k) => `<span class="exp-pill">${k}: <strong>${state.deptExp[k]}</strong></span>`).join("");
+
+    let promoBlock = "";
+    if (!nextCad) {
+      promoBlock = `<div style="background:rgba(22, 163, 74, 0.2); border:1px solid #4ade80; border-radius:8px; padding:10px; font-weight:900; color:#86efac;">👑 SUPREME RANK ACHIEVED: Chairman-cum-Managing Director (CMD) of BIMA Corp. Ltd.!</div>`;
+    } else {
+      const biiOk = !nextCad.reqBii || state.earned.includes(nextCad.reqBii);
+      const filesOk = state.totalCleared >= nextCad.reqFiles;
+      const dpcOk = state.dpc >= nextCad.minDpc;
+      let deptOk = true;
+      const deptReqs = [];
+      Object.keys(nextCad.reqDept).forEach((k) => {
+        const have = state.deptExp[k] || 0;
+        const need = nextCad.reqDept[k];
+        if (have < need) deptOk = false;
+        deptReqs.push(`${k}: ${have}/${need}`);
+      });
+      const eligible = biiOk && filesOk && dpcOk && deptOk;
+      promoBlock = `
+        <div style="background:#081222; border:1px solid #334155; border-radius:9px; padding:10px;">
+          <div style="font-weight:900; color:var(--gold-lt); margin-bottom:4px;">NEXT PROMOTION TARGET: ${nextCad.title} (Auth: ${nextCad.auth})</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-bottom:6px;">
+            • BII Credential: <strong>${nextCad.reqBii || "None"}</strong> (${biiOk ? "✅ Met" : "⏳ Pending"})<br/>
+            • Total Dockets Cleared: <strong>${state.totalCleared}/${nextCad.reqFiles}</strong> (${filesOk ? "✅ Met" : "⏳ Pending"})<br/>
+            • Departmental LOB Experience: <strong>${deptReqs.join(", ") || "All LOBs"}</strong> (${deptOk ? "✅ Met" : "⏳ Pending"})<br/>
+            • DPC Appraisal Score: <strong>${state.dpc}/${nextCad.minDpc}</strong> (${dpcOk ? "✅ Met" : "⏳ Pending"})
+          </div>
+          <button class="btn-primary" id="btn-start-promo" type="button" ${eligible ? "" : "disabled style='opacity:0.5;cursor:not-allowed;'"}>
+            ${eligible ? `Sit for ${nextCad.code} Promotional Exam & 4-Panelist Interview ▶` : "Complete Eligibility Milestones to Unlock Promotion"}
+          </button>
+        </div>`;
+    }
+
+    $("bii-head").textContent = "🎓 BII CERTIFICATIONS & PSU PROMOTION BOARD";
+    $("bii-body").innerHTML = `
+      <div style="font-size:11px; color:#93c5fd;"><strong>Earned BII Credentials:</strong> ${state.earned.length ? state.earned.join(" → ") : "None yet (Start with LBII)"} • <strong>Credits:</strong> ${state.credits}</div>
+      <div class="exp-pills">${expHtml}</div>
+      ${nextBii ? `<button class="btn-act bg-blue" id="btn-take-bii" type="button" style="padding:9px;">📝 Attempt 5-Question ${nextBii} Certification Exam</button>` : `<div style="color:#4ade80; font-weight:800;">✅ All BII Tiers (LBII, ABII, FBII) Completed!</div>`}
+      ${promoBlock}
+    `;
+    $("modal-bii").classList.add("open");
+    if ($("btn-take-bii")) $("btn-take-bii").onclick = () => runQuiz(nextBii, false);
+    if ($("btn-start-promo") && !$("btn-start-promo").disabled) $("btn-start-promo").onclick = () => runQuiz("PROMO", true);
+  }
+
+  function runQuiz(bankKey, isPromo) {
+    const qs = EXAMS[bankKey];
+    let qIdx = 0;
+    const answers = [];
+
+    function renderQ() {
+      const item = qs[qIdx];
+      $("bii-head").textContent = `📝 ${bankKey} EXAM — QUESTION ${qIdx + 1} OF ${qs.length} ${isPromo ? "(+1 / -0.33 Negative Marking)" : ""}`;
+      $("bii-body").innerHTML = `
+        <div style="font-weight:900; font-size:12.5px; color:#fff; margin-bottom:6px;">Q${qIdx + 1}. ${item.q}</div>
+        ${item.opts.map((o, i) => `<button class="opt-btn" data-oi="${i}" type="button">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+      `;
+      $("bii-body").querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.onclick = () => {
+          answers.push(Number(btn.dataset.oi));
+          SoundFX.beep();
+          qIdx++;
+          if (qIdx < qs.length) renderQ();
+          else finishQuiz();
+        };
+      });
+    }
+
+    function finishQuiz() {
+      let score = 0;
+      let keyHtml = "";
+      qs.forEach((item, idx) => {
+        const chosen = answers[idx];
+        const right = chosen === item.ans;
+        if (right) score += 1;
+        else if (isPromo) score -= 0.33;
+        keyHtml += `<div class="codex-card" style="border-left-color:${right ? "#22c55e" : "#ef4444"};">
+          <div style="font-weight:900; color:${right ? "#86efac" : "#fca5a5"};">Q${idx + 1}: ${right ? "✅ Correct (+1.00)" : `❌ Wrong (${isPromo ? "-0.33" : "0.00"})`}</div>
+          <div style="font-size:11px; color:#e2e8f0;">Your Answer: <strong>${item.opts[chosen]}</strong> | Correct: <strong style="color:#fde047;">${item.opts[item.ans]}</strong></div>
+          <div style="font-size:10.5px; color:#93c5fd; margin-top:2px;">📘 Rationale: ${item.exp}</div>
+        </div>`;
+      });
+      const finalScore = Math.max(0, +score.toFixed(2));
+      const passed = finalScore >= 3.0;
+
+      if (passed && !isPromo) {
+        if (!state.earned.includes(bankKey)) state.earned.push(bankKey);
+        state.credits += bankKey === "LBII" ? 60 : (bankKey === "ABII" ? 190 : 240);
+        state.dpc = Math.min(100, state.dpc + 5);
+        updateHUD();
+        saveCareer();
+        SoundFX.chime();
+      }
+
+      $("bii-head").textContent = `📋 ${bankKey} ANSWER KEY & REGULATORY RATIONALE — SCORE: ${finalScore}/5.00`;
+      $("bii-body").innerHTML = `
+        <div style="background:${passed ? "rgba(22, 163, 74, 0.2)" : "rgba(220, 38, 38, 0.2)"}; border:1px solid ${passed ? "#4ade80" : "#f87171"}; border-radius:8px; padding:8px; font-weight:900;">
+          ${passed ? `🎉 QUALIFIED (${finalScore}/5.00)!` : `⚠️ NOT QUALIFIED (${finalScore}/5.00 — Need 3.00/5.00). Review the Answer Key below:`}
+        </div>
+        ${keyHtml}
+        <button class="btn-primary" id="btn-after-key" type="button">${passed && isPromo ? "Enter 4-Panelist Executive Interview Board ▶" : "Return to Promotion Board"}</button>
+      `;
+      $("btn-after-key").onclick = () => {
+        if (passed && isPromo) startInterview();
+        else openBIIModal();
+      };
+    }
+
+    renderQ();
+  }
+
+  function startInterview() {
+    let iIdx = 0;
+    let panelMarks = 0;
+    const nextCad = CADRES[state.scale + 1];
+
+    function renderPanelQ() {
+      const iq = INTERVIEW_QS[iIdx];
+      $("bii-head").textContent = `🎙️ 4-PANELIST EXECUTIVE INTERVIEW BOARD — FOR ${nextCad.code}`;
+      $("bii-body").innerHTML = `
+        <div class="panel-grid">
+          <div class="panelist"><strong>1. Chairman &amp; MD</strong><br/><span style="color:#93c5fd;">Corporate Strategy &amp; Solvency</span></div>
+          <div class="panelist"><strong>2. GM Technical &amp; RI</strong><br/><span style="color:#93c5fd;">Underwriting &amp; Treaty Retention</span></div>
+          <div class="panelist"><strong>3. Chief Vigilance Officer</strong><br/><span style="color:#93c5fd;">Sec. 64VB &amp; Audit Integrity</span></div>
+          <div class="panelist"><strong>4. IRDAI / Actuarial Nominee</strong><br/><span style="color:#93c5fd;">IBNR Reserves &amp; Governance</span></div>
+        </div>
+        <div style="font-weight:900; color:var(--gold-lt); margin-bottom:6px;">Round ${iIdx + 1}/2 — ${iq.q}</div>
+        ${iq.opts.map((o) => `<button class="opt-btn" data-s="${o.score}" type="button">${o.txt}</button>`).join("")}
+      `;
+      $("bii-body").querySelectorAll(".opt-btn").forEach((b) => {
+        b.onclick = () => {
+          panelMarks += Number(b.dataset.s);
+          SoundFX.beep();
+          iIdx++;
+          if (iIdx < INTERVIEW_QS.length) renderPanelQ();
+          else finishInterview();
+        };
+      });
+    }
+
+    function finishInterview() {
+      const avgOutOf20 = Math.round(panelMarks / 2);
+      const promoted = avgOutOf20 >= 12;
+      if (promoted) {
+        state.scale++;
+        state.dpc = Math.min(100, state.dpc + 4);
+        state.solv = Math.min(2.35, +(state.solv + 0.05).toFixed(2));
+        updateHUD();
+        buildShiftQueue();
+        loadCase(0);
+        saveCareer();
+        SoundFX.chime();
+      }
+      $("bii-head").textContent = `🏅 PROMOTION BOARD RESULT — INTERVIEW SCORE: ${avgOutOf20}/20`;
+      $("bii-body").innerHTML = `
+        <div style="background:${promoted ? "rgba(22, 163, 74, 0.22)" : "rgba(220, 38, 38, 0.22)"}; border:1px solid ${promoted ? "#4ade80" : "#f87171"}; border-radius:9px; padding:12px;">
+          <div style="font-size:13px; font-weight:900; color:${promoted ? "#86efac" : "#fca5a5"};">
+            ${promoted ? `🎊 CONGRATULATIONS! PROMOTED TO ${CADRES[state.scale].title.toUpperCase()}!` : `⚠️ Interview Score ${avgOutOf20}/20 (Minimum 12/20 required).`}
+          </div>
+          <div style="font-size:11.5px; color:#e2e8f0; margin-top:5px;">
+            ${promoted ? `Your desk nameplate and signing authority (${CADRES[state.scale].auth}) have been upgraded.` : "Review corporate underwriting & vigilance governance and re-apply."}
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-done-promo" type="button">Return to Desk ▶</button>
+      `;
+      $("btn-done-promo").onclick = () => $("modal-bii").classList.remove("open");
+    }
+
+    renderPanelQ();
+  }
+
+  /* 12. COMPANY VS INDUSTRY BENCHMARK MODAL */
+  function openPositionModal() {
+    const comb = +(state.icr + state.expRatio).toFixed(1);
+    const rating = state.solv >= 1.75 && comb <= 102 ? "AAA - Leader" : (state.solv >= 1.50 ? "A - Compliant" : "C - Watchlist");
+    $("pos-gwp").textContent = `₹${state.gwp.toLocaleString("en-IN")} Cr`;
+    $("pos-icr").textContent = `${state.icr.toFixed(1)}%`;
+    $("pos-icr").style.color = state.icr <= 92 ? "#4ade80" : (state.icr <= 104 ? "#fde047" : "#f87171");
+    $("pos-comb").textContent = `${comb}%`;
+    $("pos-comb").style.color = comb <= 104 ? "#4ade80" : (comb <= 116 ? "#fde047" : "#f87171");
+    $("pos-solv").textContent = `${state.solv.toFixed(2)}x`;
+    $("pos-solv").style.color = state.solv >= 1.50 ? "#4ade80" : "#f87171";
+    $("pos-rating").textContent = rating;
+    $("pos-rating").style.color = state.solv >= 1.50 ? "#4ade80" : "#fca5a5";
+
+    const rows = [
+      ["Incurred Claim Ratio (ICR)", `${state.icr.toFixed(1)}%`, "91.8%", "77.4%", "83.6%"],
+      ["Combined Ratio", `${comb}%`, "113.4%", "103.8%", "108.1%"],
+      ["IRDAI Solvency Margin", `${state.solv.toFixed(2)}x`, "1.78x", "2.18x", "1.98x"],
+      ["Motor (OD + TP) ICR", `${(state.icr - 3.2).toFixed(1)}%`, "94.0%", "81.5%", "87.2%"],
+      ["Health (GMC + Retail) ICR", `${(state.icr + 2.1).toFixed(1)}%`, "98.5%", "84.0%", "90.4%"],
+      ["Fire, Marine & Engg ICR", `${(state.icr - 18.5).toFixed(1)}%`, "74.2%", "64.8%", "69.1%"],
+      ["Liability & Specialty ICR", `${(state.icr - 24.0).toFixed(1)}%`, "62.0%", "55.4%", "58.2%"]
+    ];
+    $("pos-tbody").innerHTML = rows.map((r) => `<tr><td><strong>${r[0]}</strong></td><td style="color:#fde047;font-weight:800;">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+    $("modal-pos").classList.add("open");
+  }
+
+  /* 13. OMBUDSMAN, RESERVES & CODEX MODALS */
+  function openOmbudsmanModal() {
+    $("omb-body").innerHTML = OMB_CASES.map((c, idx) => {
+      const done = state.ombDone.includes(c.id);
+      return `<div class="codex-card">
+        <div style="font-weight:900; color:var(--gold-lt);">${c.id} — ${c.title} ${done ? "✅ RESOLVED" : ""}</div>
+        <div style="font-size:11px; color:#e2e8f0; margin:4px 0 6px;">${c.desc}</div>
+        ${done ? "" : c.opts.map((o, oi) => `<button class="opt-btn" data-ci="${idx}" data-oi="${oi}" type="button">${o.label}</button>`).join("")}
+        <div id="omb-res-${idx}" style="font-size:11px; font-weight:800;"></div>
+      </div>`;
+    }).join("");
+    $("modal-omb").classList.add("open");
+    $("omb-body").querySelectorAll(".opt-btn").forEach((b) => {
+      b.onclick = () => {
+        const ci = Number(b.dataset.ci);
+        const oi = Number(b.dataset.oi);
+        const c = OMB_CASES[ci];
+        const o = c.opts[oi];
+        if (!state.ombDone.includes(c.id)) state.ombDone.push(c.id);
+        if (o.ok) {
+          state.dpc = Math.min(100, state.dpc + 3);
+          state.solv = Math.min(2.35, +(state.solv + 0.03).toFixed(2));
+          SoundFX.chime();
+        } else {
+          state.dpc = Math.max(30, state.dpc - 3);
+          SoundFX.beep();
+        }
+        updateHUD();
+        saveCareer();
+        const rem = Math.max(0, 3 - state.ombDone.length);
+        $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
+        $(`omb-res-${ci}`).style.color = o.ok ? "#4ade80" : "#f87171";
+        $(`omb-res-${ci}`).textContent = o.msg;
+      };
+    });
+  }
+
+  function openReservesModal() {
+    function renderRes() {
+      const urr = Math.round(state.gwp * 0.50);
+      const ibnr = Math.round(state.gwp * 0.68 * (state.ibnrBuffer / 100));
+      const floatPool = urr + ibnr;
+      const gsecPct = 100 - state.equityAlloc;
+      const yieldPct = +(7.2 + (state.equityAlloc * 0.14)).toFixed(2);
+      const floatIncome = Math.round((floatPool * yieldPct) / 100);
+      const uwResult = Math.round(state.gwp * ((100 - (state.icr + state.expRatio)) / 100));
+      const netProfit = uwResult + floatIncome;
+
+      $("res-body").innerHTML = `
+        <div style="font-size:11px; color:#cbd5e1;">In general insurance, policyholder reserves (<strong>URR + O/S + IBNR</strong>) create an <strong>Investment Float</strong>. Treasury yield on this float often turns a slight underwriting deficit into a net corporate profit!</div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><small>URR (50% Rule)</small><strong>₹${urr.toLocaleString("en-IN")} Cr</strong></div>
+          <div class="kpi-card"><small>O/S + IBNR RESERVES</small><strong>₹${ibnr.toLocaleString("en-IN")} Cr</strong></div>
+          <div class="kpi-card"><small>INVESTMENT FLOAT INCOME</small><strong style="color:#4ade80;">+₹${floatIncome.toLocaleString("en-IN")} Cr (${yieldPct}%)</strong></div>
+          <div class="kpi-card"><small>UNDERWRITING RESULT</small><strong style="color:${uwResult >= 0 ? "#4ade80" : "#f87171"};">₹${uwResult.toLocaleString("en-IN")} Cr</strong></div>
+          <div class="kpi-card"><small>NET PRE-TAX PROFIT</small><strong style="color:${netProfit >= 0 ? "#4ade80" : "#f87171"};">₹${netProfit.toLocaleString("en-IN")} Cr</strong></div>
+        </div>
+        <div class="term-panel">
+          <div style="font-weight:800; color:var(--gold-lt);">IRDAI Equity Allocation (Max 15% Cap): <strong>${state.equityAlloc}% Equities / ${gsecPct}% G-Secs &amp; AAA Bonds</strong></div>
+          <input type="range" id="eq-slider" min="5" max="15" value="${state.equityAlloc}" style="width:100%; margin:6px 0;" />
+          <div style="font-weight:800; color:#7dd3fc;">Actuarial IBNR Adequacy Buffer: <strong>${state.ibnrBuffer}%</strong></div>
+          <input type="range" id="ibnr-slider" min="85" max="115" value="${state.ibnrBuffer}" style="width:100%; margin:6px 0;" />
+        </div>
+      `;
+      $("eq-slider").oninput = (e) => {
+        state.equityAlloc = Number(e.target.value);
+        saveCareer();
+        renderRes();
+      };
+      $("ibnr-slider").oninput = (e) => {
+        state.ibnrBuffer = Number(e.target.value);
+        saveCareer();
+        renderRes();
+      };
+    }
+    renderRes();
+    $("modal-res").classList.add("open");
+  }
+
+  function openCodexModal(focusKey) {
+    $("codex-body").innerHTML = Object.keys(CODEX).map((k) => `
+      <div class="codex-card" style="${focusKey === k ? "border:1.5px solid #38bdf8;background:#0c2444;" : ""}">
+        <div style="font-weight:900; color:var(--gold-lt);">${CODEX[k].title}</div>
+        <div style="font-size:11.5px; color:#e2e8f0; margin-top:3px;">${CODEX[k].body}</div>
+      </div>
+    `).join("");
+    $("modal-codex").classList.add("open");
+  }
+
+  /* 14. CLEAN STARTUP & EVENT WIRING */
+  checkSavedCareerOnBoot();
+
+  function startNewCareer() {
+    const inp = $("officer-input");
+    const v = inp ? inp.value.trim() : "";
+    if (!v) {
+      if (inp) {
+        inp.placeholder = "Please type your Player / Officer Name!";
+        inp.style.borderColor = "#ef4444";
+        inp.focus();
+      }
+      return;
+    }
+    inp.style.borderColor = "#334155";
+    state.salutation = $("salutation-select") ? $("salutation-select").value : "";
+    state.officer = v.toUpperCase();
+    state.scale = 0;
+    state.fy = 1;
+    state.qtr = 0;
+    state.dpc = 52;
+    state.credits = 0;
+    state.earned = [];
+    state.gwp = 14200;
+    state.icr = 114.6;
+    state.expRatio = 21.6;
+    state.solv = 1.08;
+    state.totalCleared = 0;
+    state.deptExp = { Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 };
+    state.fyLog = [];
+    state.ombDone = [];
+    SoundFX.init();
+    SoundFX.chime();
+    $("modal-intro").classList.remove("open");
+    buildShiftQueue();
+    loadCase(0);
+    saveCareer();
+  }
+
+  $("btn-start").addEventListener("click", startNewCareer);
+  $("officer-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      startNewCareer();
+    }
+  });
+
+  $("btn-resume-career").addEventListener("click", () => {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const parsed = decodeSaveCode(raw);
+      if (applyCareerData(parsed)) {
+        SoundFX.init();
+        SoundFX.chime();
+        $("modal-intro").classList.remove("open");
+        const rem = Math.max(0, 3 - state.ombDone.length);
+        $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
+        buildShiftQueue();
+        loadCase(state.qtr);
+      }
+    } catch (e) {}
+  });
+
+  $("btn-import-code").addEventListener("click", () => {
+    const box = $("import-box");
+    box.style.display = box.style.display === "none" ? "flex" : "none";
+  });
+
+  $("btn-apply-import").addEventListener("click", () => {
+    const parsed = decodeSaveCode($("import-text").value);
+    if (applyCareerData(parsed)) {
+      saveCareer();
+      SoundFX.init();
+      SoundFX.chime();
+      $("modal-intro").classList.remove("open");
+      const rem = Math.max(0, 3 - state.ombDone.length);
+      $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
+      buildShiftQueue();
+      loadCase(state.qtr);
+    } else {
+      $("import-text").value = "";
+      $("import-text").placeholder = "Invalid Save Code — please paste the exact exported Save Code.";
+    }
+  });
+
+  $("btn-save-mgr").addEventListener("click", () => {
+    saveCareer();
+    $("export-code-box").value = encodeSaveCode();
+    $("save-status-msg").textContent = "";
+    $("modal-save").classList.add("open");
+  });
+  $("btn-cls-save").addEventListener("click", () => $("modal-save").classList.remove("open"));
+  $("btn-copy-code").addEventListener("click", () => {
+    const box = $("export-code-box");
+    box.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    $("save-status-msg").textContent = "✅ Career Save Code copied to clipboard!";
+    SoundFX.beep();
+  });
+  $("btn-reset-career").addEventListener("click", () => {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    $("modal-save").classList.remove("open");
+    $("resume-card").classList.remove("show");
+    $("officer-input").value = "";
+    $("modal-intro").classList.add("open");
+  });
+
+  $("btn-sound").addEventListener("click", () => {
+    SoundFX.muted = !SoundFX.muted;
+    $("btn-sound").textContent = SoundFX.muted ? "🔇 Muted" : "🔊 Sound ON";
+  });
+
+  $("btn-ask").addEventListener("click", () => {
+    if (!state.cur) return;
+    $("sb-text").textContent = state.cur.ask;
+    SoundFX.paper();
+  });
+
+  function openPaper() {
+    if (!state.cur) return;
+    $("paper-title").textContent = `📂 ${state.cur.id} — PHYSICAL DOCKET FILE`;
+    $("paper-body").innerHTML = `<div style="white-space:pre-line; background:#fefce8; color:#1e293b; border:1.5px solid #ca8a04; border-radius:8px; padding:10px; font-weight:700;">${linkify(state.cur.paper)}</div>`;
+    $("modal-paper").classList.add("open");
+    SoundFX.paper();
+  }
+  $("btn-paper").addEventListener("click", openPaper);
+  $("desk-docket").addEventListener("click", openPaper);
+  $("btn-cls-paper").addEventListener("click", () => $("modal-paper").classList.remove("open"));
+
+  function openPC() {
+    if (!state.cur) return;
+    $("pc-title").textContent = `🖥️ BIMA CORE v4.2 — ${state.cur.id} (${state.cur.lob})`;
+    refreshPC();
+    $("modal-pc").classList.add("open");
+    SoundFX.beep();
+  }
+  $("btn-open-pc").addEventListener("click", openPC);
+  $("desk-monitor").addEventListener("click", openPC);
+  $("desk-stamp-tray").addEventListener("click", openPC);
+  $("btn-cls-pc").addEventListener("click", () => $("modal-pc").classList.remove("open"));
+
+  for (let i = 0; i < 3; i++) {
+    $("tab-" + i).addEventListener("click", () => {
+      state.activeTab = i;
+      refreshPC();
+      SoundFX.beep();
+    });
+  }
+  $("btn-verify").addEventListener("click", () => {
+    state.checks[state.activeTab] = true;
+    refreshPC();
+    SoundFX.beep();
+  });
+  $("ri-slider").addEventListener("input", updateRICalc);
+
+  document.querySelectorAll(".st-btn").forEach((b) => {
+    b.addEventListener("click", () => stampDocket(b.dataset.act));
+  });
+
+  $("btn-next").addEventListener("click", () => {
+    if (state.qtr < 3) loadCase(state.qtr + 1);
+    else openAnnualAudit();
+  });
+
+  $("btn-pos").addEventListener("click", openPositionModal);
+  $("btn-cls-pos").addEventListener("click", () => $("modal-pos").classList.remove("open"));
+
+  $("btn-bii").addEventListener("click", openBIIModal);
+  $("btn-cls-bii").addEventListener("click", () => $("modal-bii").classList.remove("open"));
+  $("btn-cls-audit").addEventListener("click", () => $("modal-audit").classList.remove("open"));
+
+  $("btn-omb").addEventListener("click", openOmbudsmanModal);
+  $("btn-cls-omb").addEventListener("click", () => $("modal-omb").classList.remove("open"));
+
+  $("btn-res").addEventListener("click", openReservesModal);
+  $("btn-cls-res").addEventListener("click", () => $("modal-res").classList.remove("open"));
+
+  $("btn-codex").addEventListener("click", () => openCodexModal(null));
+  $("btn-cls-codex").addEventListener("click", () => $("modal-codex").classList.remove("open"));
+
+  document.body.addEventListener("click", (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.codex) {
+      openCodexModal(e.target.dataset.codex);
+    }
+  });
+})();
+</script>
+</body>
+</html>
