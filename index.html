@@ -1586,6 +1586,17 @@
   </div>
 </div>
 
+<!-- 11. ACHIEVEMENT, PROMOTION & TURNAROUND CELEBRATION MODAL -->
+<div class="modal" id="modal-milestone">
+  <div class="card-box">
+    <div class="win-head" style="background:linear-gradient(90deg,#1a1203,#451a03,#1a1203);">
+      <h2 id="ms-head">🏆 EXECUTIVE MILESTONE UNLOCKED</h2>
+      <button class="btn-mini" id="btn-cls-ms" type="button">✕ Continue</button>
+    </div>
+    <div class="win-body" id="ms-body"></div>
+  </div>
+</div>
+
 <script>
 (function() {
   const $ = (id) => document.getElementById(id);
@@ -1690,21 +1701,22 @@
     return out;
   }
 
-  /* 4. 9-TIER PSU CADRE LADDER (AO -> CMD) */
+  /* 4. 9-TIER PSU CADRE LADDER (AO -> CMD) WITH PROPER FINANCIAL AUTHORITY LIMITS */
   const CADRES = [
-    { code: "AO", title: "Administrative Officer (AO)", auth: "₹25 Lakh", minDpc: 52, reqBii: null, reqFiles: 0, reqDept: {} },
-    { code: "AM", title: "Assistant Manager (AM)", auth: "₹60 Lakh", minDpc: 58, reqBii: "LBII", reqFiles: 3, reqDept: { Motor: 1, Health: 1 } },
-    { code: "DM", title: "Deputy Manager (DM)", auth: "₹1.50 Crore", minDpc: 64, reqBii: "LBII", reqFiles: 6, reqDept: { Motor: 2, Fire: 1 } },
-    { code: "MGR", title: "Manager (MGR)", auth: "₹4.00 Crore", minDpc: 70, reqBii: "ABII", reqFiles: 9, reqDept: { Fire: 2, Marine: 1 } },
-    { code: "CM", title: "Chief Manager (CM)", auth: "₹12.00 Crore", minDpc: 76, reqBii: "ABII", reqFiles: 12, reqDept: { Engineering: 1, Liability: 1 } },
-    { code: "DGM", title: "Deputy General Manager (DGM — Head Office)", auth: "₹40.00 Crore", minDpc: 82, reqBii: "FBII", reqFiles: 15, reqDept: { Engineering: 2, Marine: 2 } },
-    { code: "GM", title: "General Manager (GM — Corporate Board)", auth: "₹120.00 Crore", minDpc: 87, reqBii: "FBII", reqFiles: 18, reqDept: { Liability: 2, Fire: 3 } },
-    { code: "ED", title: "Executive Director (ED — Whole-Time Board)", auth: "₹350.00 Crore", minDpc: 92, reqBii: "FBII", reqFiles: 21, reqDept: { Motor: 3, Health: 3 } },
-    { code: "CMD", title: "Chairman-cum-Managing Director (CMD)", auth: "Unlimited Board Power", minDpc: 96, reqBii: "FBII", reqFiles: 24, reqDept: {} }
+    { code: "AO",  title: "Administrative Officer (AO)",              auth: "₹25 Lakh",             authNum: 25,    minDpc: 52, reqBii: null,   reqFiles: 0,  reqDept: {} },
+    { code: "AM",  title: "Assistant Manager (AM)",                   auth: "₹60 Lakh",             authNum: 60,    minDpc: 58, reqBii: "LBII", reqFiles: 3,  reqDept: { Motor: 1, Health: 1 } },
+    { code: "DM",  title: "Deputy Manager (DM)",                      auth: "₹1.50 Crore",          authNum: 150,   minDpc: 64, reqBii: "LBII", reqFiles: 6,  reqDept: { Motor: 2, Fire: 1 } },
+    { code: "MGR", title: "Manager (MGR)",                            auth: "₹4.00 Crore",          authNum: 400,   minDpc: 70, reqBii: "ABII", reqFiles: 9,  reqDept: { Fire: 2, Marine: 1 } },
+    { code: "CM",  title: "Chief Manager (CM)",                       auth: "₹12.00 Crore",         authNum: 1200,  minDpc: 76, reqBii: "ABII", reqFiles: 12, reqDept: { Engineering: 1, Liability: 1 } },
+    { code: "DGM", title: "Deputy General Manager (DGM — Head Office)", auth: "₹40.00 Crore",       authNum: 4000,  minDpc: 82, reqBii: "FBII", reqFiles: 15, reqDept: { Engineering: 2, Marine: 2 } },
+    { code: "GM",  title: "General Manager (GM — Corporate Board)",   auth: "₹120.00 Crore",        authNum: 12000, minDpc: 87, reqBii: "FBII", reqFiles: 18, reqDept: { Liability: 2, Fire: 3 } },
+    { code: "ED",  title: "Executive Director (ED — Whole-Time Board)", auth: "₹350.00 Crore",      authNum: 35000, minDpc: 92, reqBii: "FBII", reqFiles: 21, reqDept: { Motor: 3, Health: 3 } },
+    { code: "CMD", title: "Chairman-cum-Managing Director (CMD)",     auth: "Unlimited Board Power",authNum: 999999,minDpc: 96, reqBii: "FBII", reqFiles: 24, reqDept: {} }
   ];
 
-  /* 5. 12 AUTHENTIC GENERAL INSURANCE DOCKETS ACROSS ALL 6 LOBS & BOARDROOM */
+  /* 5. EXPANDED NON-REPEATING DOCKET ENGINE (24 CURATED ARCHETYPES + PROCEDURAL VARIATION) */
   const DOCKETS = [
+    /* --- TIER 1: BRANCH OPERATIONS (AO / AM — Auth ₹25L to ₹60L) --- */
     {
       id: "BIMA/AO/UW/101", tier: 1, lob: "Motor", visitor: "Smt. Meera Devi", coat: "#2563eb", hair: "#1e293b",
       sub: "Private Car Renewal • 35% NCB",
@@ -1713,10 +1725,88 @@
       tabs: [
         ["SECTION 64VB — BANK REALIZATION", "UPI-994012 • ₹14,800 Credited", "VERIFIED: Full ₹14,800 credited prior to risk inception under Sec. 64VB."],
         ["IIB NCB & VAHAN REGISTRY", "MH-01-DK-4510 | Prior Claims: 0", "VERIFIED: 3 claim-free years confirmed on IIB. Eligible for 35% GR-27 NCB."],
-        ["BRANCH UNDERWRITING AUTHORITY", "IDV: ₹6.20L | Branch Limit: ₹25L", "WITHIN AO AUTHORITY: Clean private car renewal."]
+        ["BRANCH UNDERWRITING AUTHORITY", "IDV: ₹6.20L | Branch Limit: ₹25L+", "WITHIN AUTHORITY: Clean private car renewal."]
       ],
       paper: "PROPOSAL & RC DOSSIER:\n• Proposer: Smt. Meera R. Devi (Matches Vahan RC Owner)\n• Payment: UPI Instant Credit ₹14,800 (Sec. 64VB Compliant)\n• Expiring Policy: 35% GR-27 NCB Confirmed • 0 Claims",
       expected: "APPROVE", okLine: "Thank you Officer! Smooth renewal with 35% NCB.", badLine: "I will keep my acknowledgement receipt, Officer."
+    },
+    {
+      id: "BIMA/AO/UW/109", tier: 1, lob: "Motor", visitor: "Smt. Rohini Deshmukh", coat: "#0284c7", hair: "#1e293b",
+      sub: "New EV Car • Battery Protect Add-on",
+      open: "Please insure my brand-new Tata Nexon EV (IDV ₹14.50L) with Return-to-Invoice & Battery Protect—NEFT paid!",
+      ask: "Dealer proforma invoice, Vahan temporary registration, and ₹28,400 NEFT credit are verified.",
+      tabs: [
+        ["SECTION 64VB — NEFT CREDIT", "UTR-6612098 • ₹28,400 Realized", "VERIFIED: Advance premium realized prior to delivery."],
+        ["VAHAN TEMP REG & INVOICE", "Dealer Invoice ₹14.50L | Battery Add-on OK", "VERIFIED: Brand-new EV within 3-year bundled OD + TP rules."],
+        ["BRANCH SIGNING AUTHORITY", "IDV: ₹14.50L (Within ₹25L Branch Limit)", "APPROVED: Clean new electric vehicle package policy."]
+      ],
+      paper: "NEW EV PROPOSAL DOSSIER:\n• Vehicle: Tata Nexon EV (IDV ₹14.50 Lakh) — Brand New\n• Add-ons: Zero-Dep, Return-to-Invoice & EV Battery Protect\n• 64VB Status: NEFT ₹28,400 credited",
+      expected: "APPROVE", okLine: "EV package policy issued! High-retention green motor business booked.", badLine: "Policy schedule handed over."
+    },
+    {
+      id: "BIMA/AM/CLM/110", tier: 1, lob: "Fire", visitor: "Shri Maheshwar Bhat", coat: "#b91c1c", hair: "#334155",
+      sub: "Shop Fire Claim • Uninsured Godown",
+      open: "Fire broke out in my rented annex godown 2 km away from my insured shop! Pay my ₹16.00 Lakh stock loss!",
+      ask: "Only the main retail shop address is mentioned on the Bharat Sookshma Udyam policy schedule—the annex was never endorsed.",
+      tabs: [
+        ["POLICY LOCATION SCHEDULE", "Insured Premises: Shop #14 MG Road ONLY", "LOCATION BREACH: Annex godown 2 km away is NOT listed on policy."],
+        ["SURVEYOR SPOT REPORT", "Fire Occurred at Unendorsed Annex Godown", "UNINSURED LOCATION: Zero fire damage at insured Shop #14."],
+        ["FIRE CLAIMS PROTOCOL", "No Transit / Floater Endorsement Active", "REPUDIATION: Loss occurred outside insured premises."]
+      ],
+      paper: "FIRE CLAIM LOCATION AUDIT:\n• Policy Schedule Location: Shop #14, MG Road (Undamaged)\n• Loss Location: Unendorsed Annex Godown 2 km away\n• Verdict: Repudiate — Risk location not covered under policy",
+      expected: "REJECT", okLine: "Strict location verification prevented an inadmissible ₹16L payout!", badLine: "Surveyor location report filed."
+    },
+    {
+      id: "BIMA/DM/HLT/209", tier: 2, lob: "Health", visitor: "HR Director Shalini Nair", coat: "#9d174d", hair: "#1e293b",
+      sub: "Mid-Size Pharma GMC • ₹1.15 Cr",
+      open: "Renew our 850-employee pharma Group Mediclaim (₹1.15 Cr premium) with 12% actuarial loading & ₹5,000 co-pay!",
+      ask: "Expiring ICR was 86%, RTGS of ₹1.15 Cr cleared today, and underwriting loading ensures a healthy 78% projected ICR.",
+      tabs: [
+        ["SECTION 64VB & CENSUS AUDIT", "RTGS ₹1.15 Cr Realized | 850 Active Staff", "VERIFIED: Clean employee census & advance RTGS realization."],
+        ["ACTUARIAL BURNING COST", "Expiring ICR 86% + 12% Loading + Co-Pay", "PROFITABLE PORTFOLIO: Projected ICR ~78% with positive margin."],
+        ["DIVISIONAL AUTHORITY CHECK", "Premium: ₹1.15 Cr (Within DM+ Limit)", "APPROVED: Disciplined, profitable corporate health renewal."]
+      ],
+      paper: "CORPORATE GMC RENEWAL SLIP:\n• Insured: BioVeda Labs (850 Employees) — Premium: ₹1.15 Crore\n• Terms: 12% Actuarial Loading + ₹5,000 Per-Claim Co-Pay\n• 64VB Status: RTGS ₹1.15 Cr realized",
+      expected: "APPROVE", okLine: "Disciplined GMC renewal bound! Profitable corporate health growth.", badLine: "Group Mediclaim policy issued."
+    },
+    {
+      id: "BIMA/MGR/ENG/210", tier: 2, lob: "Engineering", visitor: "Plant Head Girish Oak", coat: "#047857", hair: "#0f172a",
+      sub: "Turbine Machinery Breakdown • ₹72L",
+      open: "Our CNC turbine rotor failed in our Machinery Breakdown policy! Repair bill is ₹72L; rotor was 8 years old (40% dep)!",
+      ask: "Under MBD tariff rules, replacement of limited-life rotors/winding carries 40% age depreciation minus ₹2L policy excess.",
+      tabs: [
+        ["MBD POLICY & 64VB STATUS", "Machinery Breakdown Policy Active | SI ₹12 Cr", "VERIFIED: Sudden & unforeseen internal mechanical breakdown."],
+        ["ENGINEER SURVEYOR ASSESSMENT", "New Rotor Cost: ₹72.00L | Age: 8 Years (40% Dep)", "DEPRECIATION APPLICABLE: ₹72L × 40% = -₹28.80L betterment deduction."],
+        ["MBD NET CLAIM WORKSHEET", "₹72.00L - ₹28.80L Dep - ₹2.00L Excess = ₹41.20L", "NET PAYABLE: ₹41.20 Lakh after MBD age depreciation & excess."]
+      ],
+      paper: "MACHINERY BREAKDOWN (MBD) SURVEY:\n• Gross Rotor Replacement Bill: ₹72,00,000\n• Less 40% Betterment/Age Depreciation (8-Yr Rotor): -₹28,80,000\n• Less Policy Excess: -₹2,00,000 → Net Payable: ₹41,20,000",
+      expected: "ADJUST", okLine: "Settling ₹41.20L after MBD betterment depreciation & excess is textbook engineering claims work!", badLine: "MBD claim note recorded."
+    },
+    {
+      id: "BIMA/GM/HO/309", tier: 3, lob: "Liability", visitor: "Head of Aviation & Space (HO)", coat: "#1e3a8a", hair: "#334155",
+      sub: "BOARD POLICY: Domestic Airline Hull & Liability",
+      open: "Participate as 15% Co-Insurer on a ₹600 Cr Domestic Airbus Fleet Hull & Passenger Liability slip with 90% Aviation XoL RI?",
+      ask: "BIMA's 15% share is ₹90 Cr, of which 90% is ceded to AA-rated Aviation Reinsurers—leaving just ₹9 Cr net retention!",
+      tabs: [
+        ["CO-INSURANCE & DGCA AUDIT", "Total Fleet Slip: ₹600 Cr | BIMA Share: 15% (₹90 Cr)", "VERIFIED: DGCA safety audit & IOSA certification 100% compliant."],
+        ["AVIATION XOL REINSURANCE", "90% Ceded to AA-Rated Aviation Panel | Net: ₹9 Cr", "TIGHT RETENTION CAP: Net exposure capped at ₹9 Cr per occurrence."],
+        ["BOARD SPECIALTY COMMITTEE", "High-Yield Aviation Premium + Low Net Risk", "RECOMMENDED: Approve 15% co-insurance participation."]
+      ],
+      paper: "HEAD OFFICE BOARD NOTE — AVIATION FLEET:\n• BIMA Co-Insurance Share: 15% (₹90 Cr) • Aviation RI Cession: 90%\n• BIMA Net Retention: ₹9.00 Cr (Well within Board risk appetite)",
+      expected: "APPROVE", okLine: "Aviation fleet participation approved! Diversifies BIMA's specialty book safely.", badLine: "Aviation co-insurance slip signed."
+    },
+    {
+      id: "BIMA/CMD/HO/310", tier: 3, lob: "Fire", visitor: "Chief Investment & Solvency Officer", coat: "#78350f", hair: "#475569",
+      sub: "BOARD POLICY: Bancassurance & Digital SME Tie-Up",
+      open: "Sign a 5-year Pan-India Bancassurance & Digital SME Micro-Insurance alliance with 2,800 PSU Bank branches?",
+      ask: "Brings ₹1,800 Cr low-ICR retail Fire/Health/Motor business at 6% lower acquisition cost, lifting Solvency by +0.11x!",
+      tabs: [
+        ["DISTRIBUTION & COST SYNERGY", "2,800 Bank Branches | Acquisition Cost -6.0%", "PROFITABLE GROWTH: Low-ICR retail & MSME Bharat Udyam volume."],
+        ["IRDAI BANCASSURANCE NORMS", "Max 9 Corporate Tie-Ups Compliant | 64VB API", "REGULATORY CLEAR: Automated real-time 64VB bank debit integration."],
+        ["BOARD TURNAROUND IMPACT", "+₹1,800 Cr Quality GDPI | Solvency +0.11x", "STRATEGIC APPROVAL: Accelerates BIMA's path to No. 1 market leadership."]
+      ],
+      paper: "BOARD STRATEGIC ALLIANCE NOTE:\n• Channel: 2,800 PSU Bank Branches (Automated Sec. 64VB Debit)\n• Impact: +₹1,800 Cr low-ICR MSME & Retail GDPI | Solvency +0.11x",
+      expected: "APPROVE", okLine: "Bancassurance alliance ratified! BIMA's profitable market share surges nationwide.", badLine: "Strategic alliance agreement logged."
     },
     {
       id: "BIMA/AO/CLM/102", tier: 1, lob: "Motor", visitor: "Shri Rajesh Kulkarni", coat: "#0d9488", hair: "#334155",
@@ -1746,26 +1836,80 @@
     },
     {
       id: "BIMA/AO/HLT/104", tier: 1, lob: "Health", visitor: "VP Priya Menon", coat: "#be123c", hair: "#0f172a",
-      sub: "1,200-Staff Corporate GMC • ₹48.50L",
-      open: "We cracked a 1,200-employee IT firm Group Mediclaim! Premium is ₹48.50 Lakh—sign the quote today!",
-      ask: "Their expiring Incurred Claim Ratio is 118%, and ₹48.50L exceeds your ₹25L branch underwriting authority.",
+      sub: "Corporate GMC • Above Branch Limit",
+      open: "We cracked a large IT firm Group Mediclaim! The sum insured & premium exceed branch authority—sign today!",
+      ask: "Their expiring Incurred Claim Ratio is 118%, and the exposure crosses your current scale's signing cap.",
       tabs: [
-        ["64VB & CORPORATE KYC", "TechNova Pvt Ltd | RTGS Ready ₹48.50L", "VERIFIED: Corporate PAN/GST & employee census clean."],
+        ["64VB & CORPORATE KYC", "TechNova Pvt Ltd | RTGS Ready", "VERIFIED: Corporate PAN/GST & employee census clean."],
         ["ACTUARIAL LOSS RATIO", "Expiring 3-Yr Incurred Claim Ratio: 118%", "HIGH LOSS PORTFOLIO: Requires Actuarial loading & co-pay terms."],
-        ["FINANCIAL AUTHORITY GATE", "Quote: ₹48.50L vs Branch Limit: ₹25.00L", "EXCEEDS BRANCH AUTHORITY: Mandatory Escalation to Regional Office!"]
+        ["FINANCIAL AUTHORITY GATE", "Proposal Exceeds Current Cadre Limit", "EXCEEDS AUTHORITY: Mandatory Escalation to Higher Office!"]
       ],
-      paper: "CORPORATE GMC RFP:\n• Quoted Premium: ₹48,50,000 (Exceeds ₹25.00L Branch Authority)\n• Expiring ICR: 118% (Loss-making group health portfolio)\n• Action Required: Refer to Regional Office Underwriting Committee",
-      expected: "ESCALATE", okLine: "Escalating to Regional Office with actuarial loading notes protects BIMA's Health ICR!", badLine: "Alright Officer, let us see what Regional Office says."
+      paper: "CORPORATE GMC RFP:\n• Proposal Exposure: Exceeds Current Cadre Signing Authority\n• Expiring ICR: 118% (Loss-making group health portfolio)\n• Action Required: Escalate to Regional / Head Office Committee",
+      expected: "ESCALATE", okLine: "Escalating with actuarial loading notes protects BIMA's Health ICR!", badLine: "Alright Officer, let us see what the higher office says."
     },
+    {
+      id: "BIMA/AO/HLT/105", tier: 1, lob: "Health", visitor: "Shri Deepak Sawant", coat: "#0f766e", hair: "#1e293b",
+      sub: "Retail Family Floater • Cataract Claim",
+      open: "My father's cataract surgery bill is ₹42,000 under our 4-year-old ₹5 Lakh Family Floater! Please approve!",
+      ask: "The policy is active for 48 continuous months, and standard cataract sub-limit per eye is ₹30,000.",
+      tabs: [
+        ["POLICY TENURE & 64VB", "Policy Active: 48 Months | SI: ₹5.00 Lakh", "VERIFIED: 24-month cataract waiting period long completed."],
+        ["HOSPITAL DISCHARGE & KYC", "Netralaya Eye Hospital | Cashless Request", "VERIFIED: Registered network hospital & valid ophthalmologist notes."],
+        ["POLICY SUB-LIMIT CLAUSE", "Standard Cataract Cap: ₹30,000 per eye", "PAYABLE: ₹30,000 per policy sub-limit (₹12,000 excess excluded)."]
+      ],
+      paper: "HOSPITAL BILL & SCHEDULE:\n• Hospital Billed Amount: ₹42,000 (Right Eye Phaco Cataract)\n• Policy Clause 4.3: Cataract capped at ₹30,000 per eye\n• Payable Amount: ₹30,000 (Adjust per policy sub-limit)",
+      expected: "ADJUST", okLine: "Thank you Officer! Passing ₹30,000 as per the cataract sub-limit is completely clear.", badLine: "I have noted the hospital settlement advice."
+    },
+    {
+      id: "BIMA/AM/FIR/106", tier: 1, lob: "Fire", visitor: "Smt. Sunita Joshi", coat: "#b45309", hair: "#334155",
+      sub: "Bharat Sookshma Udyam • Shop Cover",
+      open: "Please issue a ₹22 Lakh Bharat Sookshma Udyam Suraksha policy for my electronics showroom—NEFT cleared!",
+      ask: "Fire extinguishers, RCC construction, and NEFT UTR receipt of ₹6,450 are all verified.",
+      tabs: [
+        ["SECTION 64VB — NEFT RECEIPT", "UTR-8821904 • ₹6,450 Realized", "VERIFIED: Premium credited to BIMA collection account."],
+        ["RISK & OCCUPANCY CHECK", "Class-I RCC Showroom | Fire Extinguishers OK", "VERIFIED: Clean retail occupancy with no hazardous storage."],
+        ["BRANCH SIGNING AUTHORITY", "Sum Insured: ₹22.00 Lakh (Within Limit)", "WITHIN AUTHORITY: Standard Bharat Sookshma Udyam proposal."]
+      ],
+      paper: "BHARAT SOOKSHMA UDYAM PROPOSAL:\n• Risk: Joshi Electronics Showroom (Class-I RCC Building)\n• Sum Insured: ₹22.00 Lakh | NEFT Realized: ₹6,450\n• Safety: 4 ABC Fire Extinguishers & CCTV installed",
+      expected: "APPROVE", okLine: "Policy bond received! Glad to insure our showroom with BIMA.", badLine: "Thank you for processing the shop proposal."
+    },
+    {
+      id: "BIMA/AM/CLM/107", tier: 1, lob: "Motor", visitor: "Shri Farhan Shaikh", coat: "#4338ca", hair: "#0f172a",
+      sub: "Commercial Van Theft • Delayed FIR",
+      open: "My delivery van was stolen 22 days ago! I just filed the police FIR today—pay my ₹7.50 Lakh IDV claim!",
+      ask: "Neither police nor BIMA was informed for 22 days, and both original ignition keys are missing.",
+      tabs: [
+        ["POLICY CONDITION NO. 1", "Theft Date: 13-Nov | Police & BIMA Notice: 05-Dec", "BREACH: 22-day unexplained delay prejudiced vehicle tracing."],
+        ["KEY & VAHAN VERIFICATION", "Original Keys Submitted: 0 of 2", "RED FLAG: Failure to safeguard vehicle & missing original keys."],
+        ["CLAIMS MANUAL PROTOCOL", "Delayed Intimation + Missing Keys", "REPUDIATION: Material breach of Policy Condition 1 & Reasonable Care."]
+      ],
+      paper: "THEFT CLAIM SCRUTINY:\n• Date of Theft: 13-Nov-2026 | Date of FIR & BIMA Intimation: 05-Dec-2026\n• Original Keys: None produced (Gross negligence)\n• Verdict: Repudiate for 22-day delay & breach of Condition 1",
+      expected: "REJECT", okLine: "Strict compliance with Condition 1 prevents fraudulent theft payouts!", badLine: "We have noted the repudiation order."
+    },
+    {
+      id: "BIMA/AM/HLT/108", tier: 1, lob: "Health", visitor: "Dr. Nandini Kulkarni", coat: "#059669", hair: "#1e293b",
+      sub: "Senior Citizen Health • Dengue Claim",
+      open: "Please approve my mother's ₹38,400 cashless dengue hospitalization bill under her 5-year-old BIMA policy!",
+      ask: "NS1 Antigen & Platelet lab reports are attached, and all items are admissible medical consumables/room rent.",
+      tabs: [
+        ["SECTION 64VB & CONTINUITY", "5th Renewal Year | SI: ₹5.00 Lakh", "VERIFIED: Continuous coverage with zero break-in."],
+        ["CLINICAL & LAB AUDIT", "NS1 Positive | Platelets 34,000 | 4 Days IPD", "VERIFIED: Medically justified inpatient dengue management."],
+        ["CLAIMS AUTHORITY CHECK", "Admissible Bill: ₹38,400 (Within Limit)", "APPROVED: 100% admissible under policy terms."]
+      ],
+      paper: "CASHLESS TPA DOSSIER:\n• Patient: Smt. Asha Kulkarni (Age 66) — Dengue Fever (NS1+)\n• Billed & Admissible Amount: ₹38,400 (Within Room Rent Cap)\n• Status: Clean, genuine medical claim",
+      expected: "APPROVE", okLine: "Cashless authorization issued within 30 minutes! Great customer service.", badLine: "Thank you for updating the cashless desk."
+    },
+
+    /* --- TIER 2: DIVISIONAL / REGIONAL OPERATIONS (DM / MGR / CM — Auth ₹1.50 Cr to ₹12 Cr) --- */
     {
       id: "BIMA/DM/FIR/201", tier: 2, lob: "Fire", visitor: "Proprietor Vikram Sethi", coat: "#b45309", hair: "#334155",
       sub: "SFSP Warehouse Flood • ₹60L Loss",
       open: "Monsoon flooding damaged ₹60 Lakh of textile stock in my insured warehouse! Pay the full ₹60 Lakh!",
       ask: "Total stock inside was worth ₹5.00 Crore, though I only insured it for ₹3.00 Crore to save premium.",
       tabs: [
-        ["SFSP POLICY & STFI PERIL", "Sum Insured: ₹3.00 Cr | STFI Cover: Active", "COVERED PERIL: Storm/Flood (STFI) active under Bharat Laghu/Sookshma SFSP."],
+        ["SFSP POLICY & STFI PERIL", "Sum Insured: ₹3.00 Cr | STFI Cover: Active", "COVERED PERIL: Storm/Flood (STFI) active under SFSP."],
         ["SURVEYOR VALUATION REPORT", "Market Value at Risk: ₹5.00 Cr vs SI ₹3.00 Cr", "40% UNDER-INSURANCE: Insured for only 60% of actual value at risk."],
-        ["CONDITION OF AVERAGE CALC", "₹60L × (₹3.00 Cr ÷ ₹5.00 Cr) = ₹36.00 Lakh", "NET PAYABLE: ₹36.00 Lakh (less 5% policy excess = ₹34.20L)."]
+        ["CONDITION OF AVERAGE CALC", "₹60L × (₹3.00 Cr ÷ ₹5.00 Cr) = ₹36.00 Lakh", "NET PAYABLE: ₹36.00 Lakh under Condition of Average."]
       ],
       paper: "FINAL SURVEY REPORT (SFSP):\n• Assessed Flood Stock Loss: ₹60,00,000\n• Sum Insured: ₹3.00 Crore | Actual Value at Risk: ₹5.00 Crore\n• Condition of Average applies: ₹60L × (3 Cr / 5 Cr) = ₹36.00L",
       expected: "ADJUST", okLine: "Applying Condition of Average saved BIMA ₹24 Lakh in under-insured leakage!", badLine: "Okay Officer, I understand how Condition of Average works."
@@ -1778,7 +1922,7 @@
       tabs: [
         ["SECTION 64VB & OPEN COVER", "RTGS ₹1,42,000 Realized | ICC(A) War/SRCC", "VERIFIED: Full premium realized prior to vessel sailing."],
         ["BILL OF LADING & SGS SURVEY", "Container #MSKU-884120 | Nhava Sheva → Rotterdam", "VERIFIED: Seaworthy container packing & clean SGS survey."],
-        ["MARINE CARGO AUTHORITY", "CIF Value: ₹1.10 Cr | Treaty Capacity: OK", "APPROVED RISK: Well within automatic Marine Cargo treaty limits."]
+        ["MARINE CARGO AUTHORITY", "CIF Value: ₹1.10 Cr | Treaty Capacity: OK", "APPROVED RISK: Within automatic Marine Cargo treaty limits."]
       ],
       paper: "MARINE CARGO DECLARATION:\n• Voyage: Nhava Sheva (Mumbai) to Rotterdam — ICC(A) All Risks\n• CIF Sum Insured: ₹1.10 Crore | RTGS Realized: ₹1,42,000\n• SGS Pre-Shipment Inspection: Clean & Weatherproof",
       expected: "APPROVE", okLine: "Marine Certificate issued! Zero-leakage profitable Marine Cargo premium booked.", badLine: "Thank you Officer, forwarding the Marine Certificate to customs."
@@ -1809,6 +1953,60 @@
       paper: "CLAIMS-MADE PI SCRUTINY:\n• Retroactive Date on Schedule: 01-Apr-2024\n• Alleged Surgical Negligence Date: 14-Jan-2023\n• Verdict: Outside Retroactive Coverage Window — Repudiate",
       expected: "REJECT", okLine: "Spot on! Under Claims-Made policies, acts prior to the Retroactive Date are not covered.", badLine: "We will convey the repudiation letter to the insured."
     },
+    {
+      id: "BIMA/DM/FIR/205", tier: 2, lob: "Fire", visitor: "Director Pranav Kulkarni", coat: "#9a3412", hair: "#1e293b",
+      sub: "Cold Storage Ammonia Leakage • ₹1.20 Cr",
+      open: "Approve a ₹1.20 Cr Fire & Deterioration of Stock (DOS) policy for our Pune automated cold storage!",
+      ask: "Temperature data-loggers, dual DG backup, and ₹2.15L RTGS premium are verified.",
+      tabs: [
+        ["SECTION 64VB & FEA DISCOUNT", "RTGS ₹2.15L Realized | Hydrant System Active", "VERIFIED: Full premium realized & fire protection tested."],
+        ["COLD STORAGE SURVEY", "Dual Backup DG Sets + Automated Alarm Logs", "VERIFIED: Low breakdown probability & clean 5-year loss history."],
+        ["DIVISIONAL AUTHORITY CHECK", "Sum Insured: ₹1.20 Cr (Within DM+ Limit)", "APPROVED: Sound engineering & cold-chain risk."]
+      ],
+      paper: "COLD STORAGE RISK INSPECTION:\n• Facility: Sahyadri Agro Cold Chain (Pune) — SI: ₹1.20 Crore\n• Safeguards: Dual standby generators & 24x7 temperature telemetry\n• 64VB Status: RTGS ₹2,15,000 realized",
+      expected: "APPROVE", okLine: "Policy issued! Quality commercial property risk added to BIMA's Fire book.", badLine: "Thank you Officer, we have logged the policy number."
+    },
+    {
+      id: "BIMA/MGR/ENG/206", tier: 2, lob: "Engineering", visitor: "Project Head Siddharth Rao", coat: "#065f46", hair: "#334155",
+      sub: "Metro Viaduct CAR Policy • ₹3.50 Cr",
+      open: "Our civil engineering firm needs a ₹3.50 Cr Contractors' All Risk (CAR) policy for elevated metro pier work!",
+      ask: "Soil geo-technical report, CPM bar chart, and ₹3.90L RTGS premium are complete.",
+      tabs: [
+        ["SECTION 64VB & CONTRACT VALUE", "RTGS ₹3.90L Credited | Contract: ₹3.50 Cr", "VERIFIED: Premium realized prior to mobilization."],
+        ["GEO-TECHNICAL & FLOOD CHECK", "Elevated Pier Zone | Monsoons Scheduled", "VERIFIED: Proper cofferdam & dewatering engineering controls."],
+        ["ENGINEERING UNDERWRITING", "SI: ₹3.50 Cr | Third-Party Liability Add-on OK", "APPROVED: Profitable infrastructure CAR risk."]
+      ],
+      paper: "CONTRACTORS' ALL RISK (CAR) DOSSIER:\n• Project: Metro Corridor Pier Package-4 • Contract SI: ₹3.50 Crore\n• Premium: ₹3,90,000 via RTGS (Sec. 64VB Verified)\n• Engineering Review: Geotech & dewatering plans approved",
+      expected: "APPROVE", okLine: "CAR policy approved! Infrastructure engineering book strengthened.", badLine: "Acknowledged, Officer."
+    },
+    {
+      id: "BIMA/MGR/MAR/207", tier: 2, lob: "Marine", visitor: "Exporter Harshvardhan Shah", coat: "#1d4ed8", hair: "#0f172a",
+      sub: "Bulk Coal Sea Transit • Unseaworthy Barge",
+      open: "Insure ₹2.80 Cr of imported steam coal on a 34-year-old coastal barge sailing into rough monsoon seas today!",
+      ask: "The barge's IRS Class certificate expired 6 months ago and monsoon foul-weather restriction is in force.",
+      tabs: [
+        ["INSTITUTE CLASSIFICATION CLAUSE", "Barge Age: 34 Yrs | IRS Class: EXPIRED", "BREACH: Fails Institute Classification Clause (Over-age & unclassed)."],
+        ["MMDA MONSOON ADVISORY", "Foul-Weather Coastal Restriction Active", "HIGH LOSS HAZARD: Sails directly into red-alert cyclonic swell."],
+        ["MARINE UNDERWRITING MANUAL", "Unclassed Vessel + Monsoon Voyage", "REJECT MANDATED: Uninsurable marine hazard."]
+      ],
+      paper: "MARINE CARGO RISK SCRUTINY:\n• Cargo: Steam Coal ₹2.80 Crore | Vessel: 34-Yr Unclassed Barge\n• Defect: Expired IRS Classification + Active Monsoon Sailing Ban\n• Verdict: Decline proposal under Institute Classification Clause",
+      expected: "REJECT", okLine: "Declining an unclassed monsoon barge saved BIMA from a near-certain total loss!", badLine: "Understood Officer, we will arrange a classed vessel."
+    },
+    {
+      id: "BIMA/CM/LIA/208", tier: 2, lob: "Liability", visitor: "CFO Meenakshi Iyer", coat: "#6d28d9", hair: "#334155",
+      sub: "Directors & Officers (D&O) • ₹8.00 Cr",
+      open: "Please approve an ₹8.00 Cr Directors & Officers (D&O) Liability cover for our listed pharma company!",
+      ask: "Clean SEBI governance track record, audited financials, and ₹5.40L RTGS premium received.",
+      tabs: [
+        ["SECTION 64VB & LISTING AUDIT", "RTGS ₹5.40L Realized | NSE/BSE Compliant", "VERIFIED: Zero SEBI penalties or restatements in 5 years."],
+        ["CLAIMS-MADE & RETROACTIVE", "Continuity Date Preserved | Side A/B/C Clear", "VERIFIED: Proper continuity & insured-vs-insured exclusion."],
+        ["SPECIALTY LIABILITY LIMIT", "Limit of Indemnity: ₹8.00 Cr (Within CM+ Cap)", "APPROVED: Low-loss high-margin specialty liability portfolio."]
+      ],
+      paper: "D&O LIABILITY PROPOSAL:\n• Insured: Deccan BioPharma Ltd. (Listed) — Indemnity Limit: ₹8.00 Cr\n• Governance: 5-Year clean statutory & SEBI compliance audit\n• Premium: ₹5,40,000 RTGS realized",
+      expected: "APPROVE", okLine: "D&O policy bound! High-margin specialty liability boosts BIMA's bottom line.", badLine: "Thank you Officer, board secretariat notified."
+    },
+
+    /* --- TIER 3: HEAD OFFICE / CORPORATE BOARD (DGM / GM / ED / CMD — Auth ₹40 Cr to Unlimited) --- */
     {
       id: "BIMA/CM/ENG/301", tier: 3, lob: "Engineering", visitor: "Chief Eng. Harishankar", coat: "#047857", hair: "#334155",
       sub: "₹250 Cr Refinery Co-Insurance & RI",
@@ -1861,44 +2059,184 @@
       ],
       paper: "BOARD RISK VETO DOSSIER:\n• Risk: ₹300 Cr Crypto Hot-Wallet Theft (100% Net Retention, No RI)\n• Impact: Single breach wipes out 25% of BIMA's solvency capital",
       expected: "REJECT", okLine: "Prudent Board Veto! Protecting BIMA from unbacked ₹300 Cr catastrophe concentration.", badLine: "Risk Committee decision logged."
+    },
+    {
+      id: "BIMA/DGM/HO/305", tier: 3, lob: "Motor", visitor: "GM Motor TP Hub (Head Office)", coat: "#1e3a8a", hair: "#334155",
+      sub: "BOARD POLICY: Pan-India MACT Lok Adalat Drive",
+      open: "Approve a nationwide Special Lok Adalat settlement drive to close 4,500 pending MACT Third-Party claims?",
+      ask: "Settling clear-liability TP claims early saves ~₹85 Cr in compounding 9% statutory interest & releases IBNR.",
+      tabs: [
+        ["ACTUARIAL TP TAIL ANALYSIS", "4,500 Pending MACT Files Accruing 9% p.a. Interest", "INTEREST BLEED: Delaying clear liability inflates ultimate claim cost by 38%."],
+        ["LEGAL & VIGILANCE SCREENING", "DL, Permit & Fitness Verified on All 4,500 Cases", "CLEAN GOVERNANCE: Zero compromise on statutory breach cases."],
+        ["SOLVENCY & RESERVE RELEASE", "Releases ₹62 Cr Excess IBNR | Solvency +0.08x", "BOARD APPROVAL: Accelerates turnaround & boosts policyholder trust."]
+      ],
+      paper: "BOARD NOTE — NATIONAL MACT LOK ADALAT:\n• Scope: 4,500 verified-liability Motor TP claims across 18 ROs\n• Financial Impact: Saves ₹85 Cr interest & releases ₹62 Cr IBNR reserves",
+      expected: "APPROVE", okLine: "National Lok Adalat drive launched! Long-tail Motor TP bleeding curbed.", badLine: "Circular issued to Motor TP Hubs."
+    },
+    {
+      id: "BIMA/GM/HO/306", tier: 3, lob: "Fire", visitor: "Chief Underwriting Officer (HO)", coat: "#7c2d12", hair: "#475569",
+      sub: "₹420 Cr Mega Power Plant • Surplus Treaty",
+      open: "BIMA won 50% Lead Share (₹210 Cr) on a ₹420 Cr Ultra-Mega Solar-Thermal Power Plant! Set Net Retention!",
+      ask: "50% PML on BIMA's ₹210 Cr share is ₹105 Cr. Cap Net Retention ≤ ₹35 Cr and place balance in Surplus/Fac RI.",
+      tabs: [
+        ["CO-INSURANCE & 64VB LEAD", "Total SI: ₹420 Cr | BIMA 50% Lead Share: ₹210 Cr", "VERIFIED: Full ₹2.40 Cr premium realized by BIMA."],
+        ["PML & 4% GIC RE CESSION", "BIMA Share ₹210 Cr | 50% PML: ₹105 Cr | GIC Re: 4%", "HIGH PML: ₹105 Cr PML requires Surplus Treaty + Facultative RI."],
+        ["NET RETENTION CAP GATE", "Set Slider ≤ ₹35 Cr Net Retention Before Approval", "TREATY DISCIPLINE: Keep Net Retention ≤ ₹35 Cr to protect solvency!"]
+      ],
+      paper: "MEGA POWER PLANT RI WORKSHEET:\n• Total SI: ₹420 Cr | BIMA 50% Share: ₹210 Cr | 50% PML: ₹105 Cr\n• Mandatory: Cap BIMA Net Retention ≤ ₹35 Cr & cede balance via RI",
+      riConfig: { totalSi: 420, bimaPct: 50, pmlPct: 50, maxSafeNet: 35 },
+      expected: "APPROVE", okLine: "Surplus & Facultative RI locked in at ≤₹35 Cr net retention! Mega profit booked.", badLine: "Power plant treaty entry recorded."
+    },
+    {
+      id: "BIMA/ED/HO/307", tier: 3, lob: "Marine", visitor: "GM Marine & Aviation (HO)", coat: "#0c4a6e", hair: "#1e293b",
+      sub: "BOARD POLICY: War-Zone Red Sea Hull Cover",
+      open: "A shipping line demands BIMA underwrite ₹180 Cr War & Strike Hull cover for unescorted Red Sea missile-zone transit!",
+      ask: "International JWC Listed Area war rates spiked 15x and our Hull treaty excludes unescorted war-zone transit.",
+      tabs: [
+        ["JOINT WAR COMMITTEE (JWC) ALERT", "Red Sea / Bab-el-Mandeb Active Missile Zone", "EXTREME WAR PERIL: Unescorted vessel faces severe total-loss probability."],
+        ["HULL TREATY EXCLUSION", "Automatic Treaty Excludes Listed War-Zone Hull", "UNPROTECTED EXPOSURE: ₹180 Cr sits 100% on BIMA's balance sheet."],
+        ["BOARD UNDERWRITING VETO", "Unbacked War Accumulation Risk", "REJECT MANDATED: Decline unbacked Red Sea war-risk cover."]
+      ],
+      paper: "BOARD WAR-RISK SCRUTINY:\n• Exposure: ₹180 Cr Hull War Risk in active JWC Listed Conflict Zone\n• Reinsurance: Excluded from automatic Hull treaty\n• Verdict: Decline unbacked war-risk concentration",
+      expected: "REJECT", okLine: "Wise Board veto! Avoided an unbacked ₹180 Cr war-zone catastrophe.", badLine: "Marine underwriting desk notified."
+    },
+    {
+      id: "BIMA/CMD/HO/308", tier: 3, lob: "Health", visitor: "Chief Digital Officer (Board)", coat: "#064e3b", hair: "#334155",
+      sub: "BOARD POLICY: AI Fraud & NCB Leak Engine",
+      open: "Deploy an AI Claims Fraud & IIB NCB Verification Gateway across all 450 BIMA branches before policy issuance?",
+      ask: "Costs ₹14 Cr CapEx, but blocks fake NCBs, ghost hospitals, and duplicate claims worth ₹165 Cr annually.",
+      tabs: [
+        ["LEAKAGE & FRAUD AUDIT", "Fake NCB & Ghost Hospital Leakage = ₹165 Cr/Yr", "HIGH ROI: Payback period under 5 weeks of rollout."],
+        ["IRDAI & VIGILANCE COMPLIANCE", "Real-Time Vahan, IIB, NHAI FASTag & Rohini ID API", "ZERO-LEAKAGE CONTROL: Eliminates manual 64VB & NCB errors."],
+        ["COMBINED RATIO IMPACT", "Cuts Combined Ratio by 3.4% | Solvency +0.07x", "STRATEGIC APPROVAL: Transforms BIMA into a tech-first market leader."]
+      ],
+      paper: "BOARD CAPEX NOTE — AI FRAUD & NCB GATEWAY:\n• Investment: ₹14 Cr | Annual Leakage Prevented: ₹165 Cr\n• Impact: Cuts Combined Ratio by 3.4% & boosts IRDAI Solvency",
+      expected: "APPROVE", okLine: "AI Fraud & NCB Gateway approved! BIMA's underwriting discipline becomes industry benchmark.", badLine: "IT Steering Committee updated."
     }
   ];
 
-  /* 6. BII & PROMOTION QUESTION BANKS (5 QUESTIONS EACH) */
+  /* PROCEDURAL VARIATION ENGINE: 36 DISTINCT CUSTOMERS & CITIES — ZERO REPEATING VISITORS */
+  const VARIANT_CUSTOMERS = [
+    "Smt. Kavita Deshpande", "Shri Anand Kulkarni", "M/s Sahyadri Exports", "Dr. Vivek Nadkarni",
+    "Smt. Pooja Hegde", "Shri Rakesh Bansal", "M/s Konkan Logistics", "Shri Devendra Patil",
+    "Smt. Nandita Rao", "M/s Deccan Agro Foods", "Shri Sameer Gokhale", "Smt. Rekha Menon",
+    "Shri Tushar Chitale", "Smt. Aparna Joshi", "M/s Western Ghat Estates", "Shri Pravin Sawant",
+    "Smt. Madhuri Dixit-Rao", "Shri Nitin Gadgil", "M/s Coromandel Maritime", "Dr. Shrikant Limaye",
+    "Smt. Pallavi Apte", "Shri Yogesh Mahajan", "M/s Vindhya Engineering", "Smt. Swati Karnik",
+    "Shri Abhijit Phadke", "Smt. Chitra Subramanian", "M/s Godavari Alloys", "Shri Kedar Kelkar",
+    "Smt. Vandana Pai", "Shri Hemant Chavan", "M/s Narmada Pharma Labs", "Smt. Snehalata More",
+    "Shri Omkar Marathe", "Smt. Gauri Tendulkar", "M/s Malabar Spice Corp", "Shri Milind Sathe"
+  ];
+  const VARIANT_CITIES = [
+    "Mumbai", "Pune", "Nagpur", "Nashik", "Ahmedabad", "Bengaluru",
+    "Chennai", "Delhi", "Hyderabad", "Kolkata", "Surat", "Kochi", "Jaipur", "Indore"
+  ];
+  const COAT_PALETTE = [
+    "#2563eb", "#0d9488", "#7c3aed", "#be123c", "#b45309",
+    "#0369a1", "#1e40af", "#4338ca", "#047857", "#6d28d9", "#0f766e", "#9a3412"
+  ];
+
+  function personalizeDocket(baseDoc, usedSet, usedVisitorsSet) {
+    const clone = JSON.parse(JSON.stringify(baseDoc));
+    const alreadyUsed = usedSet.has(baseDoc.id);
+
+    // Always assign a fresh visitor if base visitor was already met or base docket was already seen
+    if (alreadyUsed || usedVisitorsSet.has(clone.visitor)) {
+      const randNum = Math.floor(401 + Math.random() * 589);
+      const parts = baseDoc.id.split("/");
+      parts[parts.length - 1] = String(randNum);
+      clone.id = parts.join("/");
+
+      if (baseDoc.tier < 3) {
+        const freshNames = VARIANT_CUSTOMERS.filter((n) => !usedVisitorsSet.has(n));
+        const namePool = freshNames.length ? freshNames : VARIANT_CUSTOMERS;
+        const altName = namePool[Math.floor(Math.random() * namePool.length)];
+        const altCity = VARIANT_CITIES[Math.floor(Math.random() * VARIANT_CITIES.length)];
+        clone.visitor = altName;
+        clone.sub = `${baseDoc.sub} • ${altCity}`;
+        clone.coat = COAT_PALETTE[Math.floor(Math.random() * COAT_PALETTE.length)];
+      }
+    }
+    usedVisitorsSet.add(clone.visitor);
+    return clone;
+  }
+
+    /* 6. EXPANDED NON-REPEATING BII & PROMOTION QUESTION BANKS (15 QUESTIONS PER LEVEL = 60 TOTAL) */
   const EXAMS = {
     LBII: [
-      { q: "Under Section 64VB of the Insurance Act, 1938, when can an insurer assume risk?", opts: ["After policy printing", "Only after premium is received in advance or guaranteed", "Within 30 days of cover note", "Upon verbal assurance"], ans: 1, exp: "Sec. 64VB strictly prohibits assuming risk before advance receipt/realization of premium." },
-      { q: "What is the maximum No Claim Bonus (NCB) under GR-27 of the India Motor Tariff?", opts: ["35%", "45%", "50%", "65%"], ans: 2, exp: "GR-27 caps NCB at 50% after 5 consecutive claim-free policy years." },
-      { q: "Which principle prevents an insured from profiting from multiple policies on the same loss?", opts: ["Subrogation", "Contribution", "Proximate Cause", "Warranties"], ans: 1, exp: "Principle of Contribution requires multiple insurers covering the same interest/peril to share loss proportionately." },
-      { q: "What is the standard depreciation on rubber tyres and tubes in a non-Zero-Dep Motor OD claim?", opts: ["0%", "30%", "50%", "40%"], ans: 2, exp: "Rubber tyres, tubes, and batteries carry a flat 50% depreciation rate under Motor Tariff." },
-      { q: "Up to what claim/dispute value can the Insurance Ombudsman pass an award in India?", opts: ["₹10 Lakh", "₹25 Lakh", "₹50 Lakh", "₹1 Crore"], ans: 2, exp: "Under Insurance Ombudsman Rules, the Ombudsman can adjudicate disputes up to ₹50 Lakh." }
+      { id: "LB01", q: "Under Section 64VB of the Insurance Act, 1938, when can an insurer assume risk?", opts: ["After policy printing", "Only after premium is received in advance or guaranteed", "Within 30 days of cover note", "Upon verbal assurance"], ans: 1, exp: "Sec. 64VB strictly prohibits assuming risk before advance receipt/realization of premium." },
+      { id: "LB02", q: "What is the maximum No Claim Bonus (NCB) under GR-27 of the India Motor Tariff?", opts: ["35%", "45%", "50%", "65%"], ans: 2, exp: "GR-27 caps NCB at 50% after 5 consecutive claim-free policy years." },
+      { id: "LB03", q: "Which principle prevents an insured from profiting from multiple policies on the same loss?", opts: ["Subrogation", "Contribution", "Proximate Cause", "Warranties"], ans: 1, exp: "Principle of Contribution requires multiple insurers covering the same interest/peril to share loss proportionately." },
+      { id: "LB04", q: "What is the standard depreciation on rubber tyres and tubes in a non-Zero-Dep Motor OD claim?", opts: ["0%", "30%", "50%", "40%"], ans: 2, exp: "Rubber tyres, tubes, and batteries carry a flat 50% depreciation rate under Motor Tariff." },
+      { id: "LB05", q: "Up to what claim/dispute value can the Insurance Ombudsman pass an award in India?", opts: ["₹10 Lakh", "₹25 Lakh", "₹50 Lakh", "₹1 Crore"], ans: 2, exp: "Under Insurance Ombudsman Rules, the Ombudsman can adjudicate disputes up to ₹50 Lakh." },
+      { id: "LB06", q: "Within how many days of policy expiry must an insured renew to retain earned Motor NCB?", opts: ["15 days", "30 days", "60 days", "90 days"], ans: 3, exp: "Under GR-27, earned NCB lapses if the policy is not renewed within 90 days of expiry." },
+      { id: "LB07", q: "What is the standard depreciation rate on fibre-glass components in a Motor OD claim?", opts: ["10%", "30%", "40%", "50%"], ans: 1, exp: "India Motor Tariff prescribes a flat 30% depreciation on fibre-glass components." },
+      { id: "LB08", q: "Which insurance principle transfers the insured's legal recovery rights against a negligent third party to the insurer after claim payment?", opts: ["Contribution", "Indemnity", "Subrogation", "Utmost Good Faith"], ans: 2, exp: "Subrogation allows the insurer to step into the insured's shoes to recover from the responsible third party." },
+      { id: "LB09", q: "Under the Motor Vehicles Act, which coverage is statutorily compulsory for every vehicle plying in a public place?", opts: ["Own Damage (OD)", "Zero Depreciation", "Third-Party Liability (Act Only)", "Engine Protect"], ans: 2, exp: "Section 146 of the Motor Vehicles Act mandates compulsory Third-Party liability insurance." },
+      { id: "LB10", q: "What is the Free-Look Period permitted by IRDAI for new retail health insurance policies with tenure ≥ 1 year?", opts: ["7 days", "15 days", "30 days", "60 days"], ans: 2, exp: "IRDAI regulations grant a 30-day free-look period to review policy terms and cancel if dissatisfied." },
+      { id: "LB11", q: "What does 'Proximate Cause' (Causa Proxima) mean in claims adjudication?", opts: ["The very first event in history", "The active, efficient cause that sets in motion a train of events leading to loss", "The cheapest peril listed", "Any remote indirect cause"], ans: 1, exp: "Proximate cause is the dominant, effective cause of loss, not necessarily the nearest in time." },
+      { id: "LB12", q: "In general insurance, when must 'Insurable Interest' exist in a Fire insurance policy?", opts: ["Only at inception", "Only at the time of loss", "Both at inception and at the time of loss", "Never required"], ans: 2, exp: "In Fire & Property insurance, insurable interest must exist both when taking the policy and when loss occurs." },
+      { id: "LB13", q: "What is the maximum sum insured threshold for 'Bharat Sookshma Udyam Suraksha'?", opts: ["Up to ₹1 Crore", "Up to ₹5 Crore", "Up to ₹25 Crore", "Up to ₹50 Crore"], ans: 1, exp: "Bharat Sookshma Udyam Suraksha covers micro-enterprises with total value at risk up to ₹5 Crore." },
+      { id: "LB14", q: "Which portal is used by Indian general insurers to verify motor vehicle registration, chassis, and fitness details?", opts: ["SARATHI", "VAHAN", "GSTN", "MCA21"], ans: 1, exp: "VAHAN is the national vehicle registry database; SARATHI holds driving licence records." },
+      { id: "LB15", q: "What does 'STFI' stand for in standard Fire & Special Perils policies?", opts: ["Standard Theft & Fire Indemnity", "Storm, Tempest, Flood and Inundation", "Short-Term Factory Insurance", "Statutory Tariff Fire Inclusion"], ans: 1, exp: "STFI covers damage caused by Storm, Cyclone, Typhoon, Tempest, Hurricane, Tornado, Flood, and Inundation." }
     ],
     ABII: [
-      { q: "If a ₹4 Cr factory is insured for ₹3 Cr under SFSP and suffers a ₹80 Lakh fire loss, what is payable?", opts: ["₹80 Lakh", "₹60 Lakh", "₹50 Lakh", "₹30 Lakh"], ans: 1, exp: "Condition of Average: ₹80L × (₹3 Cr ÷ ₹4 Cr) = ₹60 Lakh." },
-      { q: "What is the mandatory Obligatory Cession percentage to GIC Re for Indian general insurers?", opts: ["2%", "4%", "10%", "15%"], ans: 1, exp: "IRDAI mandates a 4% obligatory cession on every general insurance policy to GIC Re." },
-      { q: "Which Marine Cargo Institute Clause provides the widest 'All Risks' coverage?", opts: ["ICC (C)", "ICC (B)", "ICC (A)", "Institute War Clause"], ans: 2, exp: "Institute Cargo Clauses (A) covers all risks of physical loss or damage except specific exclusions." },
-      { q: "In a Claims-Made Professional Indemnity policy, what defines the earliest date an act can occur to be covered?", opts: ["Expiry Date", "Retroactive Date", "Renewal Date", "Grace Date"], ans: 1, exp: "Both the wrongful act (on or after the Retroactive Date) and the claim (during policy period) must qualify." },
-      { q: "What is the minimum regulatory Solvency Ratio mandated by IRDAI for general insurers?", opts: ["1.00x", "1.25x", "1.50x", "2.00x"], ans: 2, exp: "IRDAI mandates a minimum control level Solvency Ratio of 1.50x." }
+      { id: "AB01", q: "If a ₹4 Cr factory is insured for ₹3 Cr under SFSP and suffers a ₹80 Lakh fire loss, what is payable?", opts: ["₹80 Lakh", "₹60 Lakh", "₹50 Lakh", "₹30 Lakh"], ans: 1, exp: "Condition of Average: ₹80L × (₹3 Cr ÷ ₹4 Cr) = ₹60 Lakh." },
+      { id: "AB02", q: "What is the mandatory Obligatory Cession percentage to GIC Re for Indian general insurers?", opts: ["2%", "4%", "10%", "15%"], ans: 1, exp: "IRDAI mandates a 4% obligatory cession on every general insurance policy to GIC Re." },
+      { id: "AB03", q: "Which Marine Cargo Institute Clause provides the widest 'All Risks' coverage?", opts: ["ICC (C)", "ICC (B)", "ICC (A)", "Institute War Clause"], ans: 2, exp: "Institute Cargo Clauses (A) covers all risks of physical loss or damage except specific exclusions." },
+      { id: "AB04", q: "In a Claims-Made Professional Indemnity policy, what defines the earliest date an act can occur to be covered?", opts: ["Expiry Date", "Retroactive Date", "Renewal Date", "Grace Date"], ans: 1, exp: "Both the wrongful act (on or after the Retroactive Date) and the claim (during policy period) must qualify." },
+      { id: "AB05", q: "What is the minimum regulatory Solvency Ratio mandated by IRDAI for general insurers?", opts: ["1.00x", "1.25x", "1.50x", "2.00x"], ans: 2, exp: "IRDAI mandates a minimum control level Solvency Ratio of 1.50x." },
+      { id: "AB06", q: "What is the IRDAI Moratorium Period after which a Health Insurance policy cannot be contested for non-disclosure (except proven fraud)?", opts: ["24 continuous months", "36 continuous months", "48 continuous months", "60 continuous months"], ans: 1, exp: "Under updated IRDAI Health Regulations, the moratorium period is 36 continuous months (3 years)." },
+      { id: "AB07", q: "Under Marine Hull insurance, expenses incurred to avert or minimize an insured loss are covered under which clause?", opts: ["Inchmaree Clause", "Sue and Labour Clause", "Running Down Clause", "Institute Classification Clause"], ans: 1, exp: "Sue & Labour covers reasonable expenses incurred by the assured to prevent or minimize a covered loss." },
+      { id: "AB08", q: "Which Engineering policy covers civil construction projects such as bridges, dams, and buildings during erection?", opts: ["EAR (Erection All Risks)", "CAR (Contractors' All Risks)", "MBD (Machinery Breakdown)", "EEI (Electronic Equipment)"], ans: 1, exp: "CAR covers civil engineering works, whereas EAR covers storage, erection, and testing of plant/machinery." },
+      { id: "AB09", q: "In a Fire Loss of Profit (FLOP / Business Interruption) policy, what is a mandatory precondition for a valid claim?", opts: ["The building must be rented", "A valid, admissible Material Damage Fire claim must exist", "Zero stocks in warehouse", "Minimum 500 workers"], ans: 1, exp: "The Material Damage Proviso requires an admissible physical damage claim before FLOP pays." },
+      { id: "AB10", q: "Under INCOTERMS, when goods are sold on 'FOB' (Free on Board) basis, when does marine transit risk pass from seller to buyer?", opts: ["At buyer's warehouse", "When goods are loaded on board the vessel at port of shipment", "Upon customs clearance at destination", "When invoice is paid"], ans: 1, exp: "Under FOB, risk passes to the buyer once goods are on board the vessel at the port of loading." },
+      { id: "AB11", q: "What is 'General Average' in Marine Cargo & Hull insurance?", opts: ["Average of 3 years' claims", "Intentional extraordinary sacrifice/expenditure made for the common safety of ship and cargo", "Routine wear and tear of cargo", "Under-insurance penalty"], ans: 1, exp: "General Average losses (e.g., jettisoning cargo to save a sinking ship) are shared proportionately by ship, freight, and cargo." },
+      { id: "AB12", q: "Which Marine Cargo clause covers 'General Average' and 'Salvage Charges' as well as fire/stranding, but excludes theft/pilferage and rainwater?", opts: ["ICC (A)", "ICC (C)", "Institute Strikes Clause", "Air Cargo Clause"], ans: 1, exp: "ICC (C) provides named basic perils cover (fire, stranding, collision, jettison, GA) excluding pilferage/rainwater." },
+      { id: "AB13", q: "What is 'Constructive Total Loss' (CTL) in Marine / Motor insurance?", opts: ["Complete physical vaporization of asset", "When the cost of recovery/repair exceeds the insured value of the property", "Minor denting on bumper", "Loss caused by inherent vice"], ans: 1, exp: "CTL occurs when the asset is reasonably abandoned because actual total loss appears unavoidable or repair cost exceeds insured value." },
+      { id: "AB14", q: "In Liability insurance, what does 'Side A' of a Directors & Officers (D&O) policy cover?", opts: ["Company securities claims", "Non-indemnifiable loss of individual directors/officers when the company cannot indemnify them", "Employee motor accidents", "Product recall expenses"], ans: 1, exp: "Side A protects individual directors/officers directly when corporate indemnification is legally or financially barred." },
+      { id: "AB15", q: "What is the maximum sum insured range for 'Bharat Laghu Udyam Suraksha'?", opts: ["Up to ₹5 Crore", "Above ₹5 Crore up to ₹50 Crore", "Above ₹50 Crore up to ₹250 Crore", "Unlimited"], ans: 1, exp: "Bharat Laghu Udyam Suraksha covers enterprises with total value at risk above ₹5 Crore up to ₹50 Crore." }
     ],
     FBII: [
-      { q: "Which reserve accounts for losses that have already occurred before the balance sheet date but are not yet reported?", opts: ["URR (Unexpired Risk Reserve)", "IBNR (Incurred But Not Reported)", "Catastrophe Reserve", "Free Reserve"], ans: 1, exp: "IBNR reserves are actuarially estimated for incurred accidents not yet intimated to the insurer." },
-      { q: "How is Combined Ratio defined in General Insurance?", opts: ["Incurred Claims Ratio + Expense Ratio", "Net Profit ÷ GWP", "Solvency × ICR", "URR ÷ Net Worth"], ans: 0, exp: "Combined Ratio = (Incurred Claims + Operating Expenses + Net Commission) ÷ Earned/Written Premium; <100% means underwriting profit." },
-      { q: "In a Surplus Reinsurance Treaty, what determines the amount ceded to reinsurers?", opts: ["Fixed % of every risk", "Multiples (lines) of the insurer's Net Retention", "Only losses above ₹10 Cr", "Motor TP pool"], ans: 1, exp: "Surplus treaties cede amounts exceeding the insurer's retention in multiples ('lines') of retention." },
-      { q: "Under IRDAI Investment Regulations, what is the maximum equity exposure cap generally permitted for general insurers?", opts: ["5%", "15%", "35%", "50%"], ans: 1, exp: "IRDAI caps equity/approved market investments at 15% of investment assets to safeguard policyholder solvency." },
-      { q: "What does PML stand for in Fire & Industrial All Risk (IAR) underwriting?", opts: ["Policy Maximum Limit", "Probable Maximum Loss", "Premium Minimum Liability", "Partial Marine Loss"], ans: 1, exp: "Probable Maximum Loss (PML) estimates the worst-case single-event loss used to structure treaty & facultative reinsurance." }
+      { id: "FB01", q: "Which reserve accounts for losses that have already occurred before the balance sheet date but are not yet reported?", opts: ["URR (Unexpired Risk Reserve)", "IBNR (Incurred But Not Reported)", "Catastrophe Reserve", "Free Reserve"], ans: 1, exp: "IBNR reserves are actuarially estimated for incurred accidents not yet intimated to the insurer." },
+      { id: "FB02", q: "How is Combined Ratio defined in General Insurance?", opts: ["Incurred Claims Ratio + Expense Ratio", "Net Profit ÷ GWP", "Solvency × ICR", "URR ÷ Net Worth"], ans: 0, exp: "Combined Ratio = (Incurred Claims + Operating Expenses + Net Commission) ÷ Earned/Written Premium; <100% means underwriting profit." },
+      { id: "FB03", q: "In a Surplus Reinsurance Treaty, what determines the amount ceded to reinsurers?", opts: ["Fixed % of every risk", "Multiples (lines) of the insurer's Net Retention", "Only losses above ₹10 Cr", "Motor TP pool"], ans: 1, exp: "Surplus treaties cede amounts exceeding the insurer's retention in multiples ('lines') of retention." },
+      { id: "FB04", q: "Under IRDAI Investment Regulations, what is the maximum equity exposure cap generally permitted for general insurers?", opts: ["5%", "15%", "35%", "50%"], ans: 1, exp: "IRDAI caps equity/approved market investments at 15% of investment assets to safeguard policyholder solvency." },
+      { id: "FB05", q: "What does PML stand for in Fire & Industrial All Risk (IAR) underwriting?", opts: ["Policy Maximum Limit", "Probable Maximum Loss", "Premium Minimum Liability", "Partial Marine Loss"], ans: 1, exp: "Probable Maximum Loss (PML) estimates the worst-case single-event loss used to structure treaty & facultative reinsurance." },
+      { id: "FB06", q: "How is 'Available Solvency Margin' (ASM) calculated for an Indian insurer?", opts: ["Gross Premium minus Commission", "Value of Admissible Assets minus Liabilities (including technical reserves)", "Net Worth plus Borrowings", "Investment Income divided by Claims"], ans: 1, exp: "ASM = Admissible Assets minus Liabilities; Solvency Ratio = ASM ÷ Required Solvency Margin (RSM), minimum 1.50x." },
+      { id: "FB07", q: "What is the key difference between a 'Quota Share' treaty and a 'Surplus' treaty?", opts: ["Quota Share cedes a fixed % of every risk; Surplus cedes only amounts exceeding retention", "Quota Share applies only to Life", "Surplus is non-proportional", "There is no difference"], ans: 0, exp: "Both are proportional treaties, but Quota Share shares every risk from rupee one, while Surplus shares only above retention." },
+      { id: "FB08", q: "In an Excess-of-Loss (XoL) Reinsurance Treaty expressed as '₹100 Cr xs ₹20 Cr', what does the reinsurer pay on a ₹75 Cr loss?", opts: ["₹75 Cr", "₹55 Cr", "₹20 Cr", "₹100 Cr"], ans: 1, exp: "The ceding insurer retains the first ₹20 Cr (priority/deductible) and the XoL reinsurer pays ₹75 Cr - ₹20 Cr = ₹55 Cr." },
+      { id: "FB09", q: "What does 'IBNER' stand for in actuarial claims reserving?", opts: ["Incurred But Not Enough Reported (adverse development on known claims)", "Internal Branch Net Expense Ratio", "Indian Bureau of Non-Life Reinsurance", "Insured Business Net Earned Revenue"], ans: 1, exp: "IBNER (Incurred But Not Enough Reported) covers future upward reserve development on already reported claims." },
+      { id: "FB10", q: "What is 'Unexpired Risk Reserve' (URR) in general insurance accounting?", opts: ["Reserve for unpaid staff salaries", "Provision for the portion of written premium relating to risk periods extending into the next financial year", "Tax reserve", "Bad debt reserve"], ans: 1, exp: "URR defers unearned premium for policies still in force beyond the balance sheet date (often 50% or 1/365th method)." },
+      { id: "FB11", q: "Under IRDAI Assets, Liabilities and Solvency Margin Regulations, how are assets that exceed exposure limits treated in ASM?", opts: ["Double-counted", "Assigned zero admissible value (disallowed from ASM)", "Treated as cash", "Added to RSM"], ans: 1, exp: "Non-admissible or excess-concentration assets are valued at zero when computing Available Solvency Margin." },
+      { id: "FB12", q: "What is 'Facultative Obligatory' (Fac-Oblig) reinsurance?", opts: ["Reinsurer must accept cessions within treaty terms, while ceding company chooses whether to cede", "Both parties have free choice", "Mandatory cession to IRDAI", "Motor TP co-insurance"], ans: 0, exp: "In Fac-Oblig treaties, the insurer has the option to cede or retain, while the reinsurer is obligated to accept eligible cessions." },
+      { id: "FB13", q: "Why is 'Burning Cost' pricing used in Excess-of-Loss (XoL) reinsurance?", opts: ["To calculate fire brigade fees", "It measures historical XoL losses relative to subject premium over an experience period to price the layer", "To value salvage", "To compute agent commission"], ans: 1, exp: "Burning Cost = (Historical Losses to the XoL Layer ÷ Subject Earned Premium), adjusted for inflation and exposure changes." },
+      { id: "FB14", q: "What is 'Cash-Flow Underwriting' and why does it endanger general insurers?", opts: ["Collecting premium via UPI", "Underpricing risks below burning cost just to chase premium volume for investment income, causing severe underwriting losses", "Paying claims by NEFT", "Investing in G-Secs"], ans: 1, exp: "Cash-flow underwriting erodes solvency when claim inflation or falling yields expose inadequate technical pricing." },
+      { id: "FB15", q: "In Catastrophe XoL reinsurance, what is an 'Hours Clause'?", opts: ["Office working hours", "Defines the consecutive time window (e.g., 72 or 168 hours) within which cyclone/flood losses aggregate as one single event", "Turnaround time for claim settlement", "Policy grace period"], ans: 1, exp: "The Hours Clause aggregates losses from a continuous peril (like a cyclone or flood) within a set hour window into one event." }
     ],
     PROMO: [
-      { q: "What happens if an insurer collects premium via a post-dated cheque and issues immediate risk cover?", opts: ["Valid if cleared in 7 days", "Void/Breach of Sec. 64VB — insurer faces IRDAI penalty & audit para", "Allowed for PSU fleets", "Covered under Motor TP pool"], ans: 1, exp: "Sec. 64VB mandates advance premium realization before assumption of risk." },
-      { q: "When an Insurance Ombudsman passes an award up to ₹50 Lakh and the complainant accepts it, within how many days must the insurer comply?", opts: ["15 days", "30 days", "60 days", "90 days"], ans: 1, exp: "Under Insurance Ombudsman Rules, the insurer must comply with an accepted award within 30 days." },
-      { q: "Why do general insurers pursue Lok Adalat compromises in old MACT Third-Party claims?", opts: ["To avoid paying any compensation", "To save compounding 9%–12% p.a. statutory interest and prolonged litigation cost", "To transfer liability to GIC Re", "Because MACT has no jurisdiction"], ans: 1, exp: "Lok Adalat settlements close long-tail TP claims swiftly, saving years of compounding statutory interest." },
-      { q: "Which metric best measures pure underwriting profitability before investment income?", opts: ["Gross Written Premium", "Combined Ratio (ICR + Expense Ratio < 100%)", "Solvency Margin", "Market Share"], ans: 1, exp: "A Combined Ratio below 100% signifies an underwriting profit before investment float income." },
-      { q: "In Co-Insurance business, who collects 100% premium, appoints the surveyor, and recovers shares from followers?", opts: ["IRDAI", "The Lead Insurer", "GIC Re", "The Broker"], ans: 1, exp: "The Lead Insurer administers the policy, settles 100% of admissible claims, and settles proportionate shares with Co-Insurers." }
+      { id: "PR01", q: "What happens if an insurer collects premium via a post-dated cheque and issues immediate risk cover?", opts: ["Valid if cleared in 7 days", "Void/Breach of Sec. 64VB — insurer faces IRDAI penalty & audit para", "Allowed for PSU fleets", "Covered under Motor TP pool"], ans: 1, exp: "Sec. 64VB mandates advance premium realization before assumption of risk." },
+      { id: "PR02", q: "When an Insurance Ombudsman passes an award up to ₹50 Lakh and the complainant accepts it, within how many days must the insurer comply?", opts: ["15 days", "30 days", "60 days", "90 days"], ans: 1, exp: "Under Insurance Ombudsman Rules, the insurer must comply with an accepted award within 30 days." },
+      { id: "PR03", q: "Why do general insurers pursue Lok Adalat compromises in old MACT Third-Party claims?", opts: ["To avoid paying any compensation", "To save compounding 9%–12% p.a. statutory interest and prolonged litigation cost", "To transfer liability to GIC Re", "Because MACT has no jurisdiction"], ans: 1, exp: "Lok Adalat settlements close long-tail TP claims swiftly, saving years of compounding statutory interest." },
+      { id: "PR04", q: "Which metric best measures pure underwriting profitability before investment income?", opts: ["Gross Written Premium", "Combined Ratio (ICR + Expense Ratio < 100%)", "Solvency Margin", "Market Share"], ans: 1, exp: "A Combined Ratio below 100% signifies an underwriting profit before investment float income." },
+      { id: "PR05", q: "In Co-Insurance business, who collects 100% premium, appoints the surveyor, and recovers shares from followers?", opts: ["IRDAI", "The Lead Insurer", "GIC Re", "The Broker"], ans: 1, exp: "The Lead Insurer administers the policy, settles 100% of admissible claims, and settles proportionate shares with Co-Insurers." },
+      { id: "PR06", q: "Under Section 64UM of the Insurance Act, 1938, above what claim threshold is a licensed Surveyor & Loss Assessor report generally mandatory?", opts: ["₹5,000", "₹20,000", "₹50,000 (or ₹1,00,000 for non-motor as notified by IRDAI)", "₹25 Lakh"], ans: 2, exp: "Sec. 64UM mandates licensed surveyor assessment above prescribed regulatory thresholds before claim settlement." },
+      { id: "PR07", q: "What is 'Anti-Selection' (Adverse Selection) in insurance underwriting?", opts: ["Selecting the best risks", "When high-risk proposers are disproportionately more likely to seek insurance at standard rates", "Random sampling of policies", "Rejecting fraudulent claims"], ans: 1, exp: "Anti-selection occurs when asymmetric information leads higher-risk applicants to buy cover at average rates." },
+      { id: "PR08", q: "What is 'Moral Hazard' in general insurance?", opts: ["Flooding in coastal zones", "Dishonesty or carelessness by an insured because they are protected by insurance", "Short-circuit in wiring", "Currency fluctuation"], ans: 1, exp: "Moral hazard involves intentional inflation of claims, arson, or negligence due to insurance coverage." },
+      { id: "PR09", q: "Why does IRDAI restrict equity investments of general insurers to a maximum of 15%?", opts: ["To reduce stock market volume", "To protect policyholder reserves from market volatility and preserve liquidity/solvency", "Because G-Secs pay higher dividends", "To eliminate corporate bonds"], ans: 1, exp: "Prudent asset-liability matching requires high-grade fixed income (G-Secs/AAA bonds) to back short-tail claim liabilities." },
+      { id: "PR10", q: "When an insurer settles a Motor Own Damage claim and recovers damages from a negligent third-party carrier, which principle applies?", opts: ["Contribution", "Subrogation", "Causa Proxima", "Indemnity"], ans: 1, exp: "Subrogation enables the insurer to recover paid indemnity from the negligent third party." },
+      { id: "PR11", q: "What is the primary purpose of 'Bima Bharosa' (formerly IGMS) operated by IRDAI?", opts: ["Selling motor policies", "Centralized online policyholder grievance redressal & turnaround-time monitoring", "Licensing surveyors", "Collecting reinsurance premium"], ans: 1, exp: "Bima Bharosa tracks all policyholder complaints across insurers and enforces strict IRDAI resolution timelines." },
+      { id: "PR12", q: "In Motor Third-Party claims under Section 166 of the MV Act, what does 'Pay and Recover' order by MACT mean?", opts: ["Insured pays first", "Insurer pays the third-party victim first and recovers the amount from the vehicle owner due to policy breach (e.g., invalid DL)", "Victim pays court fees", "GIC Re pays 100%"], ans: 1, exp: "To protect innocent road victims, MACT directs the insurer to satisfy the award and recover it from the breaching owner." },
+      { id: "PR13", q: "What is 'Under-Insurance' and which clause penalizes it in Fire/Property policies?", opts: ["Over-valuing machinery; Subrogation", "Insuring property for less than its market value; Condition of Average", "Paying premium late; Sec. 64VB", "Buying two policies; Contribution"], ans: 1, exp: "Condition of Average reduces partial loss payouts in the exact proportion of Sum Insured to Market Value." },
+      { id: "PR14", q: "Why is 'Salvage' deducted or taken over by the insurer upon settling a Total Loss claim?", opts: ["To increase GST", "Under the Principle of Indemnity, the insured cannot retain both full IDV/value and damaged remains", "To reward the garage", "For tax exemption"], ans: 1, exp: "Indemnity prevents unjust enrichment; damaged remains belong to the insurer once total loss is paid." },
+      { id: "PR15", q: "Which Indian institution conducts the Licentiate (LBII), Associateship (ABII), and Fellowship (FBII) examinations?", opts: ["NISM", "Insurance Institute of India (III), Mumbai", "IIBF", "ICAI"], ans: 1, exp: "The Insurance Institute of India (III) confers Licentiate, Associateship, and Fellowship insurance qualifications." }
     ]
   };
 
-  /* 7. 4-PANELIST EXECUTIVE INTERVIEW QUESTIONS */
+  /* 7. 4-PANELIST EXECUTIVE INTERVIEW QUESTIONS (8 ROTATING SCENARIOS) */
   const INTERVIEW_QS = [
     {
+      id: "IQ01",
       q: "Chairman & GM Technical ask: BIMA's Health & Motor portfolios have high loss ratios while a large refinery seeks ₹250 Cr cover. How do you balance growth with solvency?",
       opts: [
         { txt: "Cut prices aggressively across all corporate accounts to maximize top-line GWP regardless of ICR.", score: 6 },
@@ -1907,11 +2245,66 @@
       ]
     },
     {
+      id: "IQ02",
       q: "Chief Vigilance Officer & IRDAI Nominee ask: How will you prevent audit paras, MACT interest leakage, and IBNR reserve shortfalls in your zone?",
       opts: [
         { txt: "Mandate pre-acceptance Vahan/IIB/64VB verification, settle clear MACT liability early via Lok Adalat, and maintain 100%+ actuarial IBNR adequacy.", score: 20 },
         { txt: "Delay all claim settlements until Ombudsman or Court orders arrive so cash stays in the bank.", score: 7 },
         { txt: "Reduce IBNR reserves artificially at year-end to show higher short-term accounting profit.", score: 5 }
+      ]
+    },
+    {
+      id: "IQ03",
+      q: "GM Reinsurance & Chief Risk Officer ask: Coastal cyclone exposure is rising across our Industrial All Risk book. How should BIMA structure catastrophe protection?",
+      opts: [
+        { txt: "Retain 100% of coastal mega-risks net to save reinsurance treaty premium.", score: 5 },
+        { txt: "Model PML accurately, utilize Surplus Treaties + Facultative placements per risk, and purchase Catastrophe Excess-of-Loss (Cat XoL) protection.", score: 20 },
+        { txt: "Cancel all existing fire policies mid-term without returning unearned premium.", score: 6 }
+      ]
+    },
+    {
+      id: "IQ04",
+      q: "Chairman & Chief Digital Officer ask: Agents are complaining about strict Sec. 64VB and NCB verification slowing down motor renewals. What is your stand?",
+      opts: [
+        { txt: "Allow cover notes on post-dated cheques for top agents so top-line targets are met.", score: 4 },
+        { txt: "Never compromise Sec. 64VB or IIB NCB checks; deploy instant UPI/API verification so compliant policies are issued in seconds with zero audit leakage.", score: 20 },
+        { txt: "Approve all NCB claims at 50% automatically and verify them only if a claim occurs.", score: 7 }
+      ]
+    },
+    {
+      id: "IQ05",
+      q: "IRDAI Nominee & Chief Actuary ask: BIMA's Combined Ratio is 106%, yet Treasury Investment Float is generating strong G-Sec yields. How do you view this?",
+      opts: [
+        { txt: "Relax underwriting discipline because investment income will always subsidize underwriting losses.", score: 6 },
+        { txt: "Target a Combined Ratio strictly below 100% through disciplined risk selection & expense control so investment float becomes pure net profit and solvency cushion.", score: 20 },
+        { txt: "Shift 50% of policyholder reserves into speculative small-cap equities to chase higher yield.", score: 4 }
+      ]
+    },
+    {
+      id: "IQ06",
+      q: "Chief Vigilance Officer asks: A regional branch bypassed pre-inspection on a break-in commercial fleet and backdated a cover note after an accident. What action do you take?",
+      opts: [
+        { txt: "Regularize the backdated cover note quietly to maintain branch morale.", score: 3 },
+        { txt: "Repudiate the void/fraudulent claim, refer the vigilance lapse for accountability, and enforce geo-tagged timestamped break-in video locks in Core OS.", score: 20 },
+        { txt: "Pay 50% on non-standard basis without reporting the backdating.", score: 6 }
+      ]
+    },
+    {
+      id: "IQ07",
+      q: "GM Technical asks: A warehouse insured for ₹3 Cr suffers a ₹50 Lakh flood loss, but actual stock at risk is ₹6 Cr. How do you guide your claims team?",
+      opts: [
+        { txt: "Pay the full ₹50 Lakh because it is below the ₹3 Cr Sum Insured.", score: 7 },
+        { txt: "Apply Condition of Average (₹50L × 3 Cr ÷ 6 Cr = ₹25 Lakh less policy excess) transparently and advise the client to enhance Sum Insured.", score: 20 },
+        { txt: "Reject the entire claim on grounds of under-insurance.", score: 8 }
+      ]
+    },
+    {
+      id: "IQ08",
+      q: "Chairman asks: As you step into higher leadership at BIMA, what is your #1 strategic priority for sustainable market leadership?",
+      opts: [
+        { txt: "Maximize GWP growth at any cost even if Solvency dips below 1.50x.", score: 5 },
+        { txt: "Protect IRDAI Solvency well above 1.75x, achieve Combined Ratio < 100%, digitize 64VB/fraud controls, and uphold ethical policyholder service.", score: 20 },
+        { txt: "Focus solely on short-term quarterly profit by under-reserving IBNR.", score: 4 }
       ]
     }
   ];
@@ -1972,6 +2365,11 @@
     riNetCap: 25,
     stamped: false,
     ombDone: [],
+    seenDockets: [],
+    seenVisitors: [],
+    seenExamQs: { LBII: [], ABII: [], FBII: [], PROMO: [] },
+    seenInterviewQs: [],
+    milestonesUnlocked: [],
     equityAlloc: 12,
     ibnrBuffer: 100
   };
@@ -1994,6 +2392,11 @@
       deptExp: state.deptExp,
       fyLog: state.fyLog,
       ombDone: state.ombDone,
+      seenDockets: state.seenDockets,
+      seenVisitors: state.seenVisitors,
+      seenExamQs: state.seenExamQs,
+      seenInterviewQs: state.seenInterviewQs,
+      milestonesUnlocked: state.milestonesUnlocked,
       equityAlloc: state.equityAlloc,
       ibnrBuffer: state.ibnrBuffer
     };
@@ -2041,6 +2444,11 @@
     state.deptExp = Object.assign({ Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 }, data.deptExp || {});
     state.fyLog = Array.isArray(data.fyLog) ? data.fyLog : [];
     state.ombDone = Array.isArray(data.ombDone) ? data.ombDone : [];
+    state.seenDockets = Array.isArray(data.seenDockets) ? data.seenDockets : [];
+    state.seenVisitors = Array.isArray(data.seenVisitors) ? data.seenVisitors : [];
+    state.seenExamQs = Object.assign({ LBII: [], ABII: [], FBII: [], PROMO: [] }, data.seenExamQs || {});
+    state.seenInterviewQs = Array.isArray(data.seenInterviewQs) ? data.seenInterviewQs : [];
+    state.milestonesUnlocked = Array.isArray(data.milestonesUnlocked) ? data.milestonesUnlocked : [];
     state.equityAlloc = Number(data.equityAlloc) || 12;
     state.ibnrBuffer = Number(data.ibnrBuffer) || 100;
     return true;
@@ -2072,16 +2480,53 @@
   }
 
   function buildShiftQueue() {
-    const maxTier = state.scale >= 5 ? 3 : (state.scale >= 2 ? 3 : 2);
-    const pool = DOCKETS.filter((d) => d.tier <= maxTier);
-    const prevId = state.cur ? state.cur.id : null;
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    if (shuffled.length > 1 && shuffled[0].id === prevId) {
-      const tmp = shuffled[0];
-      shuffled[0] = shuffled[1];
-      shuffled[1] = tmp;
+    // Tier mapping aligned with Cadre Financial Authority:
+    // AO/AM (0-1) -> Tier 1 | DM/MGR/CM (2-4) -> Tier 2 (+ Tier 1) | DGM/GM/ED/CMD (5-8) -> Tier 3 (+ Tier 2)
+    let pool;
+    if (state.scale <= 1) {
+      pool = DOCKETS.filter((d) => d.tier === 1);
+    } else if (state.scale <= 4) {
+      pool = DOCKETS.filter((d) => d.tier === 2 || d.tier === 1);
+    } else {
+      pool = DOCKETS.filter((d) => d.tier === 3 || d.tier === 2);
     }
-    state.shiftQueue = shuffled.slice(0, 4);
+
+    const usedSet = new Set(state.seenDockets || []);
+    const usedVisitorsSet = new Set(state.seenVisitors || []);
+    const unseen = pool.filter((d) => !usedSet.has(d.id));
+    const preferred = unseen.length >= 4 ? unseen : [...unseen, ...pool.filter((d) => usedSet.has(d.id))];
+
+    // Fisher-Yates shuffle
+    const arr = [...preferred];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+
+    // Prioritize primary cadre tier first, then fill 4 unique dockets
+    const primaryTier = state.scale <= 1 ? 1 : (state.scale <= 4 ? 2 : 3);
+    const sortedByCadre = [
+      ...arr.filter((d) => d.tier === primaryTier),
+      ...arr.filter((d) => d.tier !== primaryTier)
+    ];
+
+    const picked = [];
+    const pickedBaseIds = new Set();
+    for (const item of sortedByCadre) {
+      if (picked.length >= 4) break;
+      if (pickedBaseIds.has(item.id)) continue;
+      if (state.cur && state.cur.id === item.id && picked.length === 0) continue;
+      pickedBaseIds.add(item.id);
+      const docInstance = personalizeDocket(item, usedSet, usedVisitorsSet);
+      picked.push(docInstance);
+      usedSet.add(item.id);
+      usedSet.add(docInstance.id);
+    }
+
+    // Keep last 40 seen IDs so players enjoy deep variety across all 9 cadres
+    state.seenDockets = Array.from(usedSet).slice(-60);
+    state.seenVisitors = Array.from(usedVisitorsSet).slice(-32);
+    state.shiftQueue = picked;
     state.qtr = 0;
   }
 
@@ -2230,6 +2675,51 @@
     }, 450);
   }
 
+  function triggerMilestoneCelebration(key, title, subtitle, detailsHtml) {
+    if (state.milestonesUnlocked.includes(key)) return;
+    state.milestonesUnlocked.push(key);
+    saveCareer();
+    $("ms-head").textContent = title;
+    $("ms-body").innerHTML = `
+      <div style="background:linear-gradient(135deg,rgba(217,155,38,0.25),rgba(15,23,42,0.95)); border:1.5px solid var(--gold-lt); border-radius:10px; padding:12px; text-align:center;">
+        <div style="font-size:14px; font-weight:900; color:var(--gold-lt);">${subtitle}</div>
+        <div style="font-size:11.5px; color:#f8fafc; margin-top:6px; line-height:1.45;">${detailsHtml}</div>
+      </div>
+      <button class="btn-primary" id="btn-ms-ack" type="button">Continue Leading BIMA ▶</button>
+    `;
+    $("modal-milestone").classList.add("open");
+    $("btn-ms-ack").onclick = () => $("modal-milestone").classList.remove("open");
+    SoundFX.chime();
+  }
+
+  function checkTurnaroundMilestones() {
+    const comb = +(state.icr + state.expRatio).toFixed(1);
+    if (state.solv >= 1.50) {
+      triggerMilestoneCelebration(
+        "SOLVENCY_150",
+        "🛡️ IRDAI STATUTORY SOLVENCY RESTORED!",
+        "BIMA Exits Watchlist — Solvency Crossed 1.50x Statutory Floor!",
+        `Under <strong>${officerDisplay()}</strong> (${CADRES[state.scale].title}), BIMA Corp. Ltd. has restored IRDAI Solvency to <strong>${state.solv.toFixed(2)}x</strong> and upgraded from <em>C - Watchlist</em> to <strong>A - Compliant</strong>.`
+      );
+    }
+    if (state.solv >= 1.75 && comb <= 102) {
+      triggerMilestoneCelebration(
+        "AAA_LEADER",
+        "🏆 NO. 1 INDUSTRY BENCHMARK — AAA MARKET LEADER!",
+        "BIMA Corp. Ltd. Rated 'AAA - Leader' Across Indian General Insurance!",
+        `<strong>GDPI:</strong> ₹${state.gwp.toLocaleString("en-IN")} Cr • <strong>ICR:</strong> ${state.icr.toFixed(1)}% • <strong>Combined Ratio:</strong> ${comb}% • <strong>Solvency:</strong> ${state.solv.toFixed(2)}x.<br/>Your underwriting and reinsurance discipline has turned BIMA into India's top-performing insurer!`
+      );
+    }
+    if (state.scale === 8 && state.solv >= 1.75 && comb <= 102) {
+      triggerMilestoneCelebration(
+        "SUPREME_CMD_NO1",
+        "👑 SUPREME TURNAROUND COMPLETE — CMD & NO. 1 INSURER!",
+        `${officerDisplay()} — Chairman-cum-Managing Director of India's No. 1 Insurer!`,
+        `You rose from <strong>Administrative Officer (AO)</strong> to <strong>CMD</strong> while rescuing BIMA from financial distress to <strong>AAA - Leader</strong> standing. You may continue leading macro Boardroom decisions or share your achievement!`
+      );
+    }
+  }
+
   function stampDocket(action) {
     if (state.stamped) return;
     const verifiedCount = state.checks.filter(Boolean).length;
@@ -2284,6 +2774,7 @@
     $("btn-next").textContent = state.qtr < 3 ? "Next Quarter Docket ▶" : "Complete FY & Annual Audit ▶";
     updateHUD();
     saveCareer();
+    checkTurnaroundMilestones();
   }
 
   /* 10. ANNUAL STATUTORY AUDIT & POST-SHIFT BII EXAM */
@@ -2373,7 +2864,28 @@
   }
 
   function runQuiz(bankKey, isPromo) {
-    const qs = EXAMS[bankKey];
+    const fullBank = EXAMS[bankKey] || [];
+    if (!state.seenExamQs) state.seenExamQs = { LBII: [], ABII: [], FBII: [], PROMO: [] };
+    const seenIds = new Set(state.seenExamQs[bankKey] || []);
+
+    let unseenPool = fullBank.filter((item) => !seenIds.has(item.id));
+    if (unseenPool.length < 5) {
+      // Reset cycle only after all 15 unique questions for that tier have been attempted
+      seenIds.clear();
+      unseenPool = [...fullBank];
+    }
+
+    // Fisher-Yates shuffle on unseen questions and pick 5 non-repeating questions
+    const shuffled = [...unseenPool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const qs = shuffled.slice(0, 5);
+    qs.forEach((qItem) => seenIds.add(qItem.id));
+    state.seenExamQs[bankKey] = Array.from(seenIds);
+    saveCareer();
+
     let qIdx = 0;
     const answers = [];
 
@@ -2439,12 +2951,29 @@
   }
 
   function startInterview() {
+    if (!Array.isArray(state.seenInterviewQs)) state.seenInterviewQs = [];
+    const seenIntSet = new Set(state.seenInterviewQs);
+    let unseenInt = INTERVIEW_QS.filter((q) => !seenIntSet.has(q.id));
+    if (unseenInt.length < 2) {
+      seenIntSet.clear();
+      unseenInt = [...INTERVIEW_QS];
+    }
+    const shuffledInt = [...unseenInt];
+    for (let i = shuffledInt.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledInt[i], shuffledInt[j]] = [shuffledInt[j], shuffledInt[i]];
+    }
+    const sessionQs = shuffledInt.slice(0, 2);
+    sessionQs.forEach((q) => seenIntSet.add(q.id));
+    state.seenInterviewQs = Array.from(seenIntSet);
+    saveCareer();
+
     let iIdx = 0;
     let panelMarks = 0;
     const nextCad = CADRES[state.scale + 1];
 
     function renderPanelQ() {
-      const iq = INTERVIEW_QS[iIdx];
+      const iq = sessionQs[iIdx];
       $("bii-head").textContent = `🎙️ 4-PANELIST EXECUTIVE INTERVIEW BOARD — FOR ${nextCad.code}`;
       $("bii-body").innerHTML = `
         <div class="panel-grid">
@@ -2461,7 +2990,7 @@
           panelMarks += Number(b.dataset.s);
           SoundFX.beep();
           iIdx++;
-          if (iIdx < INTERVIEW_QS.length) renderPanelQ();
+          if (iIdx < sessionQs.length) renderPanelQ();
           else finishInterview();
         };
       });
@@ -2479,6 +3008,22 @@
         loadCase(0);
         saveCareer();
         SoundFX.chime();
+        if (state.scale === 5) {
+          triggerMilestoneCelebration(
+            "HQ_BOARDROOM",
+            "🏛️ HEAD OFFICE EXECUTIVE BOARDROOM UNLOCKED!",
+            `Promoted to ${CADRES[state.scale].title}`,
+            `Welcome to BIMA Corporate Head Office! You now command <strong>${CADRES[state.scale].auth}</strong> signing authority, Catastrophe XoL Treaties, and national portfolio strategy.`
+          );
+        } else if (state.scale === 8) {
+          triggerMilestoneCelebration(
+            "CMD_APPOINTMENT",
+            "👑 APPOINTED CHAIRMAN-CUM-MANAGING DIRECTOR (CMD)!",
+            `${officerDisplay()} Assumes Supreme Command of BIMA Corp. Ltd.!`,
+            `With <strong>FBII</strong> credentials, clean statutory audits, and Boardroom mastery, you now hold <strong>Unlimited Board Power</strong>. Push BIMA's Solvency ≥ 1.75x and Combined Ratio ≤ 102% to seal <strong>AAA - Leader</strong> No. 1 status!`
+          );
+        }
+        checkTurnaroundMilestones();
       }
       $("bii-head").textContent = `🏅 PROMOTION BOARD RESULT — INTERVIEW SCORE: ${avgOutOf20}/20`;
       $("bii-body").innerHTML = `
@@ -2645,6 +3190,11 @@
     state.deptExp = { Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 };
     state.fyLog = [];
     state.ombDone = [];
+    state.seenDockets = [];
+    state.seenVisitors = [];
+    state.seenExamQs = { LBII: [], ABII: [], FBII: [], PROMO: [] };
+    state.seenInterviewQs = [];
+    state.milestonesUnlocked = [];
     SoundFX.init();
     SoundFX.chime();
     $("modal-intro").classList.remove("open");
@@ -2794,6 +3344,7 @@
 
   $("btn-codex").addEventListener("click", () => openCodexModal(null));
   $("btn-cls-codex").addEventListener("click", () => $("modal-codex").classList.remove("open"));
+  $("btn-cls-ms").addEventListener("click", () => $("modal-milestone").classList.remove("open"));
 
   document.body.addEventListener("click", (e) => {
     if (e.target && e.target.dataset && e.target.dataset.codex) {
