@@ -1155,6 +1155,249 @@
     .exp-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .exp-pill { background: #081222; border: 1px solid #334155; border-radius: 99px; padding: 3px 8px; font-size: 10px; font-weight: 800; }
 
+    
+    /* MARKET-GRADE POLISH: AFFORDANCE CALLOUTS, METRIC DELTAS & DEBRIEF */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), 0 6px 14px rgba(0, 0, 0, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0), 0 6px 14px rgba(0, 0, 0, 0.55); }
+    }
+    .desk-monitor.guide-pulse .mon-bezel {
+      animation: softPulse 1.8s infinite;
+      border-color: #38bdf8;
+    }
+    .desk-docket.guide-pulse {
+      animation: softPulse 1.8s infinite;
+      border-color: #f59e0b;
+    }
+    .prop-badge {
+      position: absolute;
+      top: -11px;
+      right: 6px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 6.8px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 99px;
+      border: 1px solid #bae6fd;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+    }
+    .delta-toast {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      z-index: 85;
+      background: rgba(9, 19, 36, 0.96);
+      border: 1.5px solid var(--gold-lt);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #f8fafc;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .delta-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .d-pos { color: #4ade80; }
+    .d-neg { color: #f87171; }
+    .check-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #081222;
+      border: 1px solid #264069;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .debrief-strip {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .first-turn-tip {
+      position: absolute;
+      top: 8px;
+      right: 3%;
+      background: rgba(11, 25, 46, 0.95);
+      border: 1.5px solid #38bdf8;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #e0f2fe;
+      z-index: 14;
+      max-width: 270px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .first-turn-tip.show { display: block; }
+
+    
+    /* VISUAL POLISH & EARNABLE DESK TROPHIES */
+    .wall-window {
+      position: absolute;
+      right: 11%;
+      top: 34%;
+      width: clamp(68px, 11vw, 118px);
+      height: 40%;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #fef3c7 100%);
+      border: 3px solid #5c3317;
+      border-radius: 4px;
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.7), 0 3px 8px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .wall.hq-mode .wall-window {
+      background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 60%, #f59e0b 140%);
+      border-color: var(--gold);
+    }
+    .win-pane-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: #5c3317;
+    }
+    .win-pane-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #5c3317;
+    }
+    .wall.hq-mode .win-pane-h, .wall.hq-mode .win-pane-v {
+      background: var(--gold);
+    }
+
+    /* Wall Certification Plaques (LBII / ABII / FBII) */
+    .cert-rack {
+      position: absolute;
+      left: 20%;
+      bottom: 24%;
+      display: flex;
+      gap: 6px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .cert-plaque {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #92400e;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: clamp(6px, 0.85vw, 7.5px);
+      font-weight: 900;
+      color: #78350f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      display: none;
+      align-items: center;
+      gap: 3px;
+    }
+    .cert-plaque.earned {
+      display: inline-flex;
+      animation: badgePop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes badgePop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Desk Brass Banker Lamp */
+    .desk-lamp {
+      position: absolute;
+      left: 48.2%;
+      bottom: 34%;
+      width: 22px;
+      height: 44px;
+      z-index: 16;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lamp-shade {
+      width: 22px;
+      height: 11px;
+      background: linear-gradient(180deg, #15803d, #065f46);
+      border: 1.5px solid #fde047;
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 0 6px 14px rgba(253, 224, 71, 0.45);
+    }
+    .lamp-stem {
+      width: 3px;
+      height: 24px;
+      background: linear-gradient(90deg, #fde047, #b45309);
+    }
+    .lamp-base {
+      width: 14px;
+      height: 5px;
+      border-radius: 3px;
+      background: #92400e;
+      border: 1px solid #fde047;
+    }
+
+    /* Earnable Desk Trophy Shelf (Clean Audit Shield, Solvency Star, AAA Leader Cup, CMD Gavel) */
+    .trophy-shelf {
+      position: absolute;
+      left: 2%;
+      bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    .trophy-item {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: clamp(6.8px, 0.9vw, 8.2px);
+      font-weight: 900;
+      color: var(--gold-lt);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      gap: 3px;
+    }
+    .trophy-item.unlocked {
+      display: inline-flex;
+      animation: badgePop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .trophy-item.gold-glow {
+      background: linear-gradient(135deg, #78350f, #b45309);
+      border-color: #fef08a;
+      color: #fef08a;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+    }
+
+    /* Tactile Button Hover & Press Polish */
+    .btn-hud:hover, .btn-act:hover, .btn-primary:hover, .st-btn:hover {
+      filter: brightness(1.08);
+    }
+    .st-btn:active {
+      transform: scale(0.96);
+    }
+
     /* RESPONSIVE PORTRAIT & SMALL SCREEN ADJUSTMENTS */
     @media (max-width: 640px) {
       .wall { height: 64%; }
@@ -1166,12 +1409,13 @@
       .wall-clock { width: 46px; height: 46px; min-width: 46px; min-height: 46px; }
       .visitor-wrap { left: 21%; }
       .speech-bubble { left: calc(21% + clamp(82px, 14vw, 110px)); right: 2%; bottom: 8px; padding: 6px 9px; }
-      .pw-stack { display: none; }
+      .pw-stack, .desk-lamp, .wall-window { display: none; }
     }
   </style>
 </head>
 <body>
 <div id="app">
+  <div class="delta-toast" id="delta-toast"></div>
   <!-- TOP CORPORATE & CAREER HUD -->
   <header class="hud">
     <div class="hud-row1">
@@ -1223,6 +1467,7 @@
     <section class="wall" id="cabin-wall">
       <div class="wall-fascia" id="wall-fascia">BHARATIYA INSURANCE &amp; MUTUAL ASSURANCE CORP. LTD. (BIMA) • MUMBAI REGIONAL OFFICE-I</div>
       <div class="boardroom-badge" id="boardroom-badge">🏛️ HEAD OFFICE EXECUTIVE BOARDROOM • MACRO STRATEGY &amp; TREATIES</div>
+      <div class="first-turn-tip" id="first-turn-tip">💡 <strong>Quick Guide:</strong> 1) Tap <strong>Manila Docket</strong> to read papers → 2) Tap <strong>Computer Screen</strong> to run 2+ checks → 3) Pick a <strong>Stamp</strong>! <span id="cls-tip" style="color:#fde047;text-decoration:underline;cursor:pointer;margin-left:4px;">Got it</span></div>
 
       <!-- Left Proportional Cabin Door -->
       <div class="cabin-door">
@@ -1267,10 +1512,10 @@
         </div>
 
         <div class="w-frame cal-box">
-          <div class="cal-hdr">BIMA CORP. LTD.<br/>DECEMBER 2026</div>
-          <div class="cal-grid">
+          <div class="cal-hdr" id="cal-hdr">BIMA CORP. LTD.<br/>FY-1 • Q1 (APR-JUN)</div>
+          <div class="cal-grid" id="cal-grid">
             <div class="cal-day-lbl">S</div><div class="cal-day-lbl">M</div><div class="cal-day-lbl">T</div><div class="cal-day-lbl">W</div><div class="cal-day-lbl">T</div><div class="cal-day-lbl">F</div><div class="cal-day-lbl">S</div>
-            <div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div><div class="cal-today">5</div>
+            <div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div><div class="cal-today" id="cal-q-mark">5</div>
             <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
             <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
             <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
@@ -1288,6 +1533,17 @@
             <div class="clk-pin"></div>
           </div>
         </div>
+      </div>
+
+      <div class="wall-window" aria-hidden="true">
+        <div class="win-pane-h"></div>
+        <div class="win-pane-v"></div>
+      </div>
+
+      <div class="cert-rack" aria-label="Earned BII Certifications">
+        <div class="cert-plaque" id="wall-cert-LBII">📜 LBII CERTIFIED</div>
+        <div class="cert-plaque" id="wall-cert-ABII">🎖️ ABII ASSOCIATE</div>
+        <div class="cert-plaque" id="wall-cert-FBII">🏅 FBII FELLOW</div>
       </div>
 
       <div class="wainscot"></div>
@@ -1336,7 +1592,7 @@
           <div class="mon-screen">
             <div class="mon-title">BIMA CORE v4.2</div>
             <div class="mon-sub">64VB • VAHAN • REINSURANCE</div>
-            <div class="mon-btn">CLICK TO VERIFY</div>
+            <div class="mon-btn">TAP SCREEN TO OPEN ▶</div>
           </div>
           <div class="mon-brand">BIMA CORP. IT SYSTEMS</div>
         </div>
@@ -1346,7 +1602,7 @@
 
       <!-- Band 4: Far-Right 4-Slot Wooden Rubber Stamp Tray -->
       <div class="stamp-tray" id="desk-stamp-tray" title="Tap to stamp docket">
-        <div class="tray-lbl">RUBBER STAMP TRAY</div>
+        <div class="tray-lbl">TAP TO STAMP</div>
         <div class="tray-slots">
           <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#22c55e;"></div></div>
           <div class="st-peg"><div class="st-knob"></div><div class="st-pad" style="background:#f59e0b;"></div></div>
@@ -1355,7 +1611,20 @@
         </div>
       </div>
 
+      <div class="desk-lamp" aria-hidden="true">
+        <div class="lamp-shade"></div>
+        <div class="lamp-stem"></div>
+        <div class="lamp-base"></div>
+      </div>
+
       <div class="desk-edge"></div>
+
+      <div class="trophy-shelf" id="trophy-shelf" aria-label="Earned Desk Trophies">
+        <div class="trophy-item" id="tr-audit" title="Earned by completing a 4/4 Clean Statutory Audit">🛡️ CLEAN AUDIT (<span id="tr-audit-cnt">0</span>)</div>
+        <div class="trophy-item" id="tr-solv" title="Earned when IRDAI Solvency reaches 1.50x+">⚖️ 1.50x SOLVENT</div>
+        <div class="trophy-item gold-glow" id="tr-aaa" title="Earned when BIMA reaches AAA - Leader No. 1 status">🏆 NO. 1 AAA LEADER</div>
+        <div class="trophy-item gold-glow" id="tr-cmd" title="Earned upon appointment as Chairman-cum-Managing Director">👑 CMD COMMAND</div>
+      </div>
       <div class="creator-plaque">
         © Conceptualized, Designed &amp; Owned by <strong>Datta Survase</strong> <span>• dattasurvase13@gmail.com</span>
       </div>
@@ -1467,7 +1736,11 @@
         <div id="ri-calc-out" style="margin-top:4px; font-weight:800; color:#86efac;"></div>
       </div>
 
-      <div style="font-size:10.5px; font-weight:900; color:var(--gold-lt);">SELECT WOODEN STAMP DECISION (Requires at least 2 Server Checks):</div>
+      <div class="check-meter">
+        <span>🔍 Portal Verification Progress: <strong id="check-count-lbl" style="color:#fde047;">0 / 3 Checked</strong> (Min 2 required)</span>
+        <span id="check-ready-pill" style="color:#fca5a5;">⏳ Verify 2 Tabs First</span>
+      </div>
+      <div style="font-size:10.5px; font-weight:900; color:var(--gold-lt);">SELECT WOODEN STAMP DECISION:</div>
       <div class="stamp-grid">
         <button class="st-btn st-app" data-act="APPROVE" type="button">✅ APPROVE / PASS</button>
         <button class="st-btn st-adj" data-act="ADJUST" type="button">⚖️ ADJUST (IMT / AVG)</button>
@@ -2309,7 +2582,7 @@
     }
   ];
 
-  /* 8. BIMA BHAROSA, OMBUDSMAN & MACT LITIGATION CASES */
+  /* 8. EXPANDED BIMA BHAROSA, OMBUDSMAN & MACT LITIGATION BANK (9 CASES IN ROTATING BATCHES) */
   const OMB_CASES = [
     {
       id: "OMB-2026-411",
@@ -2337,12 +2610,67 @@
         { label: "🚫 Maintain Repudiation & Submit NHAI FASTag Evidence to Ombudsman", ok: true, msg: "Fraud Defeated! Documentary FASTag evidence upheld BIMA's repudiation and saved ₹11 Lakh." },
         { label: "💸 Pay 75% Non-Standard Settlement to close Bima Bharosa ticket", ok: false, msg: "Vigilance Audit Para! Paying a proven fraudulent claim violates anti-fraud controls." }
       ]
+    },
+    {
+      id: "MACT-2024-512",
+      title: "MACT Commercial Vehicle — Expired Permit 'Pay & Recover' Plea (₹14.00 Lakh)",
+      desc: "Insured goods carrier caused third-party injury while operating outside its state route permit. Under MV Act Sec. 149/150, victim cannot be denied compensation, but insurer has statutory breach defence.",
+      opts: [
+        { label: "⚖️ Satisfy Award & Seek MACT 'Pay and Recover' Order Against Vehicle Owner", ok: true, msg: "Legally Sound! Protects the road victim while securing judicial recovery rights against the breaching owner." },
+        { label: "🚫 Refuse to pay victim at MACT despite statutory Third-Party mandate", ok: false, msg: "MACT imposed heavy costs! Third-party victims are protected first with Pay & Recover rights." }
+      ]
+    },
+    {
+      id: "OMB-2026-618",
+      title: "Insurance Ombudsman — Proportionate Room Rent Deduction Dispute (₹1.85 Lakh)",
+      desc: "Health insured opted for a ₹12,000/day Deluxe Suite when policy room-rent cap was ₹5,000/day (1% of ₹5L SI). Hospital billed ₹3.20L including surgeon/OT charges linked to room category.",
+      opts: [
+        { label: "⚖️ Uphold Proportionate Deduction (5/12ths) on Associate Medical Charges per Policy Terms", ok: true, msg: "Ombudsman Upheld BIMA! Clear tariff/policy room-rent proportionate clause was transparently applied." },
+        { label: "💸 Waive policy room-rent cap arbitrarily without endorsement", ok: false, msg: "Claims Leakage! Unexplained waiver of policy sub-limits invites internal audit observation." }
+      ]
+    },
+    {
+      id: "BB-2026-733",
+      title: "Bima Bharosa Delay Alert — Salvage & RC Cancellation Pending (₹6.40 Lakh)",
+      desc: "Motor Total Loss claim (IDV ₹6.50L, Wreck Value ₹1.10L) is pending 45 days because insured has not cancelled Vahan RC or handed over wreck.",
+      opts: [
+        { label: "📋 Issue Net-of-Salvage Offer (₹5.39L after ₹1k excess) Upon Vahan RC Cancellation", ok: true, msg: "Clean Total Loss Closure! Prevents stolen-identity vehicle cloning and closes Bima Bharosa TAT." },
+        { label: "✅ Release full ₹6.50L IDV without collecting wreck or cancelling RC", ok: false, msg: "Serious Vigilance Breach! Leaving active RC with wreck risks fraudulent re-registration." }
+      ]
+    },
+    {
+      id: "MACT-2022-304",
+      title: "MACT Tribunal — Fake Driving Licence Verified on SARATHI (₹22.00 Lakh)",
+      desc: "SARATHI RTO verification proved the offending truck driver's licence was fake on the accident date. Owner knew the driver had no valid licence.",
+      opts: [
+        { label: "🛡️ File SARATHI RTO Certificate & Seek Complete Exoneration / Pay & Recover", ok: true, msg: "Strong Legal Defence! Authenticated SARATHI evidence established willful owner breach." },
+        { label: "🤝 Concede 100% insurer liability without filing RTO verification", ok: false, msg: "Unnecessary ₹22L Loss! Failing to adduce verified SARATHI breach evidence hurts TP ICR." }
+      ]
+    },
+    {
+      id: "OMB-2026-845",
+      title: "Insurance Ombudsman — Non-Compliance Warning on 30-Day Award (₹2.90 Lakh)",
+      desc: "Complainant accepted an Ombudsman award 24 days ago. Only 6 days remain before the mandatory 30-day compliance deadline under Insurance Ombudsman Rules.",
+      opts: [
+        { label: "⚡ Execute Immediate NEFT Payment Today & Upload Compliance Proof", ok: true, msg: "100% Regulatory Compliance! Paid within 30-day statutory window with zero penal interest." },
+        { label: "⏳ Hold payment until next financial quarter for cash-flow optics", ok: false, msg: "IRDAI Penal Interest Triggered! Breaching the 30-day Ombudsman award timeline draws regulatory action." }
+      ]
+    },
+    {
+      id: "BB-2026-991",
+      title: "Bima Bharosa — Marine Cargo Wet Damage & Subrogation Notice (₹8.75 Lakh)",
+      desc: "Consignee filed a grievance for wet-damaged pharmaceutical cartons delivered by a road carrier with a qualified/damaged Lorry Receipt (LR).",
+      opts: [
+        { label: "✅ Settle ₹8.75L Cargo Claim & Issue Statutory Carrier Notice for Subrogation Recovery", ok: true, msg: "Dual Win! Policyholder satisfied promptly while preserving BIMA's subrogation recovery from the carrier." },
+        { label: "🚫 Reject cargo claim because carrier caused the damage", ok: false, msg: "Wrongful Rejection! Insurer must indemnify the insured first and then recover via Subrogation." }
+      ]
     }
   ];
 
   /* 9. GAME STATE & PERSISTENT CAREER STORAGE */
   const SAVE_KEY = "bima_career_save_v1";
   const state = {
+    playerId: "",
     officer: "",
     salutation: "",
     scale: 0,
@@ -2356,6 +2684,7 @@
     expRatio: 21.6,
     solv: 1.08,
     totalCleared: 0,
+    cleanAudits: 0,
     deptExp: { Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 },
     fyLog: [],
     shiftQueue: [],
@@ -2376,6 +2705,7 @@
 
   function encodeSaveCode() {
     const payload = {
+      playerId: ensurePlayerId(),
       officer: state.officer,
       salutation: state.salutation,
       scale: state.scale,
@@ -2389,6 +2719,7 @@
       expRatio: state.expRatio,
       solv: state.solv,
       totalCleared: state.totalCleared,
+      cleanAudits: state.cleanAudits,
       deptExp: state.deptExp,
       fyLog: state.fyLog,
       ombDone: state.ombDone,
@@ -2421,14 +2752,58 @@
 
   function saveCareer() {
     if (!state.officer) return;
+    ensurePlayerId();
     try {
       localStorage.setItem(SAVE_KEY, encodeSaveCode());
     } catch (e) {}
+    syncPlayerSheet();
   }
+
+  const TELEMETRY_URL = "https://script.google.com/macros/s/AKfycbwEOjox4Nfx26gxdVM0_K9oAd-vyUTrwCbqU7g5YKj84n5cW36OzaKUzWxFKlotXt3g/exec";
+
+  function ensurePlayerId() {
+    if (!state.playerId) {
+      const slug = (state.officer || "OFF").replace(/[^A-Z0-9]/g, "").slice(0, 10) || "OFF";
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      state.playerId = `${slug}-${Date.now().toString(36).toUpperCase()}-${rand}`;
+    }
+    return state.playerId;
+  }
+
+  function syncPlayerSheet() {
+    if (!TELEMETRY_URL || !state.officer) return;
+    try {
+      const cad = CADRES[state.scale] || CADRES[0];
+      const comb = +(state.icr + state.expRatio).toFixed(1);
+      const payload = {
+        playerId: ensurePlayerId(),
+        officer: officerDisplay(),
+        rankTitle: `${cad.code} — ${cad.title}`,
+        scale: state.scale,
+        fy: state.fy,
+        dpc: state.dpc,
+        solv: `${state.solv.toFixed(2)}x`,
+        comb: `${comb}%`,
+        totalCleared: state.totalCleared || 0,
+        cleanAudits: state.cleanAudits || 0,
+        bii: state.earned && state.earned.length ? state.earned.join(" -> ") : "None"
+      };
+      fetch(TELEMETRY_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
 
   function applyCareerData(data) {
     if (!data || !data.officer) return false;
+    state.playerId = data.playerId || "";
     state.officer = String(data.officer).toUpperCase();
+    ensurePlayerId();
     state.salutation = data.salutation || "";
     state.scale = Math.min(CADRES.length - 1, Math.max(0, Number(data.scale) || 0));
     state.fy = Math.max(1, Number(data.fy) || 1);
@@ -2441,6 +2816,7 @@
     state.expRatio = Number(data.expRatio) || 21.6;
     state.solv = Number(data.solv) || 1.08;
     state.totalCleared = Number(data.totalCleared) || 0;
+    state.cleanAudits = Number(data.cleanAudits) || 0;
     state.deptExp = Object.assign({ Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 }, data.deptExp || {});
     state.fyLog = Array.isArray(data.fyLog) ? data.fyLog : [];
     state.ombDone = Array.isArray(data.ombDone) ? data.ombDone : [];
@@ -2530,17 +2906,26 @@
     state.qtr = 0;
   }
 
-  function renderVisitorSVG(d) {
+  function renderVisitorSVG(d, mood = "neutral") {
     const hair = d.hair || "#1e293b";
     const coat = d.coat || "#2563eb";
+    const mouth = mood === "happy"
+      ? `<path d="M48 46 Q55 54 62 46" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      : (mood === "stern"
+        ? `<path d="M49 50 Q55 45 61 50" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>`
+        : `<path d="M49 47 Q55 51 61 47" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+    const tie = d.tier === 3
+      ? `<polygon points="53,68 57,68 58,82 55,86 52,82" fill="#d99b26"/>`
+      : "";
     return `<ellipse cx="55" cy="94" rx="36" ry="18" fill="#0f172a"/>
       <path d="M24 94 C24 68, 86 68, 86 94 Z" fill="${coat}"/>
       <path d="M47 68 L55 82 L63 68 Z" fill="#f8fafc"/>
+      ${tie}
       <rect x="47" y="54" width="16" height="16" rx="6" fill="#eab68c"/>
       <circle cx="55" cy="40" r="20" fill="#f1c29b"/>
       <path d="M35 38 C35 18, 75 18, 75 38 C75 26, 35 26, 35 38 Z" fill="${hair}"/>
       <circle cx="48" cy="39" r="2.2" fill="#0f172a"/><circle cx="62" cy="39" r="2.2" fill="#0f172a"/>
-      <path d="M49 47 Q55 52 61 47" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      ${mouth}`;
   }
 
   function updateHUD() {
@@ -2560,6 +2945,54 @@
     $("hud-solv").style.color = state.solv >= 1.50 ? "#4ade80" : (state.solv >= 1.28 ? "#fde047" : "#f87171");
     $("hud-fy").textContent = `FY-${state.fy} • Q${state.qtr + 1}/4`;
 
+    // Dynamic Wall Calendar (Indian Financial Year Q1-Q4)
+    const qLabels = ["Q1 (APR-JUN)", "Q2 (JUL-SEP)", "Q3 (OCT-DEC)", "Q4 (JAN-MAR)"];
+    const qDays = [5, 12, 19, 26];
+    if ($("cal-hdr")) {
+      $("cal-hdr").innerHTML = `BIMA CORP. LTD.<br/>FY-${state.fy} • ${qLabels[state.qtr] || "Q1"}`;
+    }
+    if ($("cal-grid")) {
+      const activeDay = qDays[state.qtr] || 5;
+      $("cal-grid").querySelectorAll("div").forEach((cell) => {
+        const num = Number(cell.textContent);
+        if (num > 0) {
+          cell.className = num === activeDay ? "cal-today" : "";
+        }
+      });
+    }
+
+    // Wall BII Certification Plaques
+    ["LBII", "ABII", "FBII"].forEach((tier) => {
+      const el = $("wall-cert-" + tier);
+      if (el) {
+        if (state.earned && state.earned.includes(tier)) el.classList.add("earned");
+        else el.classList.remove("earned");
+      }
+    });
+
+    // Earnable Desk Trophies
+    const comb = +(state.icr + state.expRatio).toFixed(1);
+    if ($("tr-audit")) {
+      if ((state.cleanAudits || 0) > 0) {
+        $("tr-audit").classList.add("unlocked");
+        if ($("tr-audit-cnt")) $("tr-audit-cnt").textContent = state.cleanAudits;
+      } else {
+        $("tr-audit").classList.remove("unlocked");
+      }
+    }
+    if ($("tr-solv")) {
+      if (state.solv >= 1.50) $("tr-solv").classList.add("unlocked");
+      else $("tr-solv").classList.remove("unlocked");
+    }
+    if ($("tr-aaa")) {
+      if (state.solv >= 1.75 && comb <= 102) $("tr-aaa").classList.add("unlocked");
+      else $("tr-aaa").classList.remove("unlocked");
+    }
+    if ($("tr-cmd")) {
+      if (state.scale >= 8) $("tr-cmd").classList.add("unlocked");
+      else $("tr-cmd").classList.remove("unlocked");
+    }
+
     if (state.scale >= 5) {
       $("cabin-wall").classList.add("hq-mode");
       $("wall-fascia").textContent = "BIMA CORP. LTD. — CORPORATE HEAD OFFICE EXECUTIVE BOARDROOM";
@@ -2569,6 +3002,15 @@
       $("wall-fascia").textContent = "BHARATIYA INSURANCE & MUTUAL ASSURANCE CORP. LTD. (BIMA) • MUMBAI REGIONAL OFFICE-I";
       $("door-sign").innerHTML = "OFFICER<br/>CABIN";
     }
+  }
+
+  function showDeltaToast(items) {
+    const el = $("delta-toast");
+    if (!el) return;
+    el.innerHTML = items.map((it) => `<span class="${it.pos ? "d-pos" : "d-neg"}">${it.txt}</span>`).join("<span>•</span>");
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
   function loadCase(idx) {
@@ -2602,7 +3044,16 @@
     $("btn-ask").style.display = "inline-flex";
     $("btn-open-pc").style.display = "inline-flex";
     $("btn-next").style.display = "none";
-    $("sub-banner").innerHTML = `<strong>FY-${state.fy} Q${safeIdx + 1}/4 (${d.lob}):</strong> Inspect the paper dossier or open <strong>BIMA Core v4.2</strong> to verify &amp; stamp.`;
+    $("sub-banner").innerHTML = `<strong>FY-${state.fy} Q${safeIdx + 1}/4 (${d.lob}):</strong> Tap <strong>Manila Docket</strong> to inspect papers, or tap <strong>Computer Screen</strong> to verify &amp; stamp.`;
+    if (state.totalCleared === 0 && safeIdx === 0 && !state._tipDismissed) {
+      $("first-turn-tip").classList.add("show");
+      $("desk-monitor").classList.add("guide-pulse");
+      $("desk-docket").classList.add("guide-pulse");
+    } else {
+      $("first-turn-tip").classList.remove("show");
+      $("desk-monitor").classList.remove("guide-pulse");
+      $("desk-docket").classList.remove("guide-pulse");
+    }
     updateHUD();
     SoundFX.paper();
   }
@@ -2620,6 +3071,16 @@
     $("pc-ref").innerHTML = "Ref: " + linkify(t[1]);
     $("pc-res").innerHTML = state.checks[state.activeTab] ? linkify(t[2]) : "Tap button below to query live BIMA Core servers.";
     $("btn-verify").textContent = state.checks[state.activeTab] ? "✓ VERIFIED ON BIMA CORE" : "▶ RUN LIVE PORTAL VERIFICATION";
+
+    const doneCount = state.checks.filter(Boolean).length;
+    if ($("check-count-lbl")) {
+      $("check-count-lbl").textContent = `${doneCount} / 3 Checked`;
+      $("check-count-lbl").style.color = doneCount >= 2 ? "#4ade80" : "#fde047";
+    }
+    if ($("check-ready-pill")) {
+      $("check-ready-pill").textContent = doneCount >= 2 ? "✅ Ready to Stamp!" : "⏳ Verify 2 Tabs First";
+      $("check-ready-pill").style.color = doneCount >= 2 ? "#4ade80" : "#fca5a5";
+    }
 
     if (d.riConfig && state.activeTab === 2) {
       $("ri-box").style.display = "block";
@@ -2767,7 +3228,32 @@
       else SoundFX.beep();
     });
 
-    $("sb-text").textContent = (ok ? d.okLine : d.badLine) + (ok ? `  [✅ CLEARED — Solvency ${state.solv.toFixed(2)}x]` : `  [⚠️ AUDIT PARA: Expected ${d.expected}]`);
+    $("visitor-svg").innerHTML = renderVisitorSVG(d, ok ? "happy" : "stern");
+    $("desk-monitor").classList.remove("guide-pulse");
+    $("desk-docket").classList.remove("guide-pulse");
+    $("first-turn-tip").classList.remove("show");
+
+    const rationale = d.tabs && d.tabs[2] ? d.tabs[2][2] : "";
+    $("sb-text").innerHTML = `${ok ? d.okLine : d.badLine}<div class="debrief-strip" style="color:${ok ? "#15803d" : "#b91c1c"};">${ok ? "✅ CLEAN DECISION" : `⚠️ AUDIT PARA (Expected: ${d.expected})`} — ${rationale}</div>`;
+    $("sub-banner").innerHTML = ok
+      ? `<strong>✅ Docket Stamped (${stampLabel}):</strong> Clean underwriting/claims decision! Tap <strong>${state.qtr < 3 ? "Next Quarter Docket ▶" : "Complete FY & Annual Audit ▶"}</strong> to proceed.`
+      : `<strong>⚠️ Audit Observation (${stampLabel}):</strong> Expected <strong>${d.expected}</strong>. Review the rationale in the speech bubble, then tap <strong>${state.qtr < 3 ? "Next Quarter Docket ▶" : "Complete FY & Annual Audit ▶"}</strong>.`;
+
+    if (ok) {
+      showDeltaToast([
+        { txt: "+5 DPC", pos: true },
+        { txt: "+₹320 Cr GWP", pos: true },
+        { txt: "ICR -2.6%", pos: true },
+        { txt: "Solvency +0.06x", pos: true }
+      ]);
+    } else {
+      showDeltaToast([
+        { txt: "-4 DPC", pos: false },
+        { txt: "ICR +1.8%", pos: false },
+        { txt: "Solvency -0.04x", pos: false }
+      ]);
+    }
+
     $("btn-ask").style.display = "none";
     $("btn-open-pc").style.display = "none";
     $("btn-next").style.display = "inline-flex";
@@ -2782,8 +3268,11 @@
     const cleanCount = state.fyLog.filter((x) => x.ok).length;
     const allClean = cleanCount === state.fyLog.length;
     if (allClean) {
+      state.cleanAudits = (state.cleanAudits || 0) + 1;
       state.dpc = Math.min(100, state.dpc + 5);
       state.solv = Math.min(2.35, +(state.solv + 0.04).toFixed(2));
+      updateHUD();
+      saveCareer();
       SoundFX.chime();
     }
     $("audit-head").textContent = `🔍 FY-${state.fy} ANNUAL STATUTORY, CAG & VIGILANCE AUDIT`;
@@ -3071,36 +3560,69 @@
   }
 
   /* 13. OMBUDSMAN, RESERVES & CODEX MODALS */
-  function openOmbudsmanModal() {
-    $("omb-body").innerHTML = OMB_CASES.map((c, idx) => {
-      const done = state.ombDone.includes(c.id);
-      return `<div class="codex-card">
-        <div style="font-weight:900; color:var(--gold-lt);">${c.id} — ${c.title} ${done ? "✅ RESOLVED" : ""}</div>
-        <div style="font-size:11px; color:#e2e8f0; margin:4px 0 6px;">${c.desc}</div>
-        ${done ? "" : c.opts.map((o, oi) => `<button class="opt-btn" data-ci="${idx}" data-oi="${oi}" type="button">${o.label}</button>`).join("")}
-        <div id="omb-res-${idx}" style="font-size:11px; font-weight:800;"></div>
-      </div>`;
-    }).join("");
+  function openOmbudsmanModal(forceNewBatch = false) {
+    let pending = OMB_CASES.filter((c) => !state.ombDone.includes(c.id));
+    if (pending.length === 0 || forceNewBatch) {
+      if (pending.length === 0) {
+        // Cycle fresh batch once all 9 unique MACT/Ombudsman cases are resolved
+        state.ombDone = [];
+        saveCareer();
+        pending = [...OMB_CASES];
+      }
+    }
+    const activeBatch = pending.slice(0, 3);
+    $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${activeBatch.length})`;
+
+    $("omb-body").innerHTML = `
+      <div style="font-size:10.5px; color:#93c5fd; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span>Active Tribunal &amp; Grievance Docket (${activeBatch.length} Pending • ${OMB_CASES.length} Total Scenarios)</span>
+        <button class="btn-mini" id="btn-omb-next-batch" type="button">🔄 Load Next Tribunal / Grievance Batch</button>
+      </div>
+      ${activeBatch.map((c, idx) => `
+        <div class="codex-card">
+          <div style="font-weight:900; color:var(--gold-lt);">${c.id} — ${c.title}</div>
+          <div style="font-size:11px; color:#e2e8f0; margin:4px 0 6px;">${c.desc}</div>
+          ${c.opts.map((o, oi) => `<button class="opt-btn" data-cid="${c.id}" data-ci="${idx}" data-oi="${oi}" type="button">${o.label}</button>`).join("")}
+          <div id="omb-res-${idx}" style="font-size:11px; font-weight:800;"></div>
+        </div>
+      `).join("")}
+    `;
     $("modal-omb").classList.add("open");
+
+    if ($("btn-omb-next-batch")) {
+      $("btn-omb-next-batch").onclick = () => {
+        // Mark current batch items as rotated so next 3 cases appear
+        activeBatch.forEach((item) => {
+          if (!state.ombDone.includes(item.id)) state.ombDone.push(item.id);
+        });
+        saveCareer();
+        openOmbudsmanModal(true);
+      };
+    }
+
     $("omb-body").querySelectorAll(".opt-btn").forEach((b) => {
       b.onclick = () => {
+        const cid = b.dataset.cid;
         const ci = Number(b.dataset.ci);
         const oi = Number(b.dataset.oi);
-        const c = OMB_CASES[ci];
+        const c = activeBatch[ci];
+        if (!c || state.ombDone.includes(cid)) return;
         const o = c.opts[oi];
-        if (!state.ombDone.includes(c.id)) state.ombDone.push(c.id);
+        state.ombDone.push(cid);
         if (o.ok) {
           state.dpc = Math.min(100, state.dpc + 3);
           state.solv = Math.min(2.35, +(state.solv + 0.03).toFixed(2));
+          showDeltaToast([{ txt: "+3 DPC", pos: true }, { txt: "Solvency +0.03x", pos: true }]);
           SoundFX.chime();
         } else {
           state.dpc = Math.max(30, state.dpc - 3);
+          showDeltaToast([{ txt: "-3 DPC", pos: false }]);
           SoundFX.beep();
         }
         updateHUD();
         saveCareer();
-        const rem = Math.max(0, 3 - state.ombDone.length);
-        $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
+        const remAfter = Math.max(0, activeBatch.filter((x) => !state.ombDone.includes(x.id)).length);
+        $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${remAfter})`;
         $(`omb-res-${ci}`).style.color = o.ok ? "#4ade80" : "#f87171";
         $(`omb-res-${ci}`).textContent = o.msg;
       };
@@ -3175,7 +3697,9 @@
     }
     inp.style.borderColor = "#334155";
     state.salutation = $("salutation-select") ? $("salutation-select").value : "";
+    state.playerId = "";
     state.officer = v.toUpperCase();
+    ensurePlayerId();
     state.scale = 0;
     state.fy = 1;
     state.qtr = 0;
@@ -3187,6 +3711,7 @@
     state.expRatio = 21.6;
     state.solv = 1.08;
     state.totalCleared = 0;
+    state.cleanAudits = 0;
     state.deptExp = { Motor: 0, Health: 0, Fire: 0, Marine: 0, Engineering: 0, Liability: 0 };
     state.fyLog = [];
     state.ombDone = [];
@@ -3220,7 +3745,7 @@
         SoundFX.init();
         SoundFX.chime();
         $("modal-intro").classList.remove("open");
-        const rem = Math.max(0, 3 - state.ombDone.length);
+        const rem = Math.min(3, Math.max(0, OMB_CASES.filter((c) => !state.ombDone.includes(c.id)).length));
         $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
         buildShiftQueue();
         loadCase(state.qtr);
@@ -3240,7 +3765,7 @@
       SoundFX.init();
       SoundFX.chime();
       $("modal-intro").classList.remove("open");
-      const rem = Math.max(0, 3 - state.ombDone.length);
+      const rem = Math.min(3, Math.max(0, OMB_CASES.filter((c) => !state.ombDone.includes(c.id)).length));
       $("btn-omb").textContent = `⚖️ Ombudsman & MACT (${rem})`;
       buildShiftQueue();
       loadCase(state.qtr);
@@ -3336,7 +3861,7 @@
   $("btn-cls-bii").addEventListener("click", () => $("modal-bii").classList.remove("open"));
   $("btn-cls-audit").addEventListener("click", () => $("modal-audit").classList.remove("open"));
 
-  $("btn-omb").addEventListener("click", openOmbudsmanModal);
+  $("btn-omb").addEventListener("click", () => openOmbudsmanModal(false));
   $("btn-cls-omb").addEventListener("click", () => $("modal-omb").classList.remove("open"));
 
   $("btn-res").addEventListener("click", openReservesModal);
@@ -3349,6 +3874,22 @@
   document.body.addEventListener("click", (e) => {
     if (e.target && e.target.dataset && e.target.dataset.codex) {
       openCodexModal(e.target.dataset.codex);
+    }
+  });
+  if ($("cls-tip")) {
+    $("cls-tip").addEventListener("click", () => {
+      state._tipDismissed = true;
+      $("first-turn-tip").classList.remove("show");
+      $("desk-monitor").classList.remove("guide-pulse");
+      $("desk-docket").classList.remove("guide-pulse");
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      ["modal-paper", "modal-pc", "modal-pos", "modal-bii", "modal-audit", "modal-omb", "modal-res", "modal-codex", "modal-save", "modal-milestone"].forEach((mid) => {
+        const m = $(mid);
+        if (m && m.classList.contains("open")) m.classList.remove("open");
+      });
     }
   });
 })();
